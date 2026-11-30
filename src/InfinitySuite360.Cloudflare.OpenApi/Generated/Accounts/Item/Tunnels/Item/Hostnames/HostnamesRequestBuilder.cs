@@ -49,50 +49,50 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnam
         /// <summary>
         /// Lists and filters the hostnames assigned to a tunnel.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_collection"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_collection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_tunnel_hostname_response_collection4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_hostname_record_response_collection4XXError">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_collection?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.HostnamesRequestBuilder.HostnamesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_collection?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.HostnamesRequestBuilder.HostnamesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_collection> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.HostnamesRequestBuilder.HostnamesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_collection> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.HostnamesRequestBuilder.HostnamesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_tunnel_hostname_response_collection4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_hostname_record_response_collection4XXError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_collection>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_collection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_collection>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_collection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_single"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_single"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_tunnel_hostname_response_single4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_hostname_record_response_single4XXError">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_single?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_tunnel_hostname_body body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_single?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_hostname_record_body body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_single> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_tunnel_hostname_body body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_single> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_hostname_record_body body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_tunnel_hostname_response_single4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnames.Tunnel_hostname_record_response_single4XXError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_single>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_tunnel_hostname_response_single.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_single>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_record_response_single.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Lists and filters the hostnames assigned to a tunnel.
@@ -121,11 +121,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tunnels.Item.Hostnam
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_tunnel_hostname_body body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_hostname_record_body body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_tunnel_hostname_body body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_post_hostname_record_body body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

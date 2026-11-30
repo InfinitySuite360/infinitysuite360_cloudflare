@@ -74,6 +74,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Monetization;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Moq;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Move;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Mtls_certificates;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Oauth_clients;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Observability;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One;
@@ -511,6 +512,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Mtls_certificates.Mtls_certificatesRequestBuilder Mtls_certificates
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Mtls_certificates.Mtls_certificatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The networkquality property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality.NetworkqualityRequestBuilder Networkquality
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality.NetworkqualityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The oauth_clients property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Oauth_clients.Oauth_clientsRequestBuilder Oauth_clients

@@ -27,5 +27,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         #pragma warning disable CS1591
         Proxied,
         #pragma warning restore CS1591
+        [EnumMember(Value = "created_on")]
+        #pragma warning disable CS1591
+        Created_on,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "modified_on")]
+        #pragma warning disable CS1591
+        Modified_on,
+        #pragma warning restore CS1591
     }
 }

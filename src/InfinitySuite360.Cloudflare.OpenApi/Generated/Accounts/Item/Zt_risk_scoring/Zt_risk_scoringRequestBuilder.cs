@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.accounts.item.zt_risk_scoring.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">User ID (UUID v4).</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Item.WithUser_ItemRequestBuilder"/></returns>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Item.WithUser_ItemRequestBuilder this[Guid position]
         {
