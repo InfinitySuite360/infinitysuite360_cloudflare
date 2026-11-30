@@ -40,6 +40,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Creator { get; set; }
 #endif
+        /// <summary>The account&apos;s unique customer code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomerCode { get; set; }
+#nullable restore
+#else
+        public string CustomerCode { get; set; }
+#endif
         /// <summary>The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.</summary>
         public double? Duration { get; set; }
         /// <summary>Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.</summary>
@@ -180,6 +188,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "clippedFrom", n => { ClippedFrom = n.GetStringValue(); } },
                 { "created", n => { Created = n.GetDateTimeOffsetValue(); } },
                 { "creator", n => { Creator = n.GetStringValue(); } },
+                { "customerCode", n => { CustomerCode = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetDoubleValue(); } },
                 { "encodingMode", n => { EncodingMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_encodingMode>(); } },
                 { "input", n => { Input = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_input>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_input.CreateFromDiscriminatorValue); } },
@@ -217,6 +226,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("clippedFrom", ClippedFrom);
             writer.WriteDateTimeOffsetValue("created", Created);
             writer.WriteStringValue("creator", Creator);
+            writer.WriteStringValue("customerCode", CustomerCode);
             writer.WriteDoubleValue("duration", Duration);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_encodingMode>("encodingMode", EncodingMode);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_input>("input", Input);

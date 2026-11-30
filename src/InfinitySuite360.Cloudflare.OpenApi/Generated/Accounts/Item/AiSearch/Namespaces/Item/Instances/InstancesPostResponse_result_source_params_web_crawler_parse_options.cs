@@ -14,6 +14,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_browser_rendering_wait_until? BrowserRenderingWaitUntil { get; set; }
         /// <summary>List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -69,6 +71,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "browser_rendering_wait_until", n => { BrowserRenderingWaitUntil = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_browser_rendering_wait_until>(); } },
                 { "content_selector", n => { ContentSelector = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_content_selector>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_content_selector.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "include_headers", n => { IncludeHeaders = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_include_headers>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_include_headers.CreateFromDiscriminatorValue); } },
                 { "include_images", n => { IncludeImages = n.GetBoolValue(); } },
@@ -83,6 +86,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_browser_rendering_wait_until>("browser_rendering_wait_until", BrowserRenderingWaitUntil);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_content_selector>("content_selector", ContentSelector);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesPostResponse_result_source_params_web_crawler_parse_options_include_headers>("include_headers", IncludeHeaders);
             writer.WriteBoolValue("include_images", IncludeImages);

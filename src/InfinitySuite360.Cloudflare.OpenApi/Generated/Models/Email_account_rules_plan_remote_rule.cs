@@ -32,7 +32,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Id { get; private set; }
 #endif
-        /// <summary>Matching patterns to forward to your actions.</summary>
+        /// <summary>Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Email_rule_matcher>? Matchers { get; set; }
