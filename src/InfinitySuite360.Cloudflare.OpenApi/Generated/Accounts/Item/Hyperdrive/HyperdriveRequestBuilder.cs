@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.Configs;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.IntegrationsOperations;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.Mtls;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -25,6 +26,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.IntegrationsOperations.IntegrationsOperationsRequestBuilder IntegrationsOperations
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.IntegrationsOperations.IntegrationsOperationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The mtls property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.Mtls.MtlsRequestBuilder Mtls
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.Mtls.MtlsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Hyperdrive.HyperdriveRequestBuilder"/> and sets the default values.

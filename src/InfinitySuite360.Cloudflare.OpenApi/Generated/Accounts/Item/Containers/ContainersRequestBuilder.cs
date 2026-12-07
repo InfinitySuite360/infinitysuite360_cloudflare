@@ -3,6 +3,7 @@
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applications;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.ImagePreparations;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registries;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Snapshots;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Usage;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
@@ -32,6 +33,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registries.RegistriesRequestBuilder Registries
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registries.RegistriesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The snapshots property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Snapshots.SnapshotsRequestBuilder Snapshots
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Snapshots.SnapshotsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The usage property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Usage.UsageRequestBuilder Usage

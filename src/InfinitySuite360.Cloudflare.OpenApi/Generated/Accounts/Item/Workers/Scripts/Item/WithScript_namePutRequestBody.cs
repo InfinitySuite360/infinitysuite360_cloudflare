@@ -10,9 +10,17 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WithScript_namePutRequestBody : global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_multipartScript, IParsable
+    public partial class WithScript_namePutRequestBody : global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_multipartScriptMetadata, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>Annotations for the version created by this upload.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody_annotations? Annotations { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody_annotations Annotations { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -31,6 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "annotations", n => { Annotations = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody_annotations>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody_annotations.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -41,6 +50,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody_annotations>("annotations", Annotations);
         }
     }
 }

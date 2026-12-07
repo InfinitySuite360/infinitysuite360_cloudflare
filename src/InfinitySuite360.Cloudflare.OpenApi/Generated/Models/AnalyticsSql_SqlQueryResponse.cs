@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Number of rows in `data`.</summary>
         public long? Rows { get; set; }
-        /// <summary>The statistics property</summary>
+        /// <summary>Execution statistics. All counters are zero for queries authorized through Worker script grants.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_SqlQueryStatistics? Statistics { get; set; }

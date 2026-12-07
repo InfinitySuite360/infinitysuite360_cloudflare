@@ -40,6 +40,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)</summary>
+        public DateTimeOffset? ScheduledRemovalDate { get; set; }
         /// <summary>The status of a mitigation</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigationStatus? Status { get; set; }
         /// <summary>The type of mitigation applied to a reported entity.</summary>
@@ -79,6 +81,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "entity_id", n => { EntityId = n.GetStringValue(); } },
                 { "entity_type", n => { EntityType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigatedEntityType>(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "scheduled_removal_date", n => { ScheduledRemovalDate = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigationStatus>(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -94,6 +97,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("entity_id", EntityId);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigatedEntityType>("entity_type", EntityType);
             writer.WriteStringValue("id", Id);
+            writer.WriteDateTimeOffsetValue("scheduled_removal_date", ScheduledRemovalDate);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigationStatus>("status", Status);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);

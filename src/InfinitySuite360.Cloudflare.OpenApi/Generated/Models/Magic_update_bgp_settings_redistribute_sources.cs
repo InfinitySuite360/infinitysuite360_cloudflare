@@ -8,14 +8,14 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.
+    /// Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Magic_update_bgp_settings_redistribute_sources : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Redistribute static WAN routes into BGP</summary>
+        /// <summary>Whether the account&apos;s static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.</summary>
         public bool? StaticWan { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Magic_update_bgp_settings_redistribute_sources"/> and sets the default values.

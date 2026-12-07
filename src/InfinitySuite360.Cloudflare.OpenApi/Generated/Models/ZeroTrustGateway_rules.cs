@@ -28,7 +28,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.</summary>
+        /// <summary>Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(&quot;&lt;profile_id&gt;&quot;). The profile must belong to the same account and support the rule&apos;s filters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DevicePosture { get; set; }
@@ -56,7 +56,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Identify the API resource with a UUID.</summary>
         public Guid? Id { get; set; }
-        /// <summary>Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.</summary>
+        /// <summary>Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(&quot;&lt;profile_id&gt;&quot;). The profile must belong to the same account and support the rule&apos;s filters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identity { get; set; }
@@ -102,7 +102,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string SourceAccount { get; private set; }
 #endif
-        /// <summary>Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.</summary>
+        /// <summary>Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(&quot;&lt;profile_id&gt;&quot;). The profile must belong to the same account and support the rule&apos;s filters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Traffic { get; set; }

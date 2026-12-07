@@ -1,18 +1,18 @@
 # Generated OpenAPI client
 
-Generated from `cloudflare/api-schemas@3caa09607da12e7b79d55b704a20e2cf4ad8af53` (2026-11-23T15:43:18Z), file `openapi.json`, SHA-256 `fbe58aa01a3bf5aedb3c1dca833b9424f42285643e29b3cabc6715ea9dcc3470`.
+Generated from `cloudflare/api-schemas@4a933c5ad9cf32a8c70ed22ba6894206fc1fb374` (2026-12-07T15:42:50Z), file `openapi.json`, SHA-256 `4c19de2db95705f2a4c8ed2671b8f5548ea3f55cc7f83ead6d08a7b12438557d`.
 
 | | Count |
 |---|---|
-| Paths | 2442 |
-| Operations | 3931 |
-| GET | 1916 |
-| POST | 836 |
-| PUT | 388 |
-| PATCH | 284 |
-| DELETE | 507 |
-| Schemas | 7075 |
-| Generated C# files | 26220 |
+| Paths | 2481 |
+| Operations | 3991 |
+| GET | 1953 |
+| POST | 843 |
+| PUT | 396 |
+| PATCH | 287 |
+| DELETE | 512 |
+| Schemas | 7178 |
+| Generated C# files | 26765 |
 
 Every operation listed in the schema is reachable through `ICloudflareClient.OpenApi`. Coverage by the curated clients: [COVERAGE.md](COVERAGE.md).
 
@@ -26,32 +26,32 @@ Rules are described in [normalization.md](normalization.md).
 | R1 enum-with-empty-value | 11 |
 | R10 overridden-property-default-dropped | 71 |
 | R2 untyped-object | 50 |
-| R3a single-ref-allOf-unwrapped | 924 |
+| R3a single-ref-allOf-unwrapped | 946 |
 | R3b non-inheritable-base-dropped | 19 |
 | R4 primitive-allOf-collapsed | 93 |
 | R5 nested-union-flattened | 22 |
-| R6 untyped-object-union | 353 |
+| R6 untyped-object-union | 361 |
 | R7 untyped-union-member | 28 |
 | R8 wildcard-path-segment | 4 |
-| R9 reference-alias-removed | 123 |
+| R9 reference-alias-removed | 125 |
 
 ## Operations per area
 
 | Area | Operations |
 |---|---|
-| `/accounts/{id}/cloudforce-one` | 300 |
-| `/radar` | 279 |
+| `/accounts/{id}/cloudforce-one` | 301 |
+| `/radar` | 287 |
 | `/accounts/{id}/magic` | 144 |
+| `/accounts/{id}/workers` | 143 |
 | `/accounts/{id}/access` | 142 |
-| `/accounts/{id}/workers` | 141 |
 | `/{account_or_zone}` | 138 |
 | `/accounts/{id}/dlp` | 108 |
+| `/accounts/{id}/ai-gateway` | 80 |
 | `/accounts/{id}/email-security` | 75 |
-| `/accounts/{id}/ai-gateway` | 74 |
 | `/accounts/{id}/devices` | 74 |
+| `/accounts/{id}/gateway` | 63 |
 | `/accounts/{id}/realtime` | 63 |
 | `/zones/{id}/settings` | 58 |
-| `/accounts/{id}/gateway` | 57 |
 | `/accounts/{id}/cws` | 54 |
 | `/accounts/{id}/ai-search` | 49 |
 | `/accounts/{id}/stream` | 49 |
@@ -63,8 +63,8 @@ Rules are described in [normalization.md](normalization.md).
 | `/zones/{id}/firewall` | 40 |
 | `/accounts/{id}/brand-protection` | 39 |
 | `/accounts/{id}/r2` | 39 |
+| `/accounts/{id}/images` | 37 |
 | `/accounts/{id}/load_balancers` | 36 |
-| `/accounts/{id}/images` | 35 |
 | `/accounts/{id}/intel` | 35 |
 | `/accounts/{id}/dex` | 34 |
 | `/zones/{id}/email` | 30 |
@@ -77,12 +77,15 @@ Rules are described in [normalization.md](normalization.md).
 | `/zones/{id}/cache` | 23 |
 | `/zones/{id}/waiting_rooms` | 23 |
 | `/accounts/{id}/vuln_scanner` | 22 |
+| `/accounts/{id}/pay-per-use` | 21 |
 | `/accounts/{id}/pipelines` | 21 |
 | `/accounts/{id}/logpush` | 20 |
 | `/accounts/{id}/shares` | 20 |
 | `/accounts/{id}/zerotrust` | 20 |
 | `/accounts/{id}/artifacts` | 19 |
+| `/accounts/{id}/containers` | 19 |
 | `/accounts/{id}/billing` | 18 |
+| `/accounts/{id}/d1` | 18 |
 | `/accounts/{id}/email` | 18 |
 | `/accounts/{id}/security-center` | 18 |
 | `/accounts/{id}/flagship` | 17 |
@@ -90,14 +93,14 @@ Rules are described in [normalization.md](normalization.md).
 | `/accounts/{id}/scim` | 17 |
 | `/accounts/{id}/basin-catalog` | 16 |
 | `/accounts/{id}/cni` | 16 |
-| `/accounts/{id}/containers` | 16 |
 | `/accounts/{id}/logs` | 16 |
 | `/accounts/{id}/mnm` | 16 |
 | `/accounts/{id}/r2-catalog` | 16 |
 | `/accounts/{id}/rulesets` | 16 |
+| `/accounts/{id}/warp_connector` | 16 |
+| `/accounts/{id}/zt_risk_scoring` | 16 |
 | `/zones/{id}/rulesets` | 16 |
 | `/accounts/{id}/ai` | 15 |
-| `/accounts/{id}/d1` | 15 |
 | `/accounts/{id}/secondary_dns` | 15 |
 | `/zones/{id}/schema_validation` | 15 |
 | `/zones/{id}/security-center` | 15 |
@@ -117,7 +120,6 @@ Rules are described in [normalization.md](normalization.md).
 | `/zones/{id}/page_shield` | 13 |
 | `/zones/{id}/secondary_dns` | 13 |
 | `/accounts/{id}/dns_settings` | 12 |
-| `/accounts/{id}/pay-per-use` | 12 |
 | `/accounts/{id}/secrets_store` | 12 |
 | `/accounts/{id}/slurper` | 12 |
 | `/user` | 12 |
@@ -125,18 +127,18 @@ Rules are described in [normalization.md](normalization.md).
 | `/zones/{id}/web3` | 12 |
 | `/accounts/{id}/one` | 11 |
 | `/accounts/{id}/rules` | 11 |
-| `/accounts/{id}/warp_connector` | 11 |
-| `/accounts/{id}/zt_risk_scoring` | 11 |
 | `/zones/{id}/custom_hostnames` | 11 |
 | `/accounts/{id}/abuse-reports` | 10 |
 | `/accounts/{id}/calls` | 10 |
 | `/accounts/{id}/registrar-sandbox` | 10 |
+| `/accounts/{id}/resource-library` | 10 |
 | `/user/{id}/pools` | 10 |
 | `/zones/{id}/smart_shield` | 10 |
 | `/zones/{id}/speed_api` | 10 |
 | `/accounts/{id}/analytics` | 9 |
 | `/accounts/{id}/custom_pages` | 9 |
 | `/accounts/{id}/dns_firewall` | 9 |
+| `/accounts/{id}/hyperdrive` | 9 |
 | `/accounts/{id}/infrastructure` | 9 |
 | `/accounts/{id}/managed-defense` | 9 |
 | `/accounts/{id}/pcaps` | 9 |
@@ -146,9 +148,7 @@ Rules are described in [normalization.md](normalization.md).
 | `/zones/{id}/spectrum` | 9 |
 | `/accounts/{id}/browser-extension` | 8 |
 | `/accounts/{id}/firewall` | 8 |
-| `/accounts/{id}/hyperdrive` | 8 |
 | `/accounts/{id}/moq` | 8 |
-| `/accounts/{id}/resource-library` | 8 |
 | `/accounts/{id}/tokens` | 8 |
 | `/subscriptions` | 8 |
 | `/user/{id}/monitors` | 8 |
@@ -171,8 +171,8 @@ Rules are described in [normalization.md](normalization.md).
 | `/accounts/{id}/k2` | 6 |
 | `/accounts/{id}/payment-methods` | 6 |
 | `/accounts/{id}/reporting` | 6 |
+| `/accounts/{id}/settings` | 6 |
 | `/accounts/{id}/sso_connectors` | 6 |
-| `/accounts/{id}/tunnels` | 6 |
 | `/zones/{id}/acm` | 6 |
 | `/zones/{id}/custom_certificates` | 6 |
 | `/zones/{id}/load_balancers` | 6 |
@@ -182,6 +182,7 @@ Rules are described in [normalization.md](normalization.md).
 | `/accounts/{id}/event_subscriptions` | 5 |
 | `/accounts/{id}/members` | 5 |
 | `/accounts/{id}/mtls_certificates` | 5 |
+| `/accounts/{id}/warp` | 5 |
 | `/organizations` | 5 |
 | `/user/{id}/access_rules` | 5 |
 | `/zones` | 5 |
@@ -214,8 +215,9 @@ Rules are described in [normalization.md](normalization.md).
 | `/accounts/{id}/billable` | 3 |
 | `/accounts/{id}/custom_ns` | 3 |
 | `/accounts/{id}/field_extractors` | 3 |
-| `/accounts/{id}/settings` | 3 |
+| `/accounts/{id}/networkquality` | 3 |
 | `/analytics` | 3 |
+| `/user/{id}/{identifier}` | 3 |
 | `/v2` | 3 |
 | `/zones/{id}/managed_headers` | 3 |
 | `/zones/{id}/subscriptions` | 3 |
@@ -232,7 +234,6 @@ Rules are described in [normalization.md](normalization.md).
 | `/organizations/{id}/profile` | 2 |
 | `/user/{id}/{invite_id}` | 2 |
 | `/user/{id}/{organization_id}` | 2 |
-| `/user/{id}/{identifier}` | 2 |
 | `/zones/{id}/ai-audit` | 2 |
 | `/zones/{id}/available_plans` | 2 |
 | `/zones/{id}/certificate_authorities` | 2 |
@@ -259,6 +260,7 @@ Rules are described in [normalization.md](normalization.md).
 | `/accounts/{id}/pay-invoice` | 1 |
 | `/accounts/{id}/receipts` | 1 |
 | `/accounts/{id}/request-tracer` | 1 |
+| `/accounts/{id}/tunnels` | 1 |
 | `/accounts/{id}/waiting_rooms` | 1 |
 | `/internal` | 1 |
 | `/ips` | 1 |

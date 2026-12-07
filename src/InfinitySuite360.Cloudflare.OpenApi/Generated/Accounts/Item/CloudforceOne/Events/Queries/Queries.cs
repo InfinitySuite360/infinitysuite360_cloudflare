@@ -16,8 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Deprecated: saved-query alerting and rules were removed. Always false.</summary>
-        [Obsolete("")]
+        /// <summary>Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.</summary>
         public bool? AlertEnabled { get; set; }
         /// <summary>Deprecated: saved-query alerting and rules were removed. Always false.</summary>
         [Obsolete("")]

@@ -15,6 +15,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_device_authorization? DeviceAuthorization { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_device_authorization DeviceAuthorization { get; set; }
+#endif
         /// <summary>Settings for OAuth dynamic client registration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +67,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "device_authorization", n => { DeviceAuthorization = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_device_authorization>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_device_authorization.CreateFromDiscriminatorValue); } },
                 { "dynamic_client_registration", n => { DynamicClientRegistration = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_dynamic_client_registration>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_dynamic_client_registration.CreateFromDiscriminatorValue); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "grant", n => { Grant = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_grant>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_grant.CreateFromDiscriminatorValue); } },
@@ -71,6 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_device_authorization>("device_authorization", DeviceAuthorization);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_dynamic_client_registration>("dynamic_client_registration", DynamicClientRegistration);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oauth_configuration_grant>("grant", Grant);

@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Databases;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Queries;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Recommendations;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Settings;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -25,6 +27,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Queries.QueriesRequestBuilder Queries
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Queries.QueriesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recommendations property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Recommendations.RecommendationsRequestBuilder Recommendations
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Recommendations.RecommendationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The settings property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Settings.SettingsRequestBuilder Settings
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.Settings.SettingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.D1.Insights.InsightsRequestBuilder"/> and sets the default values.

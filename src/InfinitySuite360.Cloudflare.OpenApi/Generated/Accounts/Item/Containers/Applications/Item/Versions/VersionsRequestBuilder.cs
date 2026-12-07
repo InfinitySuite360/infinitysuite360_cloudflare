@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applicati
         {
         }
         /// <summary>
-        /// Returns all versions for a scheduler-backed application with`scheduling_policy: &quot;default&quot;`. Versions and rollouts do not apply toapplications with `scheduling_policy: &quot;durable_object&quot;`.
+        /// Returns configuration history for applications with `scheduling_policy: &quot;default&quot;`and for Durable Object applications with versioning enabled.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applications.Item.Versions.VersionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applicati
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applications.Item.Versions.VersionsGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Applications.Item.Versions.VersionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all versions for a scheduler-backed application with`scheduling_policy: &quot;default&quot;`. Versions and rollouts do not apply toapplications with `scheduling_policy: &quot;durable_object&quot;`.
+        /// Returns configuration history for applications with `scheduling_policy: &quot;default&quot;`and for Durable Object applications with versioning enabled.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

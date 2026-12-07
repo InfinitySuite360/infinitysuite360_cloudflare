@@ -15,7 +15,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Redistribute static WAN routes into BGP</summary>
+        /// <summary>Whether the account&apos;s static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.</summary>
         public bool? StaticWan { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Magic_bgp_redistribute_sources"/> and sets the default values.
@@ -23,6 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public Magic_bgp_redistribute_sources()
         {
             AdditionalData = new Dictionary<string, object>();
+            StaticWan = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

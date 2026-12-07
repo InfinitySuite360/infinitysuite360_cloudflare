@@ -7,35 +7,54 @@ using System.IO;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
+    /// <summary>
+    /// A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PayPerCrawl_PPUAgreement : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The created_at property</summary>
-        public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>Offered price per use in USD microcents, or null when no price is agreed yet.</summary>
+        /// <summary>Stable identifier of the price agreement, which usage reports name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AgreementId { get; set; }
+#nullable restore
+#else
+        public string AgreementId { get; set; }
+#endif
+        /// <summary>What the suggested unit is. Null for a price agreement without a suggested unit.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.</summary>
+        public DateTimeOffset? EffectiveAt { get; set; }
+        /// <summary>Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement&apos;s own expiry, its deal&apos;s and the end of a disabled publisher&apos;s grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.</summary>
+        public DateTimeOffset? ExpiresAt { get; set; }
+        /// <summary>Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Labels { get; set; }
+#nullable restore
+#else
+        public List<string> Labels { get; set; }
+#endif
+        /// <summary>Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.</summary>
         public long? PriceUsdMicrocents { get; set; }
-        /// <summary>Identifier of the publisher the offer is made to.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PublisherId { get; set; }
-#nullable restore
-#else
-        public string PublisherId { get; set; }
-#endif
-        /// <summary>Display name of the publisher.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PublisherName { get; set; }
-#nullable restore
-#else
-        public string PublisherName { get; set; }
-#endif
-        /// <summary>Open offers are proposed.</summary>
+        /// <summary>A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUAgreement_status? Status { get; set; }
+        /// <summary>A unit of use the buyer suggests for a price agreement, when no label names it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SuggestedUnit { get; set; }
+#nullable restore
+#else
+        public string SuggestedUnit { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUAgreement"/> and sets the default values.
         /// </summary>
@@ -61,11 +80,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "agreement_id", n => { AgreementId = n.GetStringValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "effective_at", n => { EffectiveAt = n.GetDateTimeOffsetValue(); } },
+                { "expires_at", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
+                { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "price_usd_microcents", n => { PriceUsdMicrocents = n.GetLongValue(); } },
-                { "publisher_id", n => { PublisherId = n.GetStringValue(); } },
-                { "publisher_name", n => { PublisherName = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUAgreement_status>(); } },
+                { "suggested_unit", n => { SuggestedUnit = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -75,11 +97,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
+            writer.WriteStringValue("agreement_id", AgreementId);
+            writer.WriteStringValue("description", Description);
+            writer.WriteDateTimeOffsetValue("effective_at", EffectiveAt);
+            writer.WriteDateTimeOffsetValue("expires_at", ExpiresAt);
+            writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteLongValue("price_usd_microcents", PriceUsdMicrocents);
-            writer.WriteStringValue("publisher_id", PublisherId);
-            writer.WriteStringValue("publisher_name", PublisherName);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUAgreement_status>("status", Status);
+            writer.WriteStringValue("suggested_unit", SuggestedUnit);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

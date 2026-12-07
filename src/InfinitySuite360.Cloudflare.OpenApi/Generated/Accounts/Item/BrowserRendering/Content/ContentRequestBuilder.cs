@@ -40,6 +40,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Con
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content413Error">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content422Error">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content500Error">When receiving a 500 status code</exception>
@@ -57,6 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Con
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content400Error.CreateFromDiscriminatorValue },
+                { "413", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content413Error.CreateFromDiscriminatorValue },
                 { "422", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content422Error.CreateFromDiscriminatorValue },
                 { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Content.Content500Error.CreateFromDiscriminatorValue },

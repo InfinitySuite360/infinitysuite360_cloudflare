@@ -16,8 +16,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of delivered outcomes.</summary>
         public long? Delivered { get; set; }
-        /// <summary>Whether these weighted counts may be affected by equitable sampling before full-resolution storage.</summary>
-        public bool? Estimated { get; set; }
         /// <summary>Number of expired outcomes.</summary>
         public long? Expired { get; set; }
         /// <summary>Number of failed outcomes.</summary>
@@ -48,7 +46,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "delivered", n => { Delivered = n.GetLongValue(); } },
-                { "estimated", n => { Estimated = n.GetBoolValue(); } },
                 { "expired", n => { Expired = n.GetLongValue(); } },
                 { "failed", n => { Failed = n.GetLongValue(); } },
             };
@@ -61,7 +58,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("delivered", Delivered);
-            writer.WriteBoolValue("estimated", Estimated);
             writer.WriteLongValue("expired", Expired);
             writer.WriteLongValue("failed", Failed);
             writer.WriteAdditionalData(AdditionalData);

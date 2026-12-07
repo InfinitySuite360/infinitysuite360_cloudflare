@@ -21,6 +21,58 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_UserSSHPublicKey> AuthorizedKeys { get; set; }
 #endif
+        /// <summary>The command that runs when the container starts, passed to the entrypoint.You can override this at run-time. If you override only the command,it gets passed to the default entrypoint specified in the image.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Command { get; set; }
+#nullable restore
+#else
+        public List<string> Command { get; set; }
+#endif
+        /// <summary>Default disk allocation. Cannot be combined with instance_type.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration_disk? Disk { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration_disk Disk { get; set; }
+#endif
+        /// <summary>The entry point for the container, specifying the executable to run when the container starts.You can override this at run-time. If you do, the default command from the image is ignored.Specify both entrypoint and command at run-time to completely replace the image defaults.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Entrypoint { get; set; }
+#nullable restore
+#else
+        public List<string> Entrypoint { get; set; }
+#endif
+        /// <summary>Container environment variables. Start options override matching application variable names.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_EnvironmentVariable>? EnvironmentVariables { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_EnvironmentVariable> EnvironmentVariables { get; set; }
+#endif
+        /// <summary>Image url.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Image { get; set; }
+#nullable restore
+#else
+        public string Image { get; set; }
+#endif
+        /// <summary>The instance type configures vCPU, memory, and disk.- &quot;lite&quot;: 1/16 vCPU, 256 MiB memory, 2 GB disk- &quot;basic&quot;: 1/4 vCPU, 1 GiB memory, 4 GB disk- &quot;standard-1&quot;: 1/2 vCPU, 4 GiB memory, 8 GB disk- &quot;standard-2&quot;: 1 vCPU, 6 GiB memory, 12 GB disk- &quot;standard-3&quot;: 2 vCPU, 8 GiB memory, 16 GB disk- &quot;standard-4&quot;: 4 vCPU, 12 GiB memory, 20 GB disk</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InstanceType { get; set; }
+#nullable restore
+#else
+        public string InstanceType { get; set; }
+#endif
+        /// <summary>Default memory allocation, in MiB. Cannot be combined with instance_type.</summary>
+        public int? MemoryMib { get; set; }
+        /// <summary>Default vCPU allocation. Cannot be combined with instance_type.</summary>
+        public float? Vcpu { get; set; }
         /// <summary>Configuration properties for connecting with SSH to a container using Wrangler.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -29,6 +81,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_WranglerSSHConfig WranglerSsh { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration"/> and sets the default values.
+        /// </summary>
+        public Cc_DurableObjectApplicationConfiguration()
+        {
+            InstanceType = "lite";
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -48,6 +107,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "authorized_keys", n => { AuthorizedKeys = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_UserSSHPublicKey>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_UserSSHPublicKey.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "disk", n => { Disk = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration_disk>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration_disk.CreateFromDiscriminatorValue); } },
+                { "entrypoint", n => { Entrypoint = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "environment_variables", n => { EnvironmentVariables = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_EnvironmentVariable>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_EnvironmentVariable.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "image", n => { Image = n.GetStringValue(); } },
+                { "instance_type", n => { InstanceType = n.GetStringValue(); } },
+                { "memory_mib", n => { MemoryMib = n.GetIntValue(); } },
+                { "vcpu", n => { Vcpu = n.GetFloatValue(); } },
                 { "wrangler_ssh", n => { WranglerSsh = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_WranglerSSHConfig>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_WranglerSSHConfig.CreateFromDiscriminatorValue); } },
             };
         }
@@ -59,6 +126,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_UserSSHPublicKey>("authorized_keys", AuthorizedKeys);
+            writer.WriteCollectionOfPrimitiveValues<string>("command", Command);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration_disk>("disk", Disk);
+            writer.WriteCollectionOfPrimitiveValues<string>("entrypoint", Entrypoint);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_EnvironmentVariable>("environment_variables", EnvironmentVariables);
+            writer.WriteStringValue("image", Image);
+            writer.WriteStringValue("instance_type", InstanceType);
+            writer.WriteIntValue("memory_mib", MemoryMib);
+            writer.WriteFloatValue("vcpu", Vcpu);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_WranglerSSHConfig>("wrangler_ssh", WranglerSsh);
         }
     }

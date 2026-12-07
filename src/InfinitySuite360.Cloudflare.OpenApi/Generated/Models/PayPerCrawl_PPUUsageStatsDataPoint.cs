@@ -34,6 +34,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? PeriodStart { get; set; }
         /// <summary>Full gross value of this data point in USD microcents before the publisher revenue share.</summary>
         public long? TotalPriceUsdMicrocents { get; set; }
+        /// <summary>Number of units represented by this data point.</summary>
+        public long? UnitCount { get; set; }
         /// <summary>The usage_count property</summary>
         public long? UsageCount { get; set; }
         /// <summary>
@@ -65,6 +67,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "operator_name", n => { OperatorName = n.GetStringValue(); } },
                 { "period_start", n => { PeriodStart = n.GetDateTimeOffsetValue(); } },
                 { "total_price_usd_microcents", n => { TotalPriceUsdMicrocents = n.GetLongValue(); } },
+                { "unit_count", n => { UnitCount = n.GetLongValue(); } },
                 { "usage_count", n => { UsageCount = n.GetLongValue(); } },
             };
         }
@@ -79,6 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("operator_name", OperatorName);
             writer.WriteDateTimeOffsetValue("period_start", PeriodStart);
             writer.WriteLongValue("total_price_usd_microcents", TotalPriceUsdMicrocents);
+            writer.WriteLongValue("unit_count", UnitCount);
             writer.WriteLongValue("usage_count", UsageCount);
             writer.WriteAdditionalData(AdditionalData);
         }

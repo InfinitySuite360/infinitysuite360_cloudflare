@@ -31,6 +31,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         /// <summary>Whether to disable Cloudflare Apps.</summary>
         [Obsolete("")]
         public bool? DisableApps { get; set; }
+        /// <summary>Whether to disable Google tag gateway for advertisers.</summary>
+        public bool? DisableGoogleTagGateway { get; set; }
         /// <summary>Whether to disable Pay Per Crawl.</summary>
         public bool? DisablePayPerCrawl { get; set; }
         /// <summary>Whether to disable Real User Monitoring (RUM).</summary>
@@ -107,6 +109,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "bic", n => { Bic = n.GetBoolValue(); } },
                 { "content_converter", n => { ContentConverter = n.GetBoolValue(); } },
                 { "disable_apps", n => { DisableApps = n.GetBoolValue(); } },
+                { "disable_google_tag_gateway", n => { DisableGoogleTagGateway = n.GetBoolValue(); } },
                 { "disable_pay_per_crawl", n => { DisablePayPerCrawl = n.GetBoolValue(); } },
                 { "disable_rum", n => { DisableRum = n.GetBoolValue(); } },
                 { "disable_zaraz", n => { DisableZaraz = n.GetBoolValue(); } },
@@ -140,6 +143,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteBoolValue("bic", Bic);
             writer.WriteBoolValue("content_converter", ContentConverter);
             writer.WriteBoolValue("disable_apps", DisableApps);
+            writer.WriteBoolValue("disable_google_tag_gateway", DisableGoogleTagGateway);
             writer.WriteBoolValue("disable_pay_per_crawl", DisablePayPerCrawl);
             writer.WriteBoolValue("disable_rum", DisableRum);
             writer.WriteBoolValue("disable_zaraz", DisableZaraz);

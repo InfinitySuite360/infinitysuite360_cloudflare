@@ -14,7 +14,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Maximum number of steps that may concurrently hold this key.</summary>
+        /// <summary>Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.</summary>
+        public bool? Grouped { get; set; }
+        /// <summary>Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.</summary>
         public int? Limit { get; set; }
         /// <summary>Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -49,6 +51,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "grouped", n => { Grouped = n.GetBoolValue(); } },
                 { "limit", n => { Limit = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
@@ -60,6 +63,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("grouped", Grouped);
             writer.WriteIntValue("limit", Limit);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);

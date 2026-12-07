@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Identifier of the selected accepted deal.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DealId { get; set; }
+#nullable restore
+#else
+        public string DealId { get; set; }
+#endif
         /// <summary>Domains the publisher covers, sorted. Empty when the publisher covers no domains.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,13 +30,19 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> Domains { get; set; }
 #endif
-        /// <summary>Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires</summary>
+        /// <summary>Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires</summary>
         public DateTimeOffset? LicenseExpiresAt { get; set; }
-        /// <summary>Whether the selected accepted offer is currently active or retained after expiration</summary>
+        /// <summary>Whether the selected accepted deal is currently active or retained after expiration</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_EnabledPublisher_license_status? LicenseStatus { get; set; }
-        /// <summary>Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
-        public long? PriceUsdMicrocents { get; set; }
-        /// <summary>Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id.</summary>
+        /// <summary>The deal&apos;s accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUEnabledAgreement>? Prices { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUEnabledAgreement> Prices { get; set; }
+#endif
+        /// <summary>Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublisherId { get; set; }
@@ -69,10 +83,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "deal_id", n => { DealId = n.GetStringValue(); } },
                 { "domains", n => { Domains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "license_expires_at", n => { LicenseExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "license_status", n => { LicenseStatus = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_EnabledPublisher_license_status>(); } },
-                { "price_usd_microcents", n => { PriceUsdMicrocents = n.GetLongValue(); } },
+                { "prices", n => { Prices = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUEnabledAgreement>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUEnabledAgreement.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "publisher_id", n => { PublisherId = n.GetStringValue(); } },
                 { "publisher_name", n => { PublisherName = n.GetStringValue(); } },
             };
@@ -84,10 +99,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("deal_id", DealId);
             writer.WriteCollectionOfPrimitiveValues<string>("domains", Domains);
             writer.WriteDateTimeOffsetValue("license_expires_at", LicenseExpiresAt);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_EnabledPublisher_license_status>("license_status", LicenseStatus);
-            writer.WriteLongValue("price_usd_microcents", PriceUsdMicrocents);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUEnabledAgreement>("prices", Prices);
             writer.WriteStringValue("publisher_id", PublisherId);
             writer.WriteStringValue("publisher_name", PublisherName);
             writer.WriteAdditionalData(AdditionalData);

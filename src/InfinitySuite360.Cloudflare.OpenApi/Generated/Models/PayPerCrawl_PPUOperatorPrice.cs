@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPrice CurrentPrice { get; set; }
 #endif
-        /// <summary>The default_price_usd_microcents property</summary>
+        /// <summary>The operator&apos;s default price of one use in microcents.</summary>
         public int? DefaultPriceUsdMicrocents { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

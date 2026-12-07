@@ -32,5 +32,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Secrets_store.Stores
         #pragma warning disable CS1591
         Websearch,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agents")]
+        #pragma warning disable CS1591
+        Agents,
+        #pragma warning restore CS1591
     }
 }

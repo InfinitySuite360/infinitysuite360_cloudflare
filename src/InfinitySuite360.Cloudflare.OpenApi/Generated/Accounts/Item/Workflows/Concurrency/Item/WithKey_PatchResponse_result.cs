@@ -16,9 +16,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The created_on property</summary>
         public DateTimeOffset? CreatedOn { get; set; }
+        /// <summary>Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.</summary>
+        public bool? Grouped { get; set; }
         /// <summary>Stable identifier of the concurrency key.</summary>
         public Guid? Id { get; set; }
-        /// <summary>Maximum number of steps that may concurrently hold this key.</summary>
+        /// <summary>Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.</summary>
         public int? Limit { get; set; }
         /// <summary>Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -54,6 +56,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "created_on", n => { CreatedOn = n.GetDateTimeOffsetValue(); } },
+                { "grouped", n => { Grouped = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "limit", n => { Limit = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -67,6 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("created_on", CreatedOn);
+            writer.WriteBoolValue("grouped", Grouped);
             writer.WriteGuidValue("id", Id);
             writer.WriteIntValue("limit", Limit);
             writer.WriteStringValue("name", Name);
