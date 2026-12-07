@@ -26,7 +26,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? LicenseExpiresAt { get; set; }
         /// <summary>Whether the selected accepted price agreement is currently active or retained after expiration</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_EnabledDomain_license_status? LicenseStatus { get; set; }
-        /// <summary>Price of the selected accepted agreement in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
+        /// <summary>Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.</summary>
         public long? PriceUsdMicrocents { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_EnabledDomain"/> and sets the default values.

@@ -8,6 +8,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Radar.Attacks;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Bgp;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Bots;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Ct;
+using InfinitySuite360.Cloudflare.OpenApi.Radar.Cves;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Datasets;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Dns;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Email;
@@ -79,6 +80,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Radar
         public global::InfinitySuite360.Cloudflare.OpenApi.Radar.Ct.CtRequestBuilder Ct
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Radar.Ct.CtRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The cves property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Radar.Cves.CvesRequestBuilder Cves
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Radar.Cves.CvesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The datasets property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Radar.Datasets.DatasetsRequestBuilder Datasets

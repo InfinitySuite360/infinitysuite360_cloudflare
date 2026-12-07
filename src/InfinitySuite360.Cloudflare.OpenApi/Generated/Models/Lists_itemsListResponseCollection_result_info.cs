@@ -14,13 +14,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The cursors property</summary>
+        /// <summary>Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info_cursors? Cursors { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_cursors? Cursors { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info_cursors Cursors { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_cursors Cursors { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "cursors", n => { Cursors = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info_cursors>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info_cursors.CreateFromDiscriminatorValue); } },
+                { "cursors", n => { Cursors = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_cursors>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_cursors.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_itemsListResponseCollection_result_info_cursors>("cursors", Cursors);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_cursors>("cursors", Cursors);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

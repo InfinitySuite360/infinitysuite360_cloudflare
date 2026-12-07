@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
+    /// <summary>
+    /// Fields that are omitted or null keep their current values.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class Magic_update_bgp_settings_request : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Route advertisements from Cloudflare to ramps in this account will use this ASN.</summary>
+        /// <summary>The ASN Cloudflare uses for BGP sessions with all of the account&apos;s BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.</summary>
         public int? CloudflareAsn { get; set; }
-        /// <summary>Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.</summary>
+        /// <summary>Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Magic_update_bgp_settings_redistribute_sources? Redistribute { get; set; }

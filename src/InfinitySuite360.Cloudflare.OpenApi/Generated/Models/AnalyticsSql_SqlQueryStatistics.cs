@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
+    /// <summary>
+    /// Execution statistics. All counters are zero for queries authorized through Worker script grants.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AnalyticsSql_SqlQueryStatistics : IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Number of source bytes read while executing the query.</summary>
         public long? BytesRead { get; set; }

@@ -25,6 +25,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
 #else
         public string QueueName { get; set; }
 #endif
+        /// <summary>Optional delivery and message retention settings for the new queue.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody_settings? Settings { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody_settings Settings { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -52,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
             {
                 { "jurisdiction", n => { Jurisdiction = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_jurisdiction>(); } },
                 { "queue_name", n => { QueueName = n.GetStringValue(); } },
+                { "settings", n => { Settings = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody_settings>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody_settings.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -63,6 +72,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_jurisdiction>("jurisdiction", Jurisdiction);
             writer.WriteStringValue("queue_name", QueueName);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues.QueuesPostRequestBody_settings>("settings", Settings);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

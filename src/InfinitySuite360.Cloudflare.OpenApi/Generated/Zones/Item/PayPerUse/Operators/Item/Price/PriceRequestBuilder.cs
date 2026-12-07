@@ -61,7 +61,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerUse.Operators.Ite
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_apiNoResultResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_apiNoResultResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Proposes a required price, withdraws a pending proposal, accepts an operator&apos;s default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.
+        /// Proposes a required price, withdraws a pending proposal, accepts an operator&apos;s default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPriceResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerUse.Operators.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Proposes a required price, withdraws a pending proposal, accepts an operator&apos;s default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.
+        /// Proposes a required price, withdraws a pending proposal, accepts an operator&apos;s default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

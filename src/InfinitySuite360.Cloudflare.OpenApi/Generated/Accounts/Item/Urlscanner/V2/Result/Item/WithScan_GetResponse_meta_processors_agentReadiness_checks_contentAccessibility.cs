@@ -22,6 +22,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_markdownNegotiation MarkdownNegotiation { get; set; }
 #endif
+        /// <summary>The searchForAgents property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_searchForAgents? SearchForAgents { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_searchForAgents SearchForAgents { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility"/> and sets the default values.
         /// </summary>
@@ -48,6 +56,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "markdownNegotiation", n => { MarkdownNegotiation = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_markdownNegotiation>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_markdownNegotiation.CreateFromDiscriminatorValue); } },
+                { "searchForAgents", n => { SearchForAgents = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_searchForAgents>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_searchForAgents.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,6 +67,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_markdownNegotiation>("markdownNegotiation", MarkdownNegotiation);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner.V2.Result.Item.WithScan_GetResponse_meta_processors_agentReadiness_checks_contentAccessibility_searchForAgents>("searchForAgents", SearchForAgents);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

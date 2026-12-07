@@ -58,6 +58,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
 #else
         public string Link { get; set; }
 #endif
+        /// <summary>Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Articles.ArticlesGetResponse_result_articles_processing? Processing { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Articles.ArticlesGetResponse_result_articles_processing Processing { get; set; }
+#endif
         /// <summary>The published_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,6 +152,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
                 { "fetched_at", n => { FetchedAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "link", n => { Link = n.GetStringValue(); } },
+                { "processing", n => { Processing = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Articles.ArticlesGetResponse_result_articles_processing>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Articles.ArticlesGetResponse_result_articles_processing.CreateFromDiscriminatorValue); } },
                 { "published_at", n => { PublishedAt = n.GetStringValue(); } },
                 { "read", n => { Read = n.GetBoolValue(); } },
                 { "read_at", n => { ReadAt = n.GetStringValue(); } },
@@ -169,6 +178,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
             writer.WriteStringValue("fetched_at", FetchedAt);
             writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("link", Link);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Articles.ArticlesGetResponse_result_articles_processing>("processing", Processing);
             writer.WriteStringValue("published_at", PublishedAt);
             writer.WriteBoolValue("read", Read);
             writer.WriteStringValue("read_at", ReadAt);

@@ -15,7 +15,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Field for type matcher.</summary>
+        /// <summary>Field for type matcher. Required for `literal` matchers, and must be `to`.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Email_rule_matcher_field? Field { get; set; }
         /// <summary>Type of matcher.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Email_rule_matcher_type? Type { get; set; }

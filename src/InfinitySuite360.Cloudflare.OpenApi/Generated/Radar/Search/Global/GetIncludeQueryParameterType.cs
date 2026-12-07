@@ -32,6 +32,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Radar.Search.Global
         #pragma warning disable CS1591
         CERTIFICATE_LOGS,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CVES")]
+        #pragma warning disable CS1591
+        CVES,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ORIGINS")]
         #pragma warning disable CS1591
         ORIGINS,

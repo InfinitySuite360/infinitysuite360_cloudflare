@@ -42,6 +42,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logs.Explorer.Query.Sql
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 507 status code</exception>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logs.Explorer.Query.Sql
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
+                { "422", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "507", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_QueryResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_QueryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
@@ -73,6 +75,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logs.Explorer.Query.Sql
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse">When receiving a 507 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,6 +93,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logs.Explorer.Query.Sql
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
+                { "422", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
                 { "507", global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_QueryResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Lex_QueryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

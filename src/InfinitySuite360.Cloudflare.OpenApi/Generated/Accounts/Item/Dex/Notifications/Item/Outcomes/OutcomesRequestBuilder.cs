@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.It
         {
         }
         /// <summary>
-        /// Lists observed device outcomes for a notification sendout. Sampling may omit outcomes; each result includes its sampling interval.
+        /// Lists observed device outcomes for a notification sendout.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.Item.Outcomes.OutcomesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.It
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.Item.Outcomes.OutcomesGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.Item.Outcomes.OutcomesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists observed device outcomes for a notification sendout. Sampling may omit outcomes; each result includes its sampling interval.
+        /// Lists observed device outcomes for a notification sendout.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.It
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Dex.Notifications.Item.Outcomes.OutcomesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists observed device outcomes for a notification sendout. Sampling may omit outcomes; each result includes its sampling interval.
+        /// Lists observed device outcomes for a notification sendout.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OutcomesRequestBuilderGetQueryParameters 

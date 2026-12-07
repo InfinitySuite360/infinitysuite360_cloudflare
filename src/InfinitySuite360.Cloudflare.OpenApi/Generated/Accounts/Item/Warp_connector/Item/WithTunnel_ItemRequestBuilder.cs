@@ -4,6 +4,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Conf
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Connections;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Connectors;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Failover;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Hostnames;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Token;
 using InfinitySuite360.Cloudflare.OpenApi.Models;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -41,6 +42,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Failover.FailoverRequestBuilder Failover
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Failover.FailoverRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The hostnames property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Hostnames.HostnamesRequestBuilder Hostnames
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Hostnames.HostnamesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The token property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.Token.TokenRequestBuilder Token

@@ -3,13 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
-    /// <summary>Open offers are proposed.</summary>
+    /// <summary>A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PayPerCrawl_PPUAgreement_status
     {
         [EnumMember(Value = "proposed")]
         #pragma warning disable CS1591
         Proposed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "accepted")]
+        #pragma warning disable CS1591
+        Accepted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "rejected")]
+        #pragma warning disable CS1591
+        Rejected,
         #pragma warning restore CS1591
     }
 }
