@@ -81,7 +81,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_GetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_GetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+        /// Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_PatchResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -107,7 +107,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_PatchResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_PatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+        /// Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Categories.Item.WithCategory_PostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -173,7 +173,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             return requestInfo;
         }
         /// <summary>
-        /// Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+        /// Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -196,7 +196,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             return requestInfo;
         }
         /// <summary>
-        /// Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+        /// Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

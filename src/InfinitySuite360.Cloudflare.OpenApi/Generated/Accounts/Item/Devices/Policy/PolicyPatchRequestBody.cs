@@ -21,10 +21,36 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
         public bool? AllowModeSwitch { get; set; }
         /// <summary>Whether to receive update notifications when a new version of the client is available.</summary>
         public bool? AllowUpdates { get; set; }
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>? AlwaysExclude { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy> AlwaysExclude { get; set; }
+#endif
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>? AlwaysInclude { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy> AlwaysInclude { get; set; }
+#endif
         /// <summary>The amount of time in seconds to reconnect after having been disabled.</summary>
         public double? AutoConnect { get; set; }
         /// <summary>Turn on the captive portal after the specified amount of time.</summary>
         public double? CaptivePortal { get; set; }
+        /// <summary>A description of the profile. Set to null to unset.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.</summary>
         public bool? DisableAutoFallback { get; set; }
         /// <summary>List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.</summary>
@@ -81,6 +107,15 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_service_mode_v2 ServiceModeV2 { get; set; }
 #endif
+        /// <summary>Deprecated and unused. This field is ignored by the server.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_speed_test_settings_request? SpeedTestSettings { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_speed_test_settings_request SpeedTestSettings { get; set; }
+#endif
         /// <summary>The URL to launch when the Send Feedback button is clicked.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -101,13 +136,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
 #endif
         /// <summary>Determines whether uninstalling the WARP client requires an override code. (Windows only).</summary>
         public bool? UninstallProtection { get; set; }
-        /// <summary>Virtual network access settings for the device.</summary>
+        /// <summary>Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks? VirtualNetworks { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks_update_request? VirtualNetworks { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks VirtualNetworks { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks_update_request VirtualNetworks { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.PolicyPatchRequestBody"/> and sets the default values.
@@ -150,8 +185,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
                 { "allow_mode_switch", n => { AllowModeSwitch = n.GetBoolValue(); } },
                 { "allow_updates", n => { AllowUpdates = n.GetBoolValue(); } },
                 { "allowed_to_leave", n => { AllowedToLeave = n.GetBoolValue(); } },
+                { "always_exclude", n => { AlwaysExclude = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "always_include", n => { AlwaysInclude = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "auto_connect", n => { AutoConnect = n.GetDoubleValue(); } },
                 { "captive_portal", n => { CaptivePortal = n.GetDoubleValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "disable_auto_fallback", n => { DisableAutoFallback = n.GetBoolValue(); } },
                 { "dns_search_suffixes", n => { DnsSearchSuffixes = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "enable_device_credential_authentication", n => { EnableDeviceCredentialAuthentication = n.GetBoolValue(); } },
@@ -165,11 +203,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
                 { "register_interface_ip_with_dns", n => { RegisterInterfaceIpWithDns = n.GetBoolValue(); } },
                 { "sccm_vpn_boundary_support", n => { SccmVpnBoundarySupport = n.GetBoolValue(); } },
                 { "service_mode_v2", n => { ServiceModeV2 = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_service_mode_v2>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_service_mode_v2.CreateFromDiscriminatorValue); } },
+                { "speed_test_settings", n => { SpeedTestSettings = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_speed_test_settings_request>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_speed_test_settings_request.CreateFromDiscriminatorValue); } },
                 { "support_url", n => { SupportUrl = n.GetStringValue(); } },
                 { "switch_locked", n => { SwitchLocked = n.GetBoolValue(); } },
                 { "tunnel_protocol", n => { TunnelProtocol = n.GetStringValue(); } },
                 { "uninstall_protection", n => { UninstallProtection = n.GetBoolValue(); } },
-                { "virtual_networks", n => { VirtualNetworks = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks.CreateFromDiscriminatorValue); } },
+                { "virtual_networks", n => { VirtualNetworks = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks_update_request>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks_update_request.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -182,8 +221,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
             writer.WriteBoolValue("allowed_to_leave", AllowedToLeave);
             writer.WriteBoolValue("allow_mode_switch", AllowModeSwitch);
             writer.WriteBoolValue("allow_updates", AllowUpdates);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>("always_exclude", AlwaysExclude);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Policy>("always_include", AlwaysInclude);
             writer.WriteDoubleValue("auto_connect", AutoConnect);
             writer.WriteDoubleValue("captive_portal", CaptivePortal);
+            writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("disable_auto_fallback", DisableAutoFallback);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix>("dns_search_suffixes", DnsSearchSuffixes);
             writer.WriteBoolValue("enable_device_credential_authentication", EnableDeviceCredentialAuthentication);
@@ -197,11 +239,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy
             writer.WriteBoolValue("register_interface_ip_with_dns", RegisterInterfaceIpWithDns);
             writer.WriteBoolValue("sccm_vpn_boundary_support", SccmVpnBoundarySupport);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_service_mode_v2>("service_mode_v2", ServiceModeV2);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_speed_test_settings_request>("speed_test_settings", SpeedTestSettings);
             writer.WriteStringValue("support_url", SupportUrl);
             writer.WriteBoolValue("switch_locked", SwitchLocked);
             writer.WriteStringValue("tunnel_protocol", TunnelProtocol);
             writer.WriteBoolValue("uninstall_protection", UninstallProtection);
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks>("virtual_networks", VirtualNetworks);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_virtual_networks_update_request>("virtual_networks", VirtualNetworks);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -33,13 +33,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
         {
         }
         /// <summary>
-        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot413Error">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot422Error">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot500Error">When receiving a 500 status code</exception>
@@ -57,6 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot400Error.CreateFromDiscriminatorValue },
+                { "413", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot413Error.CreateFromDiscriminatorValue },
                 { "422", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot422Error.CreateFromDiscriminatorValue },
                 { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot500Error.CreateFromDiscriminatorValue },
@@ -64,7 +66,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotPostResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -162,7 +164,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
             }
         }
         /// <summary>
-        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+        /// Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SnapshotRequestBuilderPostQueryParameters 

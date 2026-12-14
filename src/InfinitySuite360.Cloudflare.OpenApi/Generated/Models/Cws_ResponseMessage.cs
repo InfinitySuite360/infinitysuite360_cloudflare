@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>The code property</summary>
         public long? Code { get; set; }
+        /// <summary>The details property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_ErrorDetails? Details { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_ErrorDetails Details { get; set; }
+#endif
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "code", n => { Code = n.GetLongValue(); } },
+                { "details", n => { Details = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_ErrorDetails>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_ErrorDetails.CreateFromDiscriminatorValue); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_MessageSource>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_MessageSource.CreateFromDiscriminatorValue); } },
             };
@@ -61,6 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("code", Code);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_ErrorDetails>("details", Details);
             writer.WriteStringValue("message", Message);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_MessageSource>("source", Source);
         }

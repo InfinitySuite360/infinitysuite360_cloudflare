@@ -26,18 +26,18 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
         /// <summary>The messages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>? Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Messages { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message> Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message> Messages { get; set; }
 #endif
         /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Member>? Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>? Result { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Member> Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member> Result { get; set; }
 #endif
         /// <summary>The success property</summary>
         public bool? Success { get; set; }
@@ -67,8 +67,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors>(global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Member>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Member.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
         }
@@ -80,8 +80,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors>("errors", Errors);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>("messages", Messages);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Member>("result", Result);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>("messages", Messages);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>("result", Result);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);
         }

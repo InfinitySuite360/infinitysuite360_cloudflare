@@ -63,6 +63,38 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> AlertTriggerPreferences { get; set; }
 #endif
+        /// <summary>Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom_analytics requires it when alert_trigger_preferences is slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at most 24h, and for the z-score types at least six times alert_trigger_preferences_short_window.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AlertTriggerPreferencesLongWindow { get; set; }
+#nullable restore
+#else
+        public List<string> AlertTriggerPreferencesLongWindow { get; set; }
+#endif
+        /// <summary>Usage depends on specific alert type. Takes at most one value, a number as a string.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AlertTriggerPreferencesMinimumThreshold { get; set; }
+#nullable restore
+#else
+        public List<string> AlertTriggerPreferencesMinimumThreshold { get; set; }
+#endif
+        /// <summary>Used for configuring custom_analytics, which requires it. Takes exactly one value, the operator that compares the result with alert_trigger_preferences_value. It must be `&lt;` unless alert_trigger_preferences is threshold.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_alert_trigger_preferences_operator?>? AlertTriggerPreferencesOperator { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_alert_trigger_preferences_operator?> AlertTriggerPreferencesOperator { get; set; }
+#endif
+        /// <summary>Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom_analytics requires it, and it must be at least 1m there. queues_lag_alert requires it, at least 5m.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AlertTriggerPreferencesShortWindow { get; set; }
+#nullable restore
+#else
+        public List<string> AlertTriggerPreferencesShortWindow { get; set; }
+#endif
         /// <summary>Usage depends on specific alert type</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -118,6 +150,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #nullable restore
 #else
         public List<string> EventType { get; set; }
+#endif
+        /// <summary>Used for configuring custom_analytics when source is sql_api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&apos;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&apos;s omitted, the API sets it to that minimum.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExecutionInterval { get; set; }
+#nullable restore
+#else
+        public List<string> ExecutionInterval { get; set; }
 #endif
         /// <summary>Usage depends on specific alert type</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -295,6 +335,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> Slo { get; set; }
 #endif
+        /// <summary>Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_source?>? Source { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_source?> Source { get; set; }
+#endif
         /// <summary>Used for configuring health_check_status_notification</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -422,6 +470,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "affected_locations", n => { AffectedLocations = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "airport_code", n => { AirportCode = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "alert_trigger_preferences", n => { AlertTriggerPreferences = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "alert_trigger_preferences_long_window", n => { AlertTriggerPreferencesLongWindow = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "alert_trigger_preferences_minimum_threshold", n => { AlertTriggerPreferencesMinimumThreshold = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "alert_trigger_preferences_operator", n => { AlertTriggerPreferencesOperator = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_alert_trigger_preferences_operator>()?.AsList(); } },
+                { "alert_trigger_preferences_short_window", n => { AlertTriggerPreferencesShortWindow = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "alert_trigger_preferences_value", n => { AlertTriggerPreferencesValue = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "check_id", n => { CheckId = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "enabled", n => { Enabled = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -429,6 +481,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "event", n => { Event = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "event_source", n => { EventSource = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "event_type", n => { EventType = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "execution_interval", n => { ExecutionInterval = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "group_by", n => { GroupBy = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "health_check_id", n => { HealthCheckId = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "incident_impact", n => { IncidentImpact = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_incident_impact>()?.AsList(); } },
@@ -451,6 +504,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "selectors", n => { Selectors = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "services", n => { Services = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "slo", n => { Slo = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "source", n => { Source = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_source>()?.AsList(); } },
                 { "status", n => { Status = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "target_hostname", n => { TargetHostname = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "target_ip", n => { TargetIp = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -478,6 +532,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteCollectionOfPrimitiveValues<string>("affected_locations", AffectedLocations);
             writer.WriteCollectionOfPrimitiveValues<string>("airport_code", AirportCode);
             writer.WriteCollectionOfPrimitiveValues<string>("alert_trigger_preferences", AlertTriggerPreferences);
+            writer.WriteCollectionOfPrimitiveValues<string>("alert_trigger_preferences_long_window", AlertTriggerPreferencesLongWindow);
+            writer.WriteCollectionOfPrimitiveValues<string>("alert_trigger_preferences_minimum_threshold", AlertTriggerPreferencesMinimumThreshold);
+            writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_alert_trigger_preferences_operator>("alert_trigger_preferences_operator", AlertTriggerPreferencesOperator);
+            writer.WriteCollectionOfPrimitiveValues<string>("alert_trigger_preferences_short_window", AlertTriggerPreferencesShortWindow);
             writer.WriteCollectionOfPrimitiveValues<string>("alert_trigger_preferences_value", AlertTriggerPreferencesValue);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("check_id", CheckId);
             writer.WriteCollectionOfPrimitiveValues<string>("enabled", Enabled);
@@ -485,6 +543,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteCollectionOfPrimitiveValues<string>("event", Event);
             writer.WriteCollectionOfPrimitiveValues<string>("event_source", EventSource);
             writer.WriteCollectionOfPrimitiveValues<string>("event_type", EventType);
+            writer.WriteCollectionOfPrimitiveValues<string>("execution_interval", ExecutionInterval);
             writer.WriteCollectionOfPrimitiveValues<string>("group_by", GroupBy);
             writer.WriteCollectionOfPrimitiveValues<string>("health_check_id", HealthCheckId);
             writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_incident_impact>("incident_impact", IncidentImpact);
@@ -507,6 +566,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteCollectionOfPrimitiveValues<string>("selectors", Selectors);
             writer.WriteCollectionOfPrimitiveValues<string>("services", Services);
             writer.WriteCollectionOfPrimitiveValues<string>("slo", Slo);
+            writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_filters_source>("source", Source);
             writer.WriteCollectionOfPrimitiveValues<string>("status", Status);
             writer.WriteCollectionOfPrimitiveValues<string>("target_hostname", TargetHostname);
             writer.WriteCollectionOfPrimitiveValues<string>("target_ip", TargetIp);

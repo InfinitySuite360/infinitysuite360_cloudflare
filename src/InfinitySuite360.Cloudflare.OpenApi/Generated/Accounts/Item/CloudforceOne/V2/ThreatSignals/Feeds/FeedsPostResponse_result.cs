@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Beta. Article stats of the feed, counted when the feed is read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_articles? Articles { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_articles Articles { get; set; }
+#endif
         /// <summary>Feed category identifier. Null when unset.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +66,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         public bool? Enabled { get; set; }
         /// <summary>The id property</summary>
         public Guid? Id { get; set; }
+        /// <summary>Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_issues>? Issues { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_issues> Issues { get; set; }
+#endif
         /// <summary>The last_polled_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,6 +81,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
 #nullable restore
 #else
         public string LastPolledAt { get; set; }
+#endif
+        /// <summary>Beta. Polling health of the feed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_poll? Poll { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_poll Poll { get; set; }
 #endif
         /// <summary>The poll_interval_s property</summary>
         public int? PollIntervalS { get; set; }
@@ -143,6 +167,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "articles", n => { Articles = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_articles>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_articles.CreateFromDiscriminatorValue); } },
                 { "category_id", n => { CategoryId = n.GetStringValue(); } },
                 { "category_name", n => { CategoryName = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
@@ -150,7 +175,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "issues", n => { Issues = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_issues>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_issues.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "last_polled_at", n => { LastPolledAt = n.GetStringValue(); } },
+                { "poll", n => { Poll = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_poll>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_poll.CreateFromDiscriminatorValue); } },
                 { "poll_interval_s", n => { PollIntervalS = n.GetIntValue(); } },
                 { "source_type", n => { SourceType = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -168,6 +195,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_articles>("articles", Articles);
             writer.WriteStringValue("category_id", CategoryId);
             writer.WriteStringValue("category_name", CategoryName);
             writer.WriteStringValue("created_at", CreatedAt);
@@ -175,7 +203,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteGuidValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_issues>("issues", Issues);
             writer.WriteStringValue("last_polled_at", LastPolledAt);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Feeds.FeedsPostResponse_result_poll>("poll", Poll);
             writer.WriteIntValue("poll_interval_s", PollIntervalS);
             writer.WriteStringValue("source_type", SourceType);
             writer.WriteStringValue("status", Status);

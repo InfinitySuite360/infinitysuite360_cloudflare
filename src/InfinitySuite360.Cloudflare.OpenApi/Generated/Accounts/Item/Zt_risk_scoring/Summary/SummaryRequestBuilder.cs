@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summ
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SummaryRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/zt_risk_scoring/summary", pathParameters)
+        public SummaryRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/zt_risk_scoring/summary{?direction*,order_by*,page*,per_page*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,44 +30,44 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summ
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SummaryRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/zt_risk_scoring/summary", rawUrl)
+        public SummaryRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/zt_risk_scoring/summary{?direction*,order_by*,page*,per_page*}", rawUrl)
         {
         }
         /// <summary>
-        /// Gets an aggregate summary of risk scores across the account, including distribution and trends.
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryGetResponse"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_RiskSummaryResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Dlp_apiResponseCommonFailure">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_RiskSummaryResponse?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder.SummaryRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryGetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_RiskSummaryResponse> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder.SummaryRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Dlp_apiResponseCommonFailure.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_RiskSummaryResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_RiskSummaryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets an aggregate summary of risk scores across the account, including distribution and trends.
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder.SummaryRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder.SummaryRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -83,6 +83,25 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summ
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.SummaryRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Gets the users in an account that have risk events, with the highest recorded risk level, the eventcount, and the time of the last event for each user. The server reads risk events from at most180 days before the current time, and after the last reset of each user.Returns 404 when the request reaches a server outside of the configured region of the account.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SummaryRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Sort direction.</summary>
+            [QueryParameter("direction")]
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.GetDirectionQueryParameterType? Direction { get; set; }
+            /// <summary>Field to sort the users by.</summary>
+            [QueryParameter("order_by")]
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Summary.GetOrder_byQueryParameterType? OrderBy { get; set; }
+            /// <summary>Page number, starting at 1.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Number of results per page. The server uses 100 for a larger value.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
         }
     }
 }

@@ -12,7 +12,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     public partial class AigBilling_GetTopupEligibilityV2Result_payment_methods : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Card brand. Present for cards.</summary>
+        /// <summary>Card brand. Present for cards, including cards saved in a wallet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Brand { get; set; }
@@ -20,9 +20,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Brand { get; set; }
 #endif
-        /// <summary>Expiration month, 1 to 12. Present for cards.</summary>
+        /// <summary>Expiration month, 1 to 12. Present for cards, including cards saved in a wallet.</summary>
         public int? ExpMonth { get; set; }
-        /// <summary>Four-digit expiration year. Present for cards.</summary>
+        /// <summary>Four-digit expiration year. Present for cards, including cards saved in a wallet.</summary>
         public int? ExpYear { get; set; }
         /// <summary>Payment method identifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Whether this is the account&apos;s default payment method.</summary>
         public bool? IsDefault { get; set; }
-        /// <summary>Last 4 digits. Present for cards.</summary>
+        /// <summary>Last 4 digits. Present for cards, including cards saved in a wallet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Last4 { get; set; }
@@ -42,7 +42,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Last4 { get; set; }
 #endif
-        /// <summary>Payment method type.</summary>
+        /// <summary>Payment method type. A card saved in a wallet has the wallet type and its card details. `link` is a card saved with Link, which has card details, or a Link payment that no card funds, which has none.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityV2Result_payment_methods_type? Type { get; set; }
         /// <summary>Why this payment method can&apos;t pay for a top-up. Present only when `usable` is false.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityV2Result_payment_methods_unusable_reason? UnusableReason { get; set; }

@@ -25,7 +25,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Endpoint { get; set; }
 #endif
-        /// <summary>Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.</summary>
+        /// <summary>Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.</summary>
+        public bool? ForwardClientIpHeaders { get; set; }
+        /// <summary>Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.</summary>
         [Obsolete("")]
         public bool? HideOriginalIp { get; set; }
         /// <summary>Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).</summary>
@@ -65,6 +67,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
+                { "forwardClientIpHeaders", n => { ForwardClientIpHeaders = n.GetBoolValue(); } },
                 { "hideOriginalIp", n => { HideOriginalIp = n.GetBoolValue(); } },
                 { "measurementId", n => { MeasurementId = n.GetStringValue(); } },
                 { "setUpTag", n => { SetUpTag = n.GetBoolValue(); } },
@@ -79,6 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("endpoint", Endpoint);
+            writer.WriteBoolValue("forwardClientIpHeaders", ForwardClientIpHeaders);
             writer.WriteBoolValue("hideOriginalIp", HideOriginalIp);
             writer.WriteStringValue("measurementId", MeasurementId);
             writer.WriteBoolValue("setUpTag", SetUpTag);

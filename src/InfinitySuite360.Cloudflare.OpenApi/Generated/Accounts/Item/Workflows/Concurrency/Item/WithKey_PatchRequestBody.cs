@@ -14,7 +14,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrenc
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Maximum number of steps that may concurrently hold this key.</summary>
+        /// <summary>Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.</summary>
         public int? Limit { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Concurrency.Item.WithKey_PatchRequestBody"/> and sets the default values.

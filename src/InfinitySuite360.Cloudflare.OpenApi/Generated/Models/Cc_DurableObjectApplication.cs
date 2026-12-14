@@ -21,6 +21,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string AccountId { get; set; }
 #endif
+        /// <summary>An identifier for a specific rollout within an application.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ActiveRolloutId { get; set; }
+#nullable restore
+#else
+        public string ActiveRolloutId { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Application-wide settings for a Durable Object-managed application.</summary>
@@ -97,6 +105,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string UpdatedAt { get; set; }
 #endif
+        /// <summary>The latest application configuration version.</summary>
+        public int? Version { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplication"/> and sets the default values.
         /// </summary>
@@ -123,6 +133,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "account_id", n => { AccountId = n.GetStringValue(); } },
+                { "active_rollout_id", n => { ActiveRolloutId = n.GetStringValue(); } },
                 { "configuration", n => { Configuration = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration.CreateFromDiscriminatorValue); } },
                 { "constraints", n => { Constraints = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConstraints>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConstraints.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
@@ -133,6 +144,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "observability", n => { Observability = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationObservability>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationObservability.CreateFromDiscriminatorValue); } },
                 { "scheduling_policy", n => { SchedulingPolicy = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationSchedulingPolicy>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
+                { "version", n => { Version = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -143,6 +155,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("account_id", AccountId);
+            writer.WriteStringValue("active_rollout_id", ActiveRolloutId);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConfiguration>("configuration", Configuration);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationConstraints>("constraints", Constraints);
             writer.WriteStringValue("created_at", CreatedAt);
@@ -153,6 +166,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationObservability>("observability", Observability);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_DurableObjectApplicationSchedulingPolicy>("scheduling_policy", SchedulingPolicy);
             writer.WriteStringValue("updated_at", UpdatedAt);
+            writer.WriteIntValue("version", Version);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

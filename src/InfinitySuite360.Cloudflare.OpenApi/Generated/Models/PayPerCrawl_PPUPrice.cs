@@ -20,7 +20,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? EffectiveAt { get; set; }
         /// <summary>The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead.</summary>
         public DateTimeOffset? ExpiresAt { get; set; }
-        /// <summary>Price in microcents. 1 USD = 100,000,000 microcents.</summary>
+        /// <summary>Price of one use in microcents. 1 USD = 100,000,000 microcents.</summary>
         public int? PriceUsdMicrocents { get; set; }
         /// <summary>The status property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPrice_status? Status { get; set; }

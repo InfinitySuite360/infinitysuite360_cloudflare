@@ -160,11 +160,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_scriptResponseUploadSingle?> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_scriptResponseUploadSingle?> PutAsync(MultipartBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_scriptResponseUploadSingle> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_scriptResponseUploadSingle> PutAsync(MultipartBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -217,11 +217,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(MultipartBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_namePutRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(MultipartBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Scripts.Item.WithScript_nameItemRequestBuilder.WithScript_nameItemRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

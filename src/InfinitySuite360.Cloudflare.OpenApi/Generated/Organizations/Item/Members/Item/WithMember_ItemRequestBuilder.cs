@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_DeleteResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_DeleteResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,7 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "XXX", global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4ErrorResponse.CreateFromDiscriminatorValue },
+                { "XXX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_DeleteResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_DeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -62,7 +62,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_GetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_GetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -75,7 +75,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "XXX", global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4ErrorResponse.CreateFromDiscriminatorValue },
+                { "XXX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_GetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_GetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

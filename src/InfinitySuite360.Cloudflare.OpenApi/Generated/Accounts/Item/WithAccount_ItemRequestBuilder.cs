@@ -74,6 +74,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Monetization;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Moq;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Move;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Mtls_certificates;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Oauth_clients;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Observability;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One;
@@ -120,6 +121,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Vectorize;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Vuln_scanner;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows;
@@ -512,6 +514,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Mtls_certificates.Mtls_certificatesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The networkquality property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality.NetworkqualityRequestBuilder Networkquality
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Networkquality.NetworkqualityRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The oauth_clients property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Oauth_clients.Oauth_clientsRequestBuilder Oauth_clients
         {
@@ -741,6 +748,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder Waiting_rooms
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The warp property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp.WarpRequestBuilder Warp
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp.WarpRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The warp_connector property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Warp_connectorRequestBuilder Warp_connector

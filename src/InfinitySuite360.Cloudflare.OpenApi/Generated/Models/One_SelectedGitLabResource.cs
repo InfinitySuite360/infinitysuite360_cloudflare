@@ -38,6 +38,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Path { get; set; }
 #endif
+        /// <summary>URI of the GitLab resource page.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Uri { get; set; }
+#nullable restore
+#else
+        public string Uri { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SelectedGitLabResource"/> and sets the default values.
         /// </summary>
@@ -66,6 +74,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
+                { "uri", n => { Uri = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -78,6 +87,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("path", Path);
+            writer.WriteStringValue("uri", Uri);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

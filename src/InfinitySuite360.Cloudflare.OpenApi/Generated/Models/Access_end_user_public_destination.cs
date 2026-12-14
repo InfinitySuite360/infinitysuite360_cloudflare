@@ -24,7 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The type property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_end_user_public_destination_type? Type { get; set; }
-        /// <summary>The public hostname and optional path to secure.</summary>
+        /// <summary>The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Uri { get; set; }

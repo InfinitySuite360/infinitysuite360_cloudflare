@@ -18,7 +18,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Use this value to accept or reject this specific pending proposal.</summary>
         public long? PriceId { get; set; }
-        /// <summary>The price_usd_microcents property</summary>
+        /// <summary>Proposed price of one use in microcents.</summary>
         public int? PriceUsdMicrocents { get; set; }
         /// <summary>The zone_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

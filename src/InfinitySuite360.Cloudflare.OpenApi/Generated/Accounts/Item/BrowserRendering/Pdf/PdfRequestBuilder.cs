@@ -40,6 +40,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf413Error">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf422Error">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf500Error">When receiving a 500 status code</exception>
@@ -57,6 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf400Error.CreateFromDiscriminatorValue },
+                { "413", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf413Error.CreateFromDiscriminatorValue },
                 { "422", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf422Error.CreateFromDiscriminatorValue },
                 { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Pdf.Pdf500Error.CreateFromDiscriminatorValue },

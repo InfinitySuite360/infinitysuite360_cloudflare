@@ -26,10 +26,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
         /// <summary>The messages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>? Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Messages { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message> Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message> Messages { get; set; }
 #endif
         /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -42,10 +42,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
         /// <summary>The result_info property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_PageTokenResultInfo? ResultInfo { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_PageTokenResultInfo? ResultInfo { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_PageTokenResultInfo ResultInfo { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_PageTokenResultInfo ResultInfo { get; set; }
 #endif
         /// <summary>The success property</summary>
         public bool? Success { get; set; }
@@ -75,9 +75,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse_errors>(global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse_errors.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse.AccountsGetResponse_result>(global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse.AccountsGetResponse_result.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "result_info", n => { ResultInfo = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_PageTokenResultInfo>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_PageTokenResultInfo.CreateFromDiscriminatorValue); } },
+                { "result_info", n => { ResultInfo = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_PageTokenResultInfo>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_PageTokenResultInfo.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
         }
@@ -89,33 +89,33 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse_errors>("errors", Errors);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>("messages", Messages);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>("messages", Messages);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse.AccountsGetResponse_result>("result", Result);
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_PageTokenResultInfo>("result_info", ResultInfo);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_PageTokenResultInfo>("result_info", ResultInfo);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_LegacyAccount"/>
+        /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_LegacyAccount"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountsGetResponse_result : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account"/></summary>
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account? OrganizationsApiAccount { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account? OrganizationsAccount { get; set; }
 #nullable restore
 #else
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account OrganizationsApiAccount { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account OrganizationsAccount { get; set; }
 #endif
-            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_LegacyAccount"/></summary>
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_LegacyAccount"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_LegacyAccount? OrganizationsApiLegacyAccount { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_LegacyAccount? OrganizationsLegacyAccount { get; set; }
 #nullable restore
 #else
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_LegacyAccount OrganizationsApiLegacyAccount { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_LegacyAccount OrganizationsLegacyAccount { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -126,8 +126,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var result = new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse.AccountsGetResponse_result();
-                result.OrganizationsApiAccount = new global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account();
-                result.OrganizationsApiLegacyAccount = new global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_LegacyAccount();
+                result.OrganizationsAccount = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account();
+                result.OrganizationsLegacyAccount = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_LegacyAccount();
                 return result;
             }
             /// <summary>
@@ -136,9 +136,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(OrganizationsApiAccount != null || OrganizationsApiLegacyAccount != null)
+                if(OrganizationsAccount != null || OrganizationsLegacyAccount != null)
                 {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationsApiAccount, OrganizationsApiLegacyAccount);
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(OrganizationsAccount, OrganizationsLegacyAccount);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -149,7 +149,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Account>(null, OrganizationsApiAccount, OrganizationsApiLegacyAccount);
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account>(null, OrganizationsAccount, OrganizationsLegacyAccount);
             }
         }
     }

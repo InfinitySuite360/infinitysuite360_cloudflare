@@ -16,7 +16,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents.</summary>
         public long? TotalPriceUsdMicrocents { get; set; }
-        /// <summary>Number of reported usage events in the selected window.</summary>
+        /// <summary>Number of units reported by those usage events. A zone usage event contributes one unit.</summary>
+        public long? UnitCount { get; set; }
+        /// <summary>Number of reported usage events in the selected window. An event counts once, however many units it reports.</summary>
         public long? UsageCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUUsageStatsTotals"/> and sets the default values.
@@ -44,6 +46,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "total_price_usd_microcents", n => { TotalPriceUsdMicrocents = n.GetLongValue(); } },
+                { "unit_count", n => { UnitCount = n.GetLongValue(); } },
                 { "usage_count", n => { UsageCount = n.GetLongValue(); } },
             };
         }
@@ -55,6 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("total_price_usd_microcents", TotalPriceUsdMicrocents);
+            writer.WriteLongValue("unit_count", UnitCount);
             writer.WriteLongValue("usage_count", UsageCount);
             writer.WriteAdditionalData(AdditionalData);
         }

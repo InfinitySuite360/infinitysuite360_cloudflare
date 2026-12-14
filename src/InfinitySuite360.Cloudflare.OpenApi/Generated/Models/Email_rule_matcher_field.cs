@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
-    /// <summary>Field for type matcher.</summary>
+    /// <summary>Field for type matcher. Required for `literal` matchers, and must be `to`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Email_rule_matcher_field
     {

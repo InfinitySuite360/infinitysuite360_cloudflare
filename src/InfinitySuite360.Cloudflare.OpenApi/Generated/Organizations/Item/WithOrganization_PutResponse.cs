@@ -26,18 +26,18 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item
         /// <summary>The messages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>? Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Messages { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message> Messages { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message> Messages { get; set; }
 #endif
         /// <summary>References an Organization in the Cloudflare data model.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Organization? Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Organization? Result { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Organization Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Organization Result { get; set; }
 #endif
         /// <summary>The success property</summary>
         public bool? Success { get; set; }
@@ -67,8 +67,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.WithOrganization_PutResponse_errors>(global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.WithOrganization_PutResponse_errors.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Organization>(global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Organization.CreateFromDiscriminatorValue); } },
+                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Organization>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Organization.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
         }
@@ -80,8 +80,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.WithOrganization_PutResponse_errors>("errors", Errors);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_V4Message>("messages", Messages);
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.OrganizationsApi_Organization>("result", Result);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>("messages", Messages);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Organization>("result", Result);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);
         }

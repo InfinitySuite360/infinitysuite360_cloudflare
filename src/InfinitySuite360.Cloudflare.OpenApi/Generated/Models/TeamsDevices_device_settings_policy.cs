@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public double? CaptivePortal { get; set; }
         /// <summary>Whether the policy is the account default. WARP group profiles cannot set this field.</summary>
         public bool? Default { get; set; }
-        /// <summary>A description of the policy.</summary>
+        /// <summary>A description of the profile.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -130,7 +130,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.</summary>
         public double? Precedence { get; set; }
-        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.</summary>
+        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_profile_type? ProfileType { get; set; }
         /// <summary>Determines if the operating system will register WARP&apos;s local interface IP with your on-premises DNS server.</summary>
         public bool? RegisterInterfaceIpWithDns { get; set; }

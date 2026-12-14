@@ -30,13 +30,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg> Messages { get; set; }
 #endif
-        /// <summary>The result property</summary>
+        /// <summary>The operator configuration as write responses return it. Requests cannot set cf_verified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfiguration? Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus? Result { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfiguration Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus Result { get; set; }
 #endif
         /// <summary>The result_info property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -75,7 +75,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfiguration>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfiguration.CreateFromDiscriminatorValue); } },
+                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus.CreateFromDiscriminatorValue); } },
                 { "result_info", n => { ResultInfo = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_ResultInfo>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_ResultInfo.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
@@ -89,7 +89,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg>("errors", Errors);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg>("messages", Messages);
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfiguration>("result", Result);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus>("result", Result);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_ResultInfo>("result_info", ResultInfo);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);

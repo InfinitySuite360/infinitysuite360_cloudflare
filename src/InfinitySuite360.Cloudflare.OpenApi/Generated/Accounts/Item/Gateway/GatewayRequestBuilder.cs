@@ -13,6 +13,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Locations;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Logging;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Operations;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Pacfiles;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Profiles;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Proxy_endpoints;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules;
 using InfinitySuite360.Cloudflare.OpenApi.Models;
@@ -96,6 +97,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Pacfiles.PacfilesRequestBuilder Pacfiles
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Pacfiles.PacfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The profiles property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Profiles.ProfilesRequestBuilder Profiles
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Profiles.ProfilesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The proxy_endpoints property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Proxy_endpoints.Proxy_endpointsRequestBuilder Proxy_endpoints

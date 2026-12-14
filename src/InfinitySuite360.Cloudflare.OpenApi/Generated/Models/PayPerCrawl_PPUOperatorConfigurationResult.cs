@@ -14,10 +14,22 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.</summary>
+        /// <summary>How the operator pays for billable usage. manual until the account&apos;s Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationResult_billing_method? BillingMethod { get; private set; }
+        /// <summary>Whether Cloudflare has verified the operator. Set by Cloudflare only.</summary>
+        public bool? CfVerified { get; private set; }
+        /// <summary>Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.</summary>
         public int? DefaultPriceUsdMicrocents { get; set; }
         /// <summary>The enabled property</summary>
         public bool? Enabled { get; set; }
+        /// <summary>Stable pay-per-use buyer identifier, which deals and the publisher&apos;s usage stats name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id { get; set; }
+#nullable restore
+#else
+        public string Id { get; set; }
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -26,8 +38,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>When this operator was classified for local-only, non-billable settlement. Null for billable operators. Immutable.</summary>
-        public DateTimeOffset? NonBillableSince { get; private set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationResult"/> and sets the default values.
         /// </summary>
@@ -53,10 +63,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "billing_method", n => { BillingMethod = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationResult_billing_method>(); } },
+                { "cf_verified", n => { CfVerified = n.GetBoolValue(); } },
                 { "default_price_usd_microcents", n => { DefaultPriceUsdMicrocents = n.GetIntValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "non_billable_since", n => { NonBillableSince = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -68,6 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("default_price_usd_microcents", DefaultPriceUsdMicrocents);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

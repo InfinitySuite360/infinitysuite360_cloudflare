@@ -60,7 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Magic.Bgp.Settings
         /// Modifies the BGP settings for an account, including the default ASN and redistribution configuration.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Magic_magic_bgp_settings_response"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields that are omitted or null keep their current values.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Magic_apiResponseCommonFailure">When receiving a 4XX status code</exception>
@@ -104,7 +104,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Magic.Bgp.Settings
         /// Modifies the BGP settings for an account, including the default ASN and redistribution configuration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields that are omitted or null keep their current values.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

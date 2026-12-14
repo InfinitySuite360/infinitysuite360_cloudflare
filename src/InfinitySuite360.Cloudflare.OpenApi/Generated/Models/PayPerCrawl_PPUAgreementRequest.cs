@@ -7,22 +7,39 @@ using System.IO;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
+    /// <summary>
+    /// A price agreement to propose. Labels say what it prices, such as its content type and its unit. A buyer that needs a unit no label names suggests one with suggested_unit and its description. It needs labels, a suggested_unit, or both.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PayPerCrawl_PPUAgreementRequest : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Offered price per use in USD microcents. Omit it or send null when no price is agreed yet.</summary>
-        public long? PriceUsdMicrocents { get; set; }
-        /// <summary>Identifier of the publisher the offer is made to.</summary>
+        /// <summary>What the suggested unit is. Required with suggested_unit and not allowed without it. Surrounding whitespace is removed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PublisherId { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public string PublisherId { get; set; }
+        public string Description { get; set; }
+#endif
+        /// <summary>Labels that say what the price agreement prices, such as its content type and its unit. Each must be known to Cloudflare and listed once, and the terms labels are refused. They may be omitted when suggested_unit says what is priced.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Labels { get; set; }
+#nullable restore
+#else
+        public List<string> Labels { get; set; }
+#endif
+        /// <summary>Proposed price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Omit it or send null to leave the price open; the price agreement cannot be accepted until it has one.</summary>
+        public long? PriceUsdMicrocents { get; set; }
+        /// <summary>A unit of use the buyer suggests for a price agreement, when no label names it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SuggestedUnit { get; set; }
+#nullable restore
+#else
+        public string SuggestedUnit { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUAgreementRequest"/> and sets the default values.
@@ -49,8 +66,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "price_usd_microcents", n => { PriceUsdMicrocents = n.GetLongValue(); } },
-                { "publisher_id", n => { PublisherId = n.GetStringValue(); } },
+                { "suggested_unit", n => { SuggestedUnit = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -60,8 +79,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("description", Description);
+            writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteLongValue("price_usd_microcents", PriceUsdMicrocents);
-            writer.WriteStringValue("publisher_id", PublisherId);
+            writer.WriteStringValue("suggested_unit", SuggestedUnit);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

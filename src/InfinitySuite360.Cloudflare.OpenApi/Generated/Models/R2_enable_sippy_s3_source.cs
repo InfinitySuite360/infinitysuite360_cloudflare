@@ -23,7 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>URL to the S3-compatible API of the bucket.</summary>
+        /// <summary>URL to the S3-compatible API of the bucket.Must be an `https://` URL. It must not contain credentials, aquery string or a fragment, and its hostname must not be an R2or Cloudflare-internal host, `localhost`, a`.local`/`.localdomain`/`.internal`/`.arpa` name, asingle-label name, or aprivate, loopback, link-local or reserved IP address literal.A URL containing `cloudflarestorage.com` anywhere is alsorejected. Hostnames are not resolved during validation.Redirects from the source are only followed to URLs that meetthe same rules.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BucketUrl { get; set; }

@@ -8,27 +8,44 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request"/>
+    /// A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class TeamsDevices_split_tunnel_request : IComposedTypeWrapper, IParsable
+    public partial class TeamsDevices_split_tunnel_request : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request"/></summary>
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request? TeamsDevicesExcludeSplitTunnelWithAddressRequest { get; set; }
+        public string? Address { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request TeamsDevicesExcludeSplitTunnelWithAddressRequest { get; set; }
+        public string Address { get; set; }
 #endif
-        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request"/></summary>
+        /// <summary>A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request? TeamsDevicesExcludeSplitTunnelWithHostRequest { get; set; }
+        public string? Description { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request TeamsDevicesExcludeSplitTunnelWithHostRequest { get; set; }
+        public string Description { get; set; }
 #endif
+        /// <summary>The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Host { get; set; }
+#nullable restore
+#else
+        public string Host { get; set; }
+#endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_split_tunnel_request"/> and sets the default values.
+        /// </summary>
+        public TeamsDevices_split_tunnel_request()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -37,17 +54,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public static global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_split_tunnel_request CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_split_tunnel_request();
-            if("teams-devices_exclude_split_tunnel_with_address_request".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                result.TeamsDevicesExcludeSplitTunnelWithAddressRequest = new global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request();
-            }
-            else if("teams-devices_exclude_split_tunnel_with_host_request".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                result.TeamsDevicesExcludeSplitTunnelWithHostRequest = new global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request();
-            }
-            return result;
+            return new global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_split_tunnel_request();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -55,15 +62,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if(TeamsDevicesExcludeSplitTunnelWithAddressRequest != null)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                return TeamsDevicesExcludeSplitTunnelWithAddressRequest.GetFieldDeserializers();
-            }
-            else if(TeamsDevicesExcludeSplitTunnelWithHostRequest != null)
-            {
-                return TeamsDevicesExcludeSplitTunnelWithHostRequest.GetFieldDeserializers();
-            }
-            return new Dictionary<string, Action<IParseNode>>();
+                { "address", n => { Address = n.GetStringValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "host", n => { Host = n.GetStringValue(); } },
+            };
         }
         /// <summary>
         /// Serializes information the current object
@@ -72,14 +76,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(TeamsDevicesExcludeSplitTunnelWithAddressRequest != null)
-            {
-                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_address_request>(null, TeamsDevicesExcludeSplitTunnelWithAddressRequest);
-            }
-            else if(TeamsDevicesExcludeSplitTunnelWithHostRequest != null)
-            {
-                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_exclude_split_tunnel_with_host_request>(null, TeamsDevicesExcludeSplitTunnelWithHostRequest);
-            }
+            writer.WriteStringValue("address", Address);
+            writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("host", Host);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

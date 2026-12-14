@@ -45,6 +45,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_r
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw409Error">When receiving a 409 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw500Error">When receiving a 500 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw503Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_rawPostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailSending_SendRawRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,6 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_r
                 { "409", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw409Error.CreateFromDiscriminatorValue },
                 { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw500Error.CreateFromDiscriminatorValue },
+                { "503", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_raw503Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_rawPostResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Email.Sending.Send_raw.Send_rawPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

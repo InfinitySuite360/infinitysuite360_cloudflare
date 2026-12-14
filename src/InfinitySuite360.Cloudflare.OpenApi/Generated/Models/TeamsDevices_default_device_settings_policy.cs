@@ -26,6 +26,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public double? CaptivePortal { get; set; }
         /// <summary>Whether the policy will be applied to matching devices.</summary>
         public bool? Default { get; set; }
+        /// <summary>A description of the profile.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.</summary>
         public bool? DisableAutoFallback { get; set; }
         /// <summary>List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.</summary>
@@ -96,7 +104,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string PolicyId { get; set; }
 #endif
-        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.</summary>
+        /// <summary>The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_profile_type? ProfileType { get; set; }
         /// <summary>Determines if the operating system will register WARP&apos;s local interface IP with your on-premises DNS server.</summary>
         public bool? RegisterInterfaceIpWithDns { get; set; }
@@ -184,6 +192,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "auto_connect", n => { AutoConnect = n.GetDoubleValue(); } },
                 { "captive_portal", n => { CaptivePortal = n.GetDoubleValue(); } },
                 { "default", n => { Default = n.GetBoolValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "disable_auto_fallback", n => { DisableAutoFallback = n.GetBoolValue(); } },
                 { "dns_search_suffixes", n => { DnsSearchSuffixes = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "enable_device_credential_authentication", n => { EnableDeviceCredentialAuthentication = n.GetBoolValue(); } },
@@ -222,6 +231,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteDoubleValue("auto_connect", AutoConnect);
             writer.WriteDoubleValue("captive_portal", CaptivePortal);
             writer.WriteBoolValue("default", Default);
+            writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("disable_auto_fallback", DisableAutoFallback);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_dns_search_suffix>("dns_search_suffixes", DnsSearchSuffixes);
             writer.WriteBoolValue("enabled", Enabled);

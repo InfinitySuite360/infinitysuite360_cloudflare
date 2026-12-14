@@ -24,7 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Routing rule status.</summary>
         public bool? Enabled { get; set; }
-        /// <summary>Matching patterns to forward to your actions.</summary>
+        /// <summary>Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Email_rule_matcher>? Matchers { get; set; }

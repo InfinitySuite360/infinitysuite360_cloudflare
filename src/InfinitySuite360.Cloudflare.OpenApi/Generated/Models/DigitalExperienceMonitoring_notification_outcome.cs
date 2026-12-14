@@ -24,8 +24,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string RegistrationId { get; set; }
 #endif
-        /// <summary>Sampling interval for this event. Values above one indicate a sampled result.</summary>
-        public long? SampleInterval { get; set; }
         /// <summary>Observed notification delivery status.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.DigitalExperienceMonitoring_notification_outcome_status? Status { get; set; }
         /// <summary>Timestamp in ISO 8601 datetime format.</summary>
@@ -57,7 +55,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "duration_ms", n => { DurationMs = n.GetLongValue(); } },
                 { "registration_id", n => { RegistrationId = n.GetStringValue(); } },
-                { "sample_interval", n => { SampleInterval = n.GetLongValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.DigitalExperienceMonitoring_notification_outcome_status>(); } },
                 { "timestamp", n => { Timestamp = n.GetDateTimeOffsetValue(); } },
             };
@@ -71,7 +68,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("duration_ms", DurationMs);
             writer.WriteStringValue("registration_id", RegistrationId);
-            writer.WriteLongValue("sample_interval", SampleInterval);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.DigitalExperienceMonitoring_notification_outcome_status>("status", Status);
             writer.WriteDateTimeOffsetValue("timestamp", Timestamp);
             writer.WriteAdditionalData(AdditionalData);

@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Billing.To
         {
         }
         /// <summary>
-        /// Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn&apos;t available for the account yet.
+        /// Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityV2Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -42,7 +42,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Billing.To
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse">When receiving a 409 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,13 +58,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Billing.To
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse.CreateFromDiscriminatorValue },
-                { "409", global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityV2Response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityV2Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated: use GET /topup/eligibility, which reads the account&apos;s payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
+        /// Deprecated: use GET /topup/eligibility, which reads the account&apos;s payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -95,7 +93,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Billing.To
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.AigBilling_GetTopupEligibilityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn&apos;t available for the account yet.
+        /// Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -114,7 +112,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Billing.To
             return requestInfo;
         }
         /// <summary>
-        /// Deprecated: use GET /topup/eligibility, which reads the account&apos;s payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
+        /// Deprecated: use GET /topup/eligibility, which reads the account&apos;s payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

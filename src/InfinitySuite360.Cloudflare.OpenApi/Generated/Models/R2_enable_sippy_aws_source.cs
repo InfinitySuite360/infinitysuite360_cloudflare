@@ -23,7 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of the AWS S3 bucket.</summary>
+        /// <summary>Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Bucket { get; set; }
@@ -33,7 +33,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The provider property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.R2_enable_sippy_aws_source_provider? Provider { get; set; }
-        /// <summary>AWS region containing the source S3 bucket.</summary>
+        /// <summary>AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Region { get; set; }

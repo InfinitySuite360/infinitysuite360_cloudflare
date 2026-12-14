@@ -16,10 +16,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The code property</summary>
         public double? Code { get; set; }
-        /// <summary>The current count of custom feeds for the account.</summary>
-        public int? CustomFeedCount { get; set; }
-        /// <summary>The custom feed limit for the account.</summary>
-        public int? CustomFeedLimit { get; set; }
         /// <summary>The expected property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -44,8 +40,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
 #else
         public List<string> Path { get; set; }
 #endif
-        /// <summary>The reason property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Skills.SkillsGetResponse_messages_reason? Reason { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Skills.SkillsGetResponse_messages"/> and sets the default values.
         /// </summary>
@@ -72,12 +66,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "code", n => { Code = n.GetDoubleValue(); } },
-                { "custom_feed_count", n => { CustomFeedCount = n.GetIntValue(); } },
-                { "custom_feed_limit", n => { CustomFeedLimit = n.GetIntValue(); } },
                 { "expected", n => { Expected = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "reason", n => { Reason = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Skills.SkillsGetResponse_messages_reason>(); } },
             };
         }
         /// <summary>
@@ -88,12 +79,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("code", Code);
-            writer.WriteIntValue("custom_feed_count", CustomFeedCount);
-            writer.WriteIntValue("custom_feed_limit", CustomFeedLimit);
             writer.WriteStringValue("expected", Expected);
             writer.WriteStringValue("message", Message);
             writer.WriteCollectionOfPrimitiveValues<string>("path", Path);
-            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Skills.SkillsGetResponse_messages_reason>("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -16,6 +16,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Specifies the timestamp the resource was created as an ISO8601 string.</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
+        /// <summary>The D1 database&apos;s size, in bytes.</summary>
+        public double? FileSize { get; set; }
         /// <summary>Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.D1_jurisdictionNullable? Jurisdiction { get; set; }
         /// <summary>D1 database name.</summary>
@@ -26,6 +28,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.</summary>
+        [Obsolete("")]
+        public double? NumTables { get; set; }
+        /// <summary>Number of current index recommendations for the database. To list them, use`GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.Only returned when requested with `fields`. Left out of every database when D1 Insightsis turned off for the account, or when the count is unavailable, so a missing valuemeans unknown, not `0`.</summary>
+        public int? RecommendationCount { get; set; }
         /// <summary>D1 database identifier (UUID).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -68,8 +75,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "file_size", n => { FileSize = n.GetDoubleValue(); } },
                 { "jurisdiction", n => { Jurisdiction = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.D1_jurisdictionNullable>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "num_tables", n => { NumTables = n.GetDoubleValue(); } },
+                { "recommendation_count", n => { RecommendationCount = n.GetIntValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
             };
@@ -81,8 +91,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("file_size", FileSize);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.D1_jurisdictionNullable>("jurisdiction", Jurisdiction);
             writer.WriteStringValue("name", Name);
+            writer.WriteDoubleValue("num_tables", NumTables);
+            writer.WriteIntValue("recommendation_count", RecommendationCount);
             writer.WriteStringValue("version", Version);
             writer.WriteAdditionalData(AdditionalData);
         }

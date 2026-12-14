@@ -32,7 +32,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Full gross value attributed to this buyer over the resolved range before the publisher revenue share.</summary>
         public long? TotalPriceUsdMicrocents { get; set; }
-        /// <summary>Number of reported usage events attributed to this buyer over the resolved range.</summary>
+        /// <summary>Number of units attributed to this buyer over the resolved range.</summary>
+        public long? UnitCount { get; set; }
+        /// <summary>Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.</summary>
         public long? UsageCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUUsageStatsBuyer"/> and sets the default values.
@@ -62,6 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "operator_id", n => { OperatorId = n.GetStringValue(); } },
                 { "operator_name", n => { OperatorName = n.GetStringValue(); } },
                 { "total_price_usd_microcents", n => { TotalPriceUsdMicrocents = n.GetLongValue(); } },
+                { "unit_count", n => { UnitCount = n.GetLongValue(); } },
                 { "usage_count", n => { UsageCount = n.GetLongValue(); } },
             };
         }
@@ -75,6 +78,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("operator_id", OperatorId);
             writer.WriteStringValue("operator_name", OperatorName);
             writer.WriteLongValue("total_price_usd_microcents", TotalPriceUsdMicrocents);
+            writer.WriteLongValue("unit_count", UnitCount);
             writer.WriteLongValue("usage_count", UsageCount);
             writer.WriteAdditionalData(AdditionalData);
         }

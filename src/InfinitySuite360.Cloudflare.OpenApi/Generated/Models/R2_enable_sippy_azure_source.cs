@@ -21,7 +21,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string AccountKey { get; set; }
 #endif
-        /// <summary>Name of the Azure Storage account.</summary>
+        /// <summary>Name of the Azure Storage account. 3-24 lowercase letters and digits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountName { get; set; }
@@ -31,7 +31,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of the Azure Blob Storage container.</summary>
+        /// <summary>Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Container { get; set; }

@@ -16,7 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPublisherPriceProposeRequest_action? Action { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.</summary>
+        /// <summary>Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.</summary>
         public long? PriceUsdMicrocents { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPublisherPriceProposeRequest"/> and sets the default values.
