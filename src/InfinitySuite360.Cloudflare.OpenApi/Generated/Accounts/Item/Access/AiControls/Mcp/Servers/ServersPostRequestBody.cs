@@ -90,7 +90,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
         public ServersPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>

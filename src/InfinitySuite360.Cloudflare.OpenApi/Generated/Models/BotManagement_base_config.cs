@@ -22,8 +22,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_agents AiAgents { get; set; }
 #endif
-        /// <summary>Temporary migration flag tracking zones opted out of AI bots managed-rule updates.</summary>
-        public bool? AiBotsMigrationOptOut { get; set; }
         /// <summary>Enable rule to block AI Scrapers and Crawlers.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_bots_protection? AiBotsProtection { get; set; }
         /// <summary>Configure robots.txt policy for AI search bots.</summary>
@@ -54,7 +52,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public BotManagement_base_config()
         {
             AdditionalData = new Dictionary<string, object>();
-            AiBotsMigrationOptOut = false;
             BotPreferenceSyncEnabled = false;
             IsRobotsTxtManaged = false;
         }
@@ -77,7 +74,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "ai_agents", n => { AiAgents = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_agents>(global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_agents.CreateFromDiscriminatorValue); } },
-                { "ai_bots_migration_opt_out", n => { AiBotsMigrationOptOut = n.GetBoolValue(); } },
                 { "ai_bots_protection", n => { AiBotsProtection = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_bots_protection>(); } },
                 { "ai_search", n => { AiSearch = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_search>(); } },
                 { "ai_training", n => { AiTraining = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_training>(); } },
@@ -100,7 +96,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_agents>("ai_agents", AiAgents);
-            writer.WriteBoolValue("ai_bots_migration_opt_out", AiBotsMigrationOptOut);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_bots_protection>("ai_bots_protection", AiBotsProtection);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_search>("ai_search", AiSearch);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_training>("ai_training", AiTraining);

@@ -58,7 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_response_collection64XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.RulesRequestBuilder.RulesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,7 +71,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_response_collection64XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -82,7 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_response_collection64XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6?> PatchAsync(List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.Rules> body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +96,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_response_collection64XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_response_collection6.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -107,7 +107,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_single_response44XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_single_response4?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.RulesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -121,7 +121,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Rules.ZeroTrustGateway_single_response44XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_single_response4>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_single_response4.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

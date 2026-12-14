@@ -86,6 +86,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways
         public int? RetryDelay { get; set; }
         /// <summary>Maximum number of retry attempts for failed requests (1-5)</summary>
         public int? RetryMaxAttempts { get; set; }
+        /// <summary>The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. Set on create only. Without it, a new gateway gets the account&apos;s default. `internal_id` is not available to every account yet.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_secret_name_format? SecretNameFormat { get; set; }
         /// <summary>The spend_limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,6 +163,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways
                 { "retry_backoff", n => { RetryBackoff = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_retry_backoff>(); } },
                 { "retry_delay", n => { RetryDelay = n.GetIntValue(); } },
                 { "retry_max_attempts", n => { RetryMaxAttempts = n.GetIntValue(); } },
+                { "secret_name_format", n => { SecretNameFormat = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_secret_name_format>(); } },
                 { "spend_limits", n => { SpendLimits = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_spend_limits>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_spend_limits.CreateFromDiscriminatorValue); } },
                 { "store_id", n => { StoreId = n.GetStringValue(); } },
                 { "stripe", n => { Stripe = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_stripe>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_stripe.CreateFromDiscriminatorValue); } },
@@ -196,6 +199,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_retry_backoff>("retry_backoff", RetryBackoff);
             writer.WriteIntValue("retry_delay", RetryDelay);
             writer.WriteIntValue("retry_max_attempts", RetryMaxAttempts);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_secret_name_format>("secret_name_format", SecretNameFormat);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_spend_limits>("spend_limits", SpendLimits);
             writer.WriteStringValue("store_id", StoreId);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.GatewaysPostRequestBody_stripe>("stripe", Stripe);

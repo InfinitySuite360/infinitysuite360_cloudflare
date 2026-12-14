@@ -21,6 +21,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> BillableMetricIds { get; set; }
 #endif
+        /// <summary>Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_dimension_filter>? Dimensions { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_dimension_filter> Dimensions { get; set; }
+#endif
         /// <summary>Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,6 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "BillableMetricIds", n => { BillableMetricIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "Dimensions", n => { Dimensions = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_dimension_filter>(global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_dimension_filter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ProductFamilyIds", n => { ProductFamilyIds = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "Tags", n => { Tags = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_tag_filter>(global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_tag_filter.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -68,6 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("BillableMetricIds", BillableMetricIds);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_dimension_filter>("Dimensions", Dimensions);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("ProductFamilyIds", ProductFamilyIds);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.BillableUsageApi_v2_tag_filter>("Tags", Tags);
         }

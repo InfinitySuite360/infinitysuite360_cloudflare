@@ -34,6 +34,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>ID of the organization the account is directly attached to. Not included in theLegacyAccount representation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ParentOrganizationId { get; set; }
+#nullable restore
+#else
+        public string ParentOrganizationId { get; set; }
+#endif
         /// <summary>The provisioning_mode property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_provisioning_mode? ProvisioningMode { get; set; }
         /// <summary>The settings property</summary>
@@ -83,6 +91,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "enterprise_provisioning_status", n => { EnterpriseProvisioningStatus = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_enterprise_provisioning_status>(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "parent_organization_id", n => { ParentOrganizationId = n.GetStringValue(); } },
                 { "provisioning_mode", n => { ProvisioningMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_provisioning_mode>(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_settings>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_settings.CreateFromDiscriminatorValue); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_tags>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_tags.CreateFromDiscriminatorValue); } },
@@ -100,6 +109,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_enterprise_provisioning_status>("enterprise_provisioning_status", EnterpriseProvisioningStatus);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("parent_organization_id", ParentOrganizationId);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_provisioning_mode>("provisioning_mode", ProvisioningMode);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_settings>("settings", Settings);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Account_tags>("tags", Tags);

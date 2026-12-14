@@ -21,6 +21,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Billing;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Botnet_feed;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrandProtection;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserExtension;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserIsolation;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Builds;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Bulk;
@@ -121,6 +122,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Urlscanner;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Vectorize;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Vuln_scanner;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Wallets;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers;
@@ -248,6 +250,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserExtension.BrowserExtensionRequestBuilder BrowserExtension
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserExtension.BrowserExtensionRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The browserIsolation property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserIsolation.BrowserIsolationRequestBuilder BrowserIsolation
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserIsolation.BrowserIsolationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The browserRendering property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.BrowserRenderingRequestBuilder BrowserRendering
@@ -748,6 +755,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder Waiting_rooms
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Waiting_rooms.Waiting_roomsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The wallets property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Wallets.WalletsRequestBuilder Wallets
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Wallets.WalletsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The warp property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp.WarpRequestBuilder Warp

@@ -15,11 +15,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of seconds to delay delivery of all messages to consumers.</summary>
-        public double? DeliveryDelay { get; set; }
-        /// <summary>Indicates if message delivery to consumers is currently paused.</summary>
+        public int? DeliveryDelay { get; set; }
+        /// <summary>Indicates if this queue will attempt delivery of messages to any attached consumers.</summary>
         public bool? DeliveryPaused { get; set; }
-        /// <summary>Number of seconds after which an unconsumed message will be delayed.</summary>
-        public double? MessageRetentionPeriod { get; set; }
+        /// <summary>Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.</summary>
+        public int? MessageRetentionPeriod { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_queueSettings"/> and sets the default values.
         /// </summary>
@@ -45,9 +45,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "delivery_delay", n => { DeliveryDelay = n.GetDoubleValue(); } },
+                { "delivery_delay", n => { DeliveryDelay = n.GetIntValue(); } },
                 { "delivery_paused", n => { DeliveryPaused = n.GetBoolValue(); } },
-                { "message_retention_period", n => { MessageRetentionPeriod = n.GetDoubleValue(); } },
+                { "message_retention_period", n => { MessageRetentionPeriod = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -57,9 +57,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("delivery_delay", DeliveryDelay);
+            writer.WriteIntValue("delivery_delay", DeliveryDelay);
             writer.WriteBoolValue("delivery_paused", DeliveryPaused);
-            writer.WriteDoubleValue("message_retention_period", MessageRetentionPeriod);
+            writer.WriteIntValue("message_retention_period", MessageRetentionPeriod);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

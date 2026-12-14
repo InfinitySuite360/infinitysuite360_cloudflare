@@ -57,6 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens500Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,6 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens403Error.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens404Error.CreateFromDiscriminatorValue },
                 { "409", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens409Error.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.Tokens500Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.TokensPostResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Tokens.TokensPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

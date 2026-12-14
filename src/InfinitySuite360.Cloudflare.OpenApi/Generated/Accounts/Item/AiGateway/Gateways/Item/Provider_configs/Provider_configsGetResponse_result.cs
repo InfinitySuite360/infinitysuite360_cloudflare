@@ -23,6 +23,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
 #else
         public string Alias { get; set; }
 #endif
+        /// <summary>The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Provider_configsGetResponse_result_aws_role? AwsRole { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Provider_configsGetResponse_result_aws_role AwsRole { get; set; }
+#endif
         /// <summary>The default_config property</summary>
         public bool? DefaultConfig { get; set; }
         /// <summary>Unique identifier of the AI Gateway within the account.</summary>
@@ -45,7 +53,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
         public Date? LastUsedAt { get; set; }
         /// <summary>The modified_at property</summary>
         public DateTimeOffset? ModifiedAt { get; set; }
-        /// <summary>The provider_slug property</summary>
+        /// <summary>The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider&apos;s keys are stored under its `id`, not `custom-&lt;slug&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProviderSlug { get; set; }
@@ -64,6 +72,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
 #nullable restore
 #else
         public string SecretId { get; set; }
+#endif
+        /// <summary>The name of the Secrets Store secret the gateway reads this config&apos;s key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecretName { get; private set; }
+#nullable restore
+#else
+        public string SecretName { get; private set; }
 #endif
         /// <summary>The secret_preview property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -100,6 +116,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "alias", n => { Alias = n.GetStringValue(); } },
+                { "aws_role", n => { AwsRole = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Provider_configsGetResponse_result_aws_role>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Provider_configsGetResponse_result_aws_role.CreateFromDiscriminatorValue); } },
                 { "default_config", n => { DefaultConfig = n.GetBoolValue(); } },
                 { "gateway_id", n => { GatewayId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -109,6 +126,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
                 { "rate_limit", n => { RateLimit = n.GetDoubleValue(); } },
                 { "rate_limit_period", n => { RateLimitPeriod = n.GetDoubleValue(); } },
                 { "secret_id", n => { SecretId = n.GetStringValue(); } },
+                { "secret_name", n => { SecretName = n.GetStringValue(); } },
                 { "secret_preview", n => { SecretPreview = n.GetStringValue(); } },
             };
         }
@@ -120,6 +138,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("alias", Alias);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Provider_configsGetResponse_result_aws_role>("aws_role", AwsRole);
             writer.WriteBoolValue("default_config", DefaultConfig);
             writer.WriteStringValue("gateway_id", GatewayId);
             writer.WriteStringValue("id", Id);

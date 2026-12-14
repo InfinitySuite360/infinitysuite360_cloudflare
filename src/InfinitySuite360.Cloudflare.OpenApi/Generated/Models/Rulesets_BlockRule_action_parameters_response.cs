@@ -31,6 +31,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string ContentType { get; set; }
 #endif
+        /// <summary>Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_ResponseHeader>? Headers { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_ResponseHeader> Headers { get; set; }
+#endif
         /// <summary>The status code to return.</summary>
         public int? StatusCode { get; set; }
         /// <summary>
@@ -60,6 +68,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "content_type", n => { ContentType = n.GetStringValue(); } },
+                { "headers", n => { Headers = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_ResponseHeader>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_ResponseHeader.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status_code", n => { StatusCode = n.GetIntValue(); } },
             };
         }
@@ -72,6 +81,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("content", Content);
             writer.WriteStringValue("content_type", ContentType);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_ResponseHeader>("headers", Headers);
             writer.WriteIntValue("status_code", StatusCode);
             writer.WriteAdditionalData(AdditionalData);
         }

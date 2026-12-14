@@ -62,6 +62,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string IssuerRaw { get; private set; }
 #endif
+        /// <summary>Specify the public key algorithm of a certificate authority.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_key_type? KeyType { get; set; }
         /// <summary>Indicate the read-only Data Localization Suite region the certificate authority&apos;s key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,6 +112,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "in_use", n => { InUse = n.GetBoolValue(); } },
                 { "issuer_org", n => { IssuerOrg = n.GetStringValue(); } },
                 { "issuer_raw", n => { IssuerRaw = n.GetStringValue(); } },
+                { "key_type", n => { KeyType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_key_type>(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_type>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -124,6 +127,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_key_type>("key_type", KeyType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

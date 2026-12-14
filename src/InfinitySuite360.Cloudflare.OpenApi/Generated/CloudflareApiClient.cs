@@ -5,6 +5,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Analytics;
 using InfinitySuite360.Cloudflare.OpenApi.Billing;
 using InfinitySuite360.Cloudflare.OpenApi.Certificates;
 using InfinitySuite360.Cloudflare.OpenApi.Cws;
+using InfinitySuite360.Cloudflare.OpenApi.Dns;
 using InfinitySuite360.Cloudflare.OpenApi.Feedback;
 using InfinitySuite360.Cloudflare.OpenApi.Internal;
 using InfinitySuite360.Cloudflare.OpenApi.Ips;
@@ -21,8 +22,7 @@ using InfinitySuite360.Cloudflare.OpenApi.SignedUrl;
 using InfinitySuite360.Cloudflare.OpenApi.Subscriptions;
 using InfinitySuite360.Cloudflare.OpenApi.Tenants;
 using InfinitySuite360.Cloudflare.OpenApi.User;
-using InfinitySuite360.Cloudflare.OpenApi.V1;
-using InfinitySuite360.Cloudflare.OpenApi.V2;
+using InfinitySuite360.Cloudflare.OpenApi.Versions;
 using InfinitySuite360.Cloudflare.OpenApi.Workers;
 using InfinitySuite360.Cloudflare.OpenApi.Zones;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -67,6 +67,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi
         public global::InfinitySuite360.Cloudflare.OpenApi.Cws.CwsRequestBuilder Cws
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Cws.CwsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dns property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Dns.DnsRequestBuilder Dns
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Dns.DnsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The feedback property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Feedback.FeedbackRequestBuilder Feedback
@@ -143,15 +148,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.User.UserRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The v1 property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.V1.V1RequestBuilder V1
+        /// <summary>The versions property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Versions.VersionsRequestBuilder Versions
         {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.V1.V1RequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The v2 property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.V2.V2RequestBuilder V2
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.V2.V2RequestBuilder(PathParameters, RequestAdapter);
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Versions.VersionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The workers property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Workers.WorkersRequestBuilder Workers

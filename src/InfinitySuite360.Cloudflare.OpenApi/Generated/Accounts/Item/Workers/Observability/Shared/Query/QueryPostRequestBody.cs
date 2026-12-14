@@ -24,7 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.QueryPostRequestBody_distributionScale? DistributionScale { get; set; }
         /// <summary>When true, executes the query without persisting the results. Useful for validation or previewing.</summary>
         public bool? Dry { get; set; }
-        /// <summary>Number of time-series buckets. Only used when view is &apos;calculations&apos;. Omit to let the system auto-detect an appropriate granularity.</summary>
+        /// <summary>Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).</summary>
         public double? Granularity { get; set; }
         /// <summary>When true, omits time-series data from the response and returns only aggregated values. Reduces response size when series are not needed.</summary>
         public bool? IgnoreSeries { get; set; }
@@ -72,7 +72,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.QueryPostRequestBody_timeframe Timeframe { get; set; }
 #endif
-        /// <summary>Controls the shape of the response. &apos;events&apos;: individual log lines matching the query. &apos;calculations&apos;: aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. &apos;invocations&apos;: events grouped by request ID. &apos;traces&apos;: distributed trace summaries. &apos;agents&apos;: agent-specific trace summaries.</summary>
+        /// <summary>Controls the shape of the response. &apos;events&apos;: individual log lines matching the query. &apos;calculations&apos;: aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. &apos;invocations&apos;: events grouped by request ID. &apos;traces&apos;: distributed trace list (and optionally summaries when chart is true). &apos;trace-summaries&apos;: slowest distributed trace summaries for the scatter chart. &apos;agents&apos;: agent-specific trace summaries.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.QueryPostRequestBody_view? View { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.QueryPostRequestBody"/> and sets the default values.

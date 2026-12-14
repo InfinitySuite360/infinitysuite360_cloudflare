@@ -190,7 +190,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_waitForSelector WaitForSelector { get; set; }
 #endif
-        /// <summary>Waits for a specified timeout before continuing.</summary>
+        /// <summary>Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.</summary>
         public double? WaitForTimeout { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1"/> and sets the default values.

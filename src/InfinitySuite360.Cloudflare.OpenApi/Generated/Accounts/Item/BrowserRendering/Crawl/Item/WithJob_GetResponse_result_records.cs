@@ -12,7 +12,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
     public partial class WithJob_GetResponse_result_records : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>HTML content of the crawled URL. Null if unreadable.</summary>
+        /// <summary>HTML content of the crawled URL. Null if unreadable or too large to inline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Html { get; set; }
@@ -20,7 +20,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public string Html { get; set; }
 #endif
-        /// <summary>JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable.</summary>
+        /// <summary>Record ID within the crawl job.</summary>
+        public int? Id { get; set; }
+        /// <summary>JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records.WithJob_GetResponse_result_records_json? Json { get; set; }
@@ -28,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records.WithJob_GetResponse_result_records_json Json { get; set; }
 #endif
-        /// <summary>Markdown of the content of the crawled URL. Null if unreadable.</summary>
+        /// <summary>Markdown of the content of the crawled URL. Null if unreadable or too large to inline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Markdown { get; set; }
@@ -75,6 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "html", n => { Html = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "json", n => { Json = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records.WithJob_GetResponse_result_records_json>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records.WithJob_GetResponse_result_records_json.CreateFromDiscriminatorValue); } },
                 { "markdown", n => { Markdown = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records_metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records_metadata.CreateFromDiscriminatorValue); } },
@@ -91,6 +94,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("html", Html);
+            writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records.WithJob_GetResponse_result_records_json>("json", Json);
             writer.WriteStringValue("markdown", Markdown);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.Item.WithJob_GetResponse_result_records_metadata>("metadata", Metadata);
