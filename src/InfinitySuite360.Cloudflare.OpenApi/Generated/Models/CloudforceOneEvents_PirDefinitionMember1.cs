@@ -28,6 +28,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_criterion_selections CriterionSelections { get; set; }
 #endif
+        /// <summary>The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_event_source? EventSource { get; set; }
         /// <summary>The mode property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_mode? Mode { get; set; }
         /// <summary>The question property</summary>
@@ -84,6 +86,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "additional_criteria", n => { AdditionalCriteria = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "criterion_selections", n => { CriterionSelections = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_criterion_selections>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_criterion_selections.CreateFromDiscriminatorValue); } },
+                { "event_source", n => { EventSource = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_event_source>(); } },
                 { "mode", n => { Mode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_mode>(); } },
                 { "question", n => { Question = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1.CloudforceOneEvents_PirDefinitionMember1_question>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1.CloudforceOneEvents_PirDefinitionMember1_question.CreateFromDiscriminatorValue); } },
                 { "schema_version", n => { SchemaVersion = n.GetDoubleValue(); } },
@@ -101,6 +104,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion>("additional_criteria", AdditionalCriteria);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_criterion_selections>("criterion_selections", CriterionSelections);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_event_source>("event_source", EventSource);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1_mode>("mode", Mode);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember1.CloudforceOneEvents_PirDefinitionMember1_question>("question", Question);
             writer.WriteDoubleValue("schema_version", SchemaVersion);

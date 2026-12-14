@@ -19,6 +19,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <summary>Deprecated and ignored: saved-query alerting and rules were removed.</summary>
         [Obsolete("")]
         public bool? AlertRollupEnabled { get; set; }
+        /// <summary>Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {&quot;version&quot;:1,&quot;charts&quot;:[&quot;top:ATTACKER&quot;,&quot;time:ATTACKER:APT%2028&quot;]}. At most 16 KB (16,384 bytes).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayJson { get; set; }
+#nullable restore
+#else
+        public string DisplayJson { get; set; }
+#endif
         /// <summary>Unique name for the saved query</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,6 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             {
                 { "alert_enabled", n => { AlertEnabled = n.GetBoolValue(); } },
                 { "alert_rollup_enabled", n => { AlertRollupEnabled = n.GetBoolValue(); } },
+                { "display_json", n => { DisplayJson = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "query_json", n => { QueryJson = n.GetStringValue(); } },
                 { "rule_enabled", n => { RuleEnabled = n.GetBoolValue(); } },
@@ -92,6 +101,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("alert_enabled", AlertEnabled);
             writer.WriteBoolValue("alert_rollup_enabled", AlertRollupEnabled);
+            writer.WriteStringValue("display_json", DisplayJson);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("query_json", QueryJson);
             writer.WriteBoolValue("rule_enabled", RuleEnabled);

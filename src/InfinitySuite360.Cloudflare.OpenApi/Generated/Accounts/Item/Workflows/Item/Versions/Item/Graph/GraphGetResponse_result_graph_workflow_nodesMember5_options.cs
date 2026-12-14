@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph
 {
     /// <summary>
-    /// Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).
+    /// Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GraphGetResponse_result_graph_workflow_nodesMember5_options : IAdditionalDataHolder, IParsable
@@ -17,6 +17,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versi
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The allow_failure property</summary>
         public bool? AllowFailure { get; set; }
+        /// <summary>The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto (&quot;auto&quot;).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache? Cache { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache Cache { get; set; }
+#endif
         /// <summary>The command property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,6 +83,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versi
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "allow_failure", n => { AllowFailure = n.GetBoolValue(); } },
+                { "cache", n => { Cache = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache.CreateFromDiscriminatorValue); } },
                 { "command", n => { Command = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
                 { "instance_size", n => { InstanceSize = n.GetStringValue(); } },
@@ -89,11 +98,95 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_failure", AllowFailure);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache>("cache", Cache);
             writer.WriteStringValue("command", Command);
             writer.WriteStringValue("image", Image);
             writer.WriteStringValue("instance_size", InstanceSize);
             writer.WriteCollectionOfPrimitiveValues<string>("outputs", Outputs);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember1"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember2"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember3"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GraphGetResponse_result_graph_workflow_nodesMember5_options_cache : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember1? GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1 { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember1 GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember2? GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2 { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember2 GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember3? GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3 { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember3 GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options.GraphGetResponse_result_graph_workflow_nodesMember5_options_cache();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1 != null)
+                {
+                    return GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1.GetFieldDeserializers();
+                }
+                else if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2 != null)
+                {
+                    return GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2.GetFieldDeserializers();
+                }
+                else if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3 != null)
+                {
+                    return GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1 != null)
+                {
+                    writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember1>(null, GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember1);
+                }
+                else if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2 != null)
+                {
+                    writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember2>(null, GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember2);
+                }
+                else if(GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3 != null)
+                {
+                    writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Versions.Item.Graph.GraphGetResponse_result_graph_workflow_nodesMember5_options_cacheMember3>(null, GraphGetResponseResultGraphWorkflowNodesMember5OptionsCacheMember3);
+                }
+            }
         }
     }
 }

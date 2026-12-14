@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Bra
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The account&apos;s daily new-match limit. `null` when no limit applies or it couldn&apos;t be read. Updates to matches already stored are never limited.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_daily_limit? DailyLimit { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_daily_limit DailyLimit { get; set; }
+#endif
         /// <summary>The matches property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Bra
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "daily_limit", n => { DailyLimit = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_daily_limit>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_daily_limit.CreateFromDiscriminatorValue); } },
                 { "matches", n => { Matches = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_matches>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_matches.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "total", n => { Total = n.GetIntValue(); } },
             };
@@ -60,6 +69,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Bra
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_daily_limit>("daily_limit", DailyLimit);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.BrandProtection.Domain.Matches.MatchesGetResponse_matches>("matches", Matches);
             writer.WriteIntValue("total", Total);
             writer.WriteAdditionalData(AdditionalData);

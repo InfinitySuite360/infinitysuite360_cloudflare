@@ -32,6 +32,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <summary>Deprecated: saved-query alerting and rules were removed. Always null.</summary>
         [Obsolete("")]
         public int? CustomThreatFeedId { get; set; }
+        /// <summary>Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {&quot;version&quot;:1,&quot;charts&quot;:[&quot;top:ATTACKER&quot;,&quot;time:ATTACKER:APT%2028&quot;]}. At most 16 KB (16,384 bytes). Null when unset.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayJson { get; set; }
+#nullable restore
+#else
+        public string DisplayJson { get; set; }
+#endif
         /// <summary>Unique identifier for the saved query</summary>
         public int? Id { get; set; }
         /// <summary>Name of the saved query</summary>
@@ -117,6 +125,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
                 { "alert_rollup_enabled", n => { AlertRollupEnabled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "custom_threat_feed_id", n => { CustomThreatFeedId = n.GetIntValue(); } },
+                { "display_json", n => { DisplayJson = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "query_json", n => { QueryJson = n.GetStringValue(); } },
@@ -139,6 +148,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             writer.WriteBoolValue("alert_rollup_enabled", AlertRollupEnabled);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteIntValue("custom_threat_feed_id", CustomThreatFeedId);
+            writer.WriteStringValue("display_json", DisplayJson);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("query_json", QueryJson);

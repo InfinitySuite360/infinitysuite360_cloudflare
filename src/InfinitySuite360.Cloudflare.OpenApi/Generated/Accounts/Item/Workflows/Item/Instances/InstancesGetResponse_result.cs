@@ -32,6 +32,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
         public DateTimeOffset? StartedOn { get; set; }
         /// <summary>The status property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_status? Status { get; set; }
+        /// <summary>The trigger property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger? Trigger { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger Trigger { get; set; }
+#endif
         /// <summary>The trigger_source property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger_source? TriggerSource { get; set; }
         /// <summary>The version_id property</summary>
@@ -69,6 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
                 { "modified_on", n => { ModifiedOn = n.GetDateTimeOffsetValue(); } },
                 { "started_on", n => { StartedOn = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_status>(); } },
+                { "trigger", n => { Trigger = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger.CreateFromDiscriminatorValue); } },
                 { "trigger_source", n => { TriggerSource = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger_source>(); } },
                 { "version_id", n => { VersionId = n.GetGuidValue(); } },
                 { "workflow_id", n => { WorkflowId = n.GetGuidValue(); } },
@@ -87,6 +96,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
             writer.WriteDateTimeOffsetValue("modified_on", ModifiedOn);
             writer.WriteDateTimeOffsetValue("started_on", StartedOn);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_status>("status", Status);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger>("trigger", Trigger);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.InstancesGetResponse_result_trigger_source>("trigger_source", TriggerSource);
             writer.WriteGuidValue("version_id", VersionId);
             writer.WriteGuidValue("workflow_id", WorkflowId);

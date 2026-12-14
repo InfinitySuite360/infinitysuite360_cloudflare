@@ -12,7 +12,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
     public partial class ScriptPostRequestBody : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Function body executed against the selected library&apos;s runner.</summary>
+        /// <summary>A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code { get; set; }

@@ -29,6 +29,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Dataset { get; set; }
 #endif
+        /// <summary>Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren&apos;t read, such as live tail.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_span_link>? Links { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_span_link> Links { get; set; }
+#endif
         /// <summary>Structured metadata extracted from the event. These fields are indexed and available for filtering and aggregation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,6 +83,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "$containers", n => { Containers = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Containers>(global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Containers.CreateFromDiscriminatorValue); } },
                 { "dataset", n => { Dataset = n.GetStringValue(); } },
+                { "links", n => { Links = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_span_link>(global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_span_link.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "$metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Metadata.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event.WorkersObservability_telemetry_event_source>(global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event.WorkersObservability_telemetry_event_source.CreateFromDiscriminatorValue); } },
                 { "timestamp", n => { Timestamp = n.GetIntValue(); } },
@@ -90,6 +99,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Containers>("$containers", Containers);
             writer.WriteStringValue("dataset", Dataset);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_span_link>("links", Links);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event_Metadata>("$metadata", Metadata);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.WorkersObservability_telemetry_event.WorkersObservability_telemetry_event_source>("source", Source);
             writer.WriteIntValue("timestamp", Timestamp);

@@ -7,6 +7,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Ite
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Log;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.ShallowFork;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tokens;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -59,6 +60,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw.RawRequestBuilder Raw
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Raw.RawRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The shallowFork property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.ShallowFork.ShallowForkRequestBuilder ShallowFork
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.ShallowFork.ShallowForkRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tokens property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tokens.TokensRequestBuilder Tokens

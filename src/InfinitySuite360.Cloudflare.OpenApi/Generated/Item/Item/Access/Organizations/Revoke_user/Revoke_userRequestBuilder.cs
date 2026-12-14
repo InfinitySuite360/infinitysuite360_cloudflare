@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Rev
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Revoke_userRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/{account_or_zone}/{account_or_zone_id}/access/organizations/revoke_user{?devices*}", pathParameters)
+        public Revoke_userRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/{account_or_zone}/{account_or_zone_id}/access/organizations/revoke_user", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Rev
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Revoke_userRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/{account_or_zone}/{account_or_zone_id}/access/organizations/revoke_user{?devices*}", rawUrl)
+        public Revoke_userRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/{account_or_zone}/{account_or_zone_id}/access/organizations/revoke_user", rawUrl)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Rev
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_empty_response?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder.Revoke_userRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_empty_response?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_empty_response> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder.Revoke_userRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_empty_response> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -66,11 +66,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Rev
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder.Revoke_userRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder.Revoke_userRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -88,16 +88,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Rev
         public global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Access.Organizations.Revoke_user.Revoke_userRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// Revokes a user&apos;s access across all applications.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class Revoke_userRequestBuilderPostQueryParameters 
-        {
-            /// <summary>When set to `true`, all devices associated with the user will be revoked.</summary>
-            [QueryParameter("devices")]
-            public bool? Devices { get; set; }
         }
     }
 }
