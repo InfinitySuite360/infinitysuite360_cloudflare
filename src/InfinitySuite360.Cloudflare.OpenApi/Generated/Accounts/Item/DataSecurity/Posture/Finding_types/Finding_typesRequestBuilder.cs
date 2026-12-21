@@ -55,64 +55,64 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <summary>
         /// List all available finding types with pagination support.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_paginatedFindingTypeList"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_paginatedFindingTypeList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_paginatedFindingTypeList?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Finding_types.Finding_typesRequestBuilder.Finding_typesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_paginatedFindingTypeList?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Finding_types.Finding_typesRequestBuilder.Finding_typesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_paginatedFindingTypeList> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Finding_types.Finding_typesRequestBuilder.Finding_typesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_paginatedFindingTypeList> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Finding_types.Finding_typesRequestBuilder.Finding_typesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_paginatedFindingTypeList>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_paginatedFindingTypeList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_paginatedFindingTypeList>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_paginatedFindingTypeList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a new custom finding type with policy definition.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_customFindingTypeSingleResponse"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_customFindingTypeSingleResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 409 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 422 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 409 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 422 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_customFindingTypeSingleResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_customFindingTypeSingleResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_customFindingTypeSingleResponse> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_customFindingTypeSingleResponse> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "409", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "422", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
-                { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "409", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "422", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_customFindingTypeSingleResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_customFindingTypeSingleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_customFindingTypeSingleResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_customFindingTypeSingleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List all available finding types with pagination support.
@@ -141,11 +141,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_createFindingTypeRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -186,11 +186,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("origins")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeOriginEnum[]? Origins { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeOriginEnum[]? Origins { get; set; }
 #nullable restore
 #else
             [QueryParameter("origins")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeOriginEnum[] Origins { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeOriginEnum[] Origins { get; set; }
 #endif
             /// <summary>A page number within the paginated result set.</summary>
             [QueryParameter("page")]
@@ -215,31 +215,31 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("severities")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeSeverityEnum[]? Severities { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeSeverityEnum[]? Severities { get; set; }
 #nullable restore
 #else
             [QueryParameter("severities")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeSeverityEnum[] Severities { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeSeverityEnum[] Severities { get; set; }
 #endif
             /// <summary>Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("types")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingCategoryTypeEnum[]? Types { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingCategoryTypeEnum[]? Types { get; set; }
 #nullable restore
 #else
             [QueryParameter("types")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingCategoryTypeEnum[] Types { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingCategoryTypeEnum[] Types { get; set; }
 #endif
             /// <summary>Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("vendors")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeVendorsEnum[]? Vendors { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeVendorsEnum[]? Vendors { get; set; }
 #nullable restore
 #else
             [QueryParameter("vendors")]
-            public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_FindingTypeVendorsEnum[] Vendors { get; set; }
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_FindingTypeVendorsEnum[] Vendors { get; set; }
 #endif
         }
     }

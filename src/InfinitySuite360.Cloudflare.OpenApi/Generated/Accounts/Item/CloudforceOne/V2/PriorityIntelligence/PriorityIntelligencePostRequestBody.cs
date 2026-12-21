@@ -23,7 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Pri
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.PriorityIntelligence.PriorityIntelligencePostRequestBody_based_on BasedOn { get; set; }
 #endif
-        /// <summary>`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account&apos;s own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.</summary>
+        /// <summary>`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account&apos;s own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.PriorityIntelligence.PriorityIntelligencePostRequestBody.PriorityIntelligencePostRequestBody_dataset_scope? DatasetScope { get; set; }

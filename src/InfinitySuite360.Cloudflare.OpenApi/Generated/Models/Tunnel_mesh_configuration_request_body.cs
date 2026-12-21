@@ -24,6 +24,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode? HaMode { get; set; }
+        /// <summary>Whether source NAT is enabled. If omitted, the existing value is left unchanged.</summary>
+        public bool? NatMode { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_request_body"/> and sets the default values.
         /// </summary>
@@ -51,6 +53,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "config", n => { Config = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_request_body.Tunnel_mesh_configuration_request_body_config>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_request_body.Tunnel_mesh_configuration_request_body_config.CreateFromDiscriminatorValue); } },
                 { "ha_mode", n => { HaMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode>(); } },
+                { "nat_mode", n => { NatMode = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +65,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_request_body.Tunnel_mesh_configuration_request_body_config>("config", Config);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode>("ha_mode", HaMode);
+            writer.WriteBoolValue("nat_mode", NatMode);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

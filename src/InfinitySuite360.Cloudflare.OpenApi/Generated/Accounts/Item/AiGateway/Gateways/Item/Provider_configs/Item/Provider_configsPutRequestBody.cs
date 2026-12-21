@@ -14,7 +14,15 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Provider API key to store in the Secrets Store configured on the gateway.</summary>
+        /// <summary>Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutRequestBody_aws_role? AwsRole { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutRequestBody_aws_role AwsRole { get; set; }
+#endif
+        /// <summary>Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get; set; }
@@ -47,6 +55,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "aws_role", n => { AwsRole = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutRequestBody_aws_role>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutRequestBody_aws_role.CreateFromDiscriminatorValue); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
             };
         }
@@ -57,6 +66,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutRequestBody_aws_role>("aws_role", AwsRole);
             writer.WriteStringValue("secret", Secret);
             writer.WriteAdditionalData(AdditionalData);
         }

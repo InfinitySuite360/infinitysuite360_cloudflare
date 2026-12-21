@@ -6,6 +6,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.ModelsRequests;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Run;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tasks;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.V1;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Websearch;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
@@ -50,6 +51,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown.TomarkdownRequestBuilder Tomarkdown
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown.TomarkdownRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The v1 property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.V1.V1RequestBuilder V1
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.V1.V1RequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The websearch property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Websearch.WebsearchRequestBuilder Websearch

@@ -14,6 +14,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The code property</summary>
+        public double? Code { get; set; }
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,6 +49,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "code", n => { Code = n.GetDoubleValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
             };
         }
@@ -57,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Ai.Tomarkdown
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("code", Code);
             writer.WriteStringValue("message", Message);
             writer.WriteAdditionalData(AdditionalData);
         }

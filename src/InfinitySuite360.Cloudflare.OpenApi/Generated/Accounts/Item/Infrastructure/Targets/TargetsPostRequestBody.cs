@@ -15,7 +15,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A non-unique field that refers to a target. Case insensitive, maximumlength of 255 characters, supports the use of special characters dashand period, does not support spaces, and must start and end with analphanumeric character.</summary>
+        /// <summary>For an IP target, a non-unique label for the target. Caseinsensitive, maximum length of 255 characters, supports the use ofspecial characters dash and period, does not support spaces, and muststart and end with an alphanumeric character.For a hostname target, the fully qualified domain name thatidentifies the target, unique in the account. It must be in canonicalform: lowercase, without a trailing dot, with internationalized namesin Punycode, and without wildcards. A name that is not canonical isrejected, and the error includes its canonical form.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Hostname { get; set; }
@@ -39,6 +39,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_tags Tags { get; set; }
 #endif
+        /// <summary>The type of target. `ip` (the default) targets a server by its IP addresses and requires `ip`. `hostname` targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include `ip`. The type of an existing target cannot be changed.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_target_type? TargetType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -67,6 +69,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
                 { "ip", n => { Ip = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo.CreateFromDiscriminatorValue); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_tags>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_tags.CreateFromDiscriminatorValue); } },
+                { "target_type", n => { TargetType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_target_type>(); } },
             };
         }
         /// <summary>
@@ -79,6 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
             writer.WriteStringValue("hostname", Hostname);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo>("ip", Ip);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_tags>("tags", Tags);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.TargetsPostRequestBody_target_type>("target_type", TargetType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

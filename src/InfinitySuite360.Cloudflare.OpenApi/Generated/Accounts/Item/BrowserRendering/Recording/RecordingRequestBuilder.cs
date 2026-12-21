@@ -18,6 +18,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Rec
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.accounts.item.browserRendering.recording.item collection</summary>
         /// <param name="position">Session ID.</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Recording.Item.WithSession_ItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Recording.Item.WithSession_ItemRequestBuilder this[string position]
         {
             get

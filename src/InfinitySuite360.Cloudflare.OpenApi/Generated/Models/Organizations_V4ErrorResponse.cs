@@ -15,7 +15,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The errors property</summary>
+        /// <summary>Errors returned by the API call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Errors { get; set; }
@@ -25,7 +25,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
-        /// <summary>The messages property</summary>
+        /// <summary>Informational messages returned by the API call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Messages { get; set; }
@@ -33,7 +33,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message> Messages { get; set; }
 #endif
-        /// <summary>The result property</summary>
+        /// <summary>Response payload, null when the request fails.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse_result? Result { get; set; }
@@ -41,7 +41,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse_result Result { get; set; }
 #endif
-        /// <summary>The success property</summary>
+        /// <summary>Whether the API call was successful.</summary>
         public bool? Success { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse"/> and sets the default values.

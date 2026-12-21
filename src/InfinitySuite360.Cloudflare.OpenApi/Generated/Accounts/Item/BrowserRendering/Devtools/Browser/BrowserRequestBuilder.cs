@@ -20,6 +20,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.accounts.item.browserRendering.devtools.browser.item collection</summary>
         /// <param name="position">Browser session ID to close.</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_ItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_ItemRequestBuilder this[Guid position]
         {
             get
@@ -54,6 +55,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Browser413Error">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Browser429Error">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserPostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder.BrowserRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -78,6 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder.BrowserRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -99,6 +102,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.BrowserRequestBuilder(rawUrl, RequestAdapter);

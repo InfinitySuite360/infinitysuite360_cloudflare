@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_eventStreams>? EventStreams { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_eventStreams> EventStreams { get; set; }
+#endif
         /// <summary>One entry per flag in the app. A flag with an invalid config is reported as a failure entry.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -21,6 +29,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #nullable restore
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse.Flagship_OfrepBulkEvaluationResponse_flags> Flags { get; set; }
+#endif
+        /// <summary>The metadata property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_metadata? Metadata { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_metadata Metadata { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse"/> and sets the default values.
@@ -47,7 +63,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "eventStreams", n => { EventStreams = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_eventStreams>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_eventStreams.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "flags", n => { Flags = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse.Flagship_OfrepBulkEvaluationResponse_flags>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse.Flagship_OfrepBulkEvaluationResponse_flags.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_metadata.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +75,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_eventStreams>("eventStreams", EventStreams);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse.Flagship_OfrepBulkEvaluationResponse_flags>("flags", Flags);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepBulkEvaluationResponse_metadata>("metadata", Metadata);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

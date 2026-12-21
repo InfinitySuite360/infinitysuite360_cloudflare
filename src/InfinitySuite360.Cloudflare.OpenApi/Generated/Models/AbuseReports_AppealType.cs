@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
-    /// <summary>The type of appeal being submitted.</summary>
+    /// <summary>The type of appeal being submitted. &quot;misclassified&quot; says the report is a mistake (shown as &quot;False positive&quot;).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AbuseReports_AppealType
     {
@@ -14,6 +14,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         [EnumMember(Value = "content_removed")]
         #pragma warning disable CS1591
         Content_removed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "misclassified")]
+        #pragma warning disable CS1591
+        Misclassified,
         #pragma warning restore CS1591
     }
 }

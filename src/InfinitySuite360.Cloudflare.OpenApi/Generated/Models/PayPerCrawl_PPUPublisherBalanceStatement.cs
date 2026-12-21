@@ -24,7 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Month { get; set; }
 #endif
-        /// <summary>Publisher&apos;s share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.</summary>
+        /// <summary>Publisher&apos;s share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross.</summary>
         public long? NetUsdMicrocents { get; set; }
         /// <summary>Identifier of the active payout containing this statement, or null when it has not entered a payout.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -27,6 +27,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Radar.Tcp_resets_timeouts;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Tlds;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Traffic_anomalies;
 using InfinitySuite360.Cloudflare.OpenApi.Radar.Verified_bots;
+using InfinitySuite360.Cloudflare.OpenApi.Radar.Zero_wire;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -175,6 +176,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Radar
         public global::InfinitySuite360.Cloudflare.OpenApi.Radar.Verified_bots.Verified_botsRequestBuilder Verified_bots
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Radar.Verified_bots.Verified_botsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The zero_wire property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Radar.Zero_wire.Zero_wireRequestBuilder Zero_wire
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Radar.Zero_wire.Zero_wireRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Radar.RadarRequestBuilder"/> and sets the default values.

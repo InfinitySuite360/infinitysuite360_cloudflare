@@ -54,6 +54,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query500Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,6 +72,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
             {
                 { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query400Error.CreateFromDiscriminatorValue },
                 { "401", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query401Error.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query403Error.CreateFromDiscriminatorValue },
                 { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.Query500Error.CreateFromDiscriminatorValue },
             };

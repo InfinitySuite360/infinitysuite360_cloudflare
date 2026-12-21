@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RotateRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/access/keys/rotate", pathParameters)
+        public RotateRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/access/keys/rotate{?algorithm*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RotateRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/access/keys/rotate", rawUrl)
+        public RotateRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/access/keys/rotate{?algorithm*}", rawUrl)
         {
         }
         /// <summary>
@@ -42,11 +42,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13?> PostAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder.RotateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13> PostAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder.RotateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
@@ -63,11 +63,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder.RotateRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder.RotateRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
@@ -83,6 +83,17 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.RotateRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Perfoms a key rotation for an account.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class RotateRequestBuilderPostQueryParameters 
+        {
+            #pragma warning disable CS1591
+            [QueryParameter("algorithm")]
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys.Rotate.PostAlgorithmQueryParameterType? Algorithm { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }

@@ -38,6 +38,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.</summary>
+        public int? Size { get; set; }
         /// <summary>The type property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Item.WithHashGetResponse_result_type? Type { get; set; }
         /// <summary>
@@ -68,6 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
                 { "hash", n => { Hash = n.GetStringValue(); } },
                 { "mode", n => { Mode = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "size", n => { Size = n.GetIntValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Item.WithHashGetResponse_result_type>(); } },
             };
         }
@@ -81,6 +84,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
             writer.WriteStringValue("hash", Hash);
             writer.WriteStringValue("mode", Mode);
             writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("size", Size);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Item.WithHashGetResponse_result_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

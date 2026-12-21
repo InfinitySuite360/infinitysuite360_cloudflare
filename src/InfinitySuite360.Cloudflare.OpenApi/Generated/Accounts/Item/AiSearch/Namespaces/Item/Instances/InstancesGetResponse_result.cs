@@ -182,6 +182,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
         public bool? RewriteQuery { get; set; }
         /// <summary>The score_threshold property</summary>
         public double? ScoreThreshold { get; set; }
+        /// <summary>Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_search_for_agents? SearchForAgents { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_search_for_agents SearchForAgents { get; set; }
+#endif
         /// <summary>The source property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -313,6 +321,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
                 { "rewrite_model", n => { RewriteModel = n.GetStringValue(); } },
                 { "rewrite_query", n => { RewriteQuery = n.GetBoolValue(); } },
                 { "score_threshold", n => { ScoreThreshold = n.GetDoubleValue(); } },
+                { "search_for_agents", n => { SearchForAgents = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_search_for_agents>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_search_for_agents.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "source_params", n => { SourceParams = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_source_params>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_source_params.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -367,6 +376,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.
             writer.WriteStringValue("rewrite_model", RewriteModel);
             writer.WriteBoolValue("rewrite_query", RewriteQuery);
             writer.WriteDoubleValue("score_threshold", ScoreThreshold);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_search_for_agents>("search_for_agents", SearchForAgents);
             writer.WriteStringValue("source", Source);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiSearch.Namespaces.Item.Instances.InstancesGetResponse_result_source_params>("source_params", SourceParams);
             writer.WriteStringValue("status", Status);

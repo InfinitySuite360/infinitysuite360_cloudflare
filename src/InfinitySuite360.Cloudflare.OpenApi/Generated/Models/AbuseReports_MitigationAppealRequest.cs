@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is &quot;counter_notice&quot;, the counter-notice details are required. A &quot;content_removed&quot; appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true.
+    /// Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is &quot;counter_notice&quot;, the counter-notice details are required. &quot;content_removed&quot; and &quot;misclassified&quot; take an optional explanation instead. On DMCA and Trademark reports, &quot;content_removed&quot; is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept &quot;content_removed&quot; whenever `appealable` is true. &quot;misclassified&quot; is not accepted on DMCA and Trademark reports, or on a report that was a DMCA report, and &quot;counter_notice&quot; is accepted only on DMCA and Trademark reports. `allowed_types` on the eligibility response lists the types the report accepts.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AbuseReports_MitigationAppealRequest : IAdditionalDataHolder, IParsable
@@ -23,7 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigationAppeal> Appeals { get; set; }
 #endif
-        /// <summary>Counter-notice details supporting an appeal.</summary>
+        /// <summary>Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_DMCACounterNotice? Data { get; set; }
@@ -31,7 +31,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_DMCACounterNotice Data { get; set; }
 #endif
-        /// <summary>Optional explanation for a &quot;content_removed&quot; appeal, such as how the content was removed. Not accepted for other appeal types.</summary>
+        /// <summary>Optional explanation for a &quot;content_removed&quot; appeal, such as how the content was removed, or for a &quot;misclassified&quot; appeal, such as why the report is a mistake. Not accepted for &quot;counter_notice&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Explanation { get; set; }
@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Explanation { get; set; }
 #endif
-        /// <summary>The type of appeal being submitted.</summary>
+        /// <summary>The type of appeal being submitted. &quot;misclassified&quot; says the report is a mistake (shown as &quot;False positive&quot;).</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_AppealType? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_MitigationAppealRequest"/> and sets the default values.

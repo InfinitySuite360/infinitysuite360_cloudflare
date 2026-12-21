@@ -18,10 +18,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationResult_billing_method? BillingMethod { get; private set; }
         /// <summary>Whether Cloudflare has verified the operator. Set by Cloudflare only.</summary>
         public bool? CfVerified { get; private set; }
-        /// <summary>Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.</summary>
-        public int? DefaultPriceUsdMicrocents { get; set; }
-        /// <summary>The enabled property</summary>
-        public bool? Enabled { get; set; }
+        /// <summary>Whether Cloudflare has enabled the operator. Set by Cloudflare only.</summary>
+        public bool? Enabled { get; private set; }
         /// <summary>Stable pay-per-use buyer identifier, which deals and the publisher&apos;s usage stats name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,7 +63,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "billing_method", n => { BillingMethod = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationResult_billing_method>(); } },
                 { "cf_verified", n => { CfVerified = n.GetBoolValue(); } },
-                { "default_price_usd_microcents", n => { DefaultPriceUsdMicrocents = n.GetIntValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -78,8 +75,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("default_price_usd_microcents", DefaultPriceUsdMicrocents);
-            writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);

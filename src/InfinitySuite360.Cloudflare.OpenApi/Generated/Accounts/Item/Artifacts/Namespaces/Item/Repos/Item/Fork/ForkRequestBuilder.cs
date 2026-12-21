@@ -44,6 +44,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork500Error">When receiving a 500 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork503Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,6 +65,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork403Error.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork404Error.CreateFromDiscriminatorValue },
                 { "409", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork409Error.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork500Error.CreateFromDiscriminatorValue },
                 { "503", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Fork.Fork503Error.CreateFromDiscriminatorValue },
             };

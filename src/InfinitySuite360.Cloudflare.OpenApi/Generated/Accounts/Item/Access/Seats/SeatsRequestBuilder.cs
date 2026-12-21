@@ -36,18 +36,18 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Seats
         /// <summary>
         /// Removes a user from a Zero Trust seat when both `access_seat` and `gateway_seat` are set to false.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection14"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection13"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection14?> PatchAsync(List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_seat> body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection13?> PatchAsync(List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_seat> body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection14> PatchAsync(List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_seat> body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection13> PatchAsync(List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_seat> body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -56,7 +56,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Seats
             {
                 { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection14>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection14.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection13>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_response_collection13.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Removes a user from a Zero Trust seat when both `access_seat` and `gateway_seat` are set to false.

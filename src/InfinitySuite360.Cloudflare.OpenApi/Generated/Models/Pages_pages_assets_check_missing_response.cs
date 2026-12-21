@@ -12,7 +12,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     public partial class Pages_pages_assets_check_missing_response : global::InfinitySuite360.Cloudflare.OpenApi.Models.Pages_apiResponseCommon, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>List of file content hashes that are missing from the asset store and need to be uploaded.</summary>
+        /// <summary>List of asset IDs that need to be uploaded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Result { get; set; }

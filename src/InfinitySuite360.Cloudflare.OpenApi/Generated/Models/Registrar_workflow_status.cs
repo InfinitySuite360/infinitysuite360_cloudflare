@@ -27,7 +27,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.</summary>
+        /// <summary>Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Registrar_workflow_error? Error { get; set; }
@@ -43,7 +43,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Registrar_workflow_links Links { get; set; }
 #endif
-        /// <summary>Describes the workflow lifecycle state.- `pending`: The workflow awaits processing.- `in_progress`: Processing started. Continue polling `links.self`.  An internal deadline limits the duration of this state.- `action_required`: The workflow pauses for user action. See  `context.action` for details. Stop automated polling until the user  completes the required action.- `blocked`: A third party, such as the domain extension&apos;s registry or  a losing registrar, prevents progress. Continue polling because the  block may resolve when the third party responds.- `succeeded`: Terminal state. The operation completed successfully.  `completed` equals `true`. For registrations,  `context.registration` contains the resulting registration resource.- `failed`: Terminal state. The operation failed. `completed` equals  `true`. See `error.code` and `error.message` for the reason. Require  user review before retrying.</summary>
+        /// <summary>Describes the workflow lifecycle state.- `pending`: The workflow awaits processing.- `in_progress`: Processing started. Continue polling `links.self`.  An internal deadline limits the duration of this state.- `action_required`: The workflow pauses for user action. See  `context` for details. Stop automated polling until the user  completes the required action.- `blocked`: A third party, such as the domain extension&apos;s registry or  a losing registrar, prevents progress. Continue polling because the  block may resolve when the third party responds.- `succeeded`: Terminal state. The operation completed successfully.  `completed` equals `true`. For registrations,  `context.registration` contains the resulting registration resource.- `failed`: Terminal state. The operation failed. `completed` equals  `true`. See `error.code` and `error.message` for the reason. Require  user review before retrying.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Registrar_workflow_status_state? State { get; set; }
         /// <summary>The updated_at property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }

@@ -46,6 +46,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_metadata Metadata { get; set; }
 #endif
+        /// <summary>Whether the flag can be evaluated without credentials.</summary>
+        public bool? Public { get; set; }
         /// <summary>Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,6 +105,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_metadata.CreateFromDiscriminatorValue); } },
+                { "public", n => { Public = n.GetBoolValue(); } },
                 { "rules", n => { Rules = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "type", n => { Type = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_type>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
@@ -122,6 +125,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("key", Key);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_metadata>("metadata", Metadata);
+            writer.WriteBoolValue("public", Public);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule>("rules", Rules);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Flag_type>("type", Type);
             writer.WriteStringValue("updated_at", UpdatedAt);

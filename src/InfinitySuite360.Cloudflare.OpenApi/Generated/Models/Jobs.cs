@@ -14,9 +14,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The code property</summary>
+        /// <summary>Error or message code.</summary>
         public int? Code { get; set; }
-        /// <summary>The documentation_url property</summary>
+        /// <summary>Link to relevant documentation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentationUrl { get; set; }
@@ -24,7 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string DocumentationUrl { get; set; }
 #endif
-        /// <summary>The message property</summary>
+        /// <summary>Human-readable message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }

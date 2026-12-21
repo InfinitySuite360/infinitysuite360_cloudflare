@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Cursor { get; set; }
 #endif
-        /// <summary>One page of publishers, ordered by name and then publisher_id.</summary>
+        /// <summary>One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUCatalogPublisher>? Publishers { get; set; }

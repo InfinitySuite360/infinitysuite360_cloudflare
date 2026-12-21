@@ -9,7 +9,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Lists_listsResponseCollection : global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_apiResponseCollection, IParsable
+    public partial class Lists_listsResponseCollection : global::InfinitySuite360.Cloudflare.OpenApi.Models.Lists_apiResponseCommon, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

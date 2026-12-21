@@ -14,9 +14,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Data type of the group-by field.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Queries.QueriesPostRequestBody_parameters_groupBys_type? Type { get; set; }
-        /// <summary>The value property</summary>
+        /// <summary>Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }

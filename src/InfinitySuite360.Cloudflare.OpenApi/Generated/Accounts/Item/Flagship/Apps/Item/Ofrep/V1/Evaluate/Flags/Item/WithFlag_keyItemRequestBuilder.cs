@@ -44,6 +44,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.O
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Ofrep.V1.Evaluate.Flags.Item.Flagship_OfrepEvaluationSuccess401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Ofrep.V1.Evaluate.Flags.Item.Flagship_OfrepEvaluationSuccess403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure">When receiving a 500 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,6 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.O
                 { "401", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Ofrep.V1.Evaluate.Flags.Item.Flagship_OfrepEvaluationSuccess401Error.CreateFromDiscriminatorValue },
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Ofrep.V1.Evaluate.Flags.Item.Flagship_OfrepEvaluationSuccess403Error.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure.CreateFromDiscriminatorValue },
+                { "413", global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure.CreateFromDiscriminatorValue },
                 { "503", global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_OfrepEvaluationFailure.CreateFromDiscriminatorValue },
             };

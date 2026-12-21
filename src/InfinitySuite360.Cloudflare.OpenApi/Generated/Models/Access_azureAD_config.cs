@@ -58,6 +58,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn&apos;t presented with any interactive prompt. If the request can&apos;t be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_azureAD_config_prompt? Prompt { get; set; }
+        /// <summary>OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Scopes { get; set; }
+#nullable restore
+#else
+        public List<string> Scopes { get; set; }
+#endif
         /// <summary>Should Cloudflare try to load groups from your account</summary>
         public bool? SupportGroups { get; set; }
         /// <summary>
@@ -92,6 +100,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "directory_id", n => { DirectoryId = n.GetStringValue(); } },
                 { "email_claim_name", n => { EmailClaimName = n.GetStringValue(); } },
                 { "prompt", n => { Prompt = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_azureAD_config_prompt>(); } },
+                { "scopes", n => { Scopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "support_groups", n => { SupportGroups = n.GetBoolValue(); } },
             };
         }
@@ -109,6 +118,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("directory_id", DirectoryId);
             writer.WriteStringValue("email_claim_name", EmailClaimName);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_azureAD_config_prompt>("prompt", Prompt);
+            writer.WriteCollectionOfPrimitiveValues<string>("scopes", Scopes);
             writer.WriteBoolValue("support_groups", SupportGroups);
             writer.WriteAdditionalData(AdditionalData);
         }

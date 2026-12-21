@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.User.Load_balancing_analytics.Even
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/user/load_balancing_analytics/events{?origin_healthy*,origin_name*,pool_healthy*,pool_id*,pool_name*,since*,until*}", pathParameters)
+        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/user/load_balancing_analytics/events{?origin_healthy*,origin_name*,page*,per_page*,pool_healthy*,pool_id*,pool_name*,since*,until*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.User.Load_balancing_analytics.Even
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/user/load_balancing_analytics/events{?origin_healthy*,origin_name*,pool_healthy*,pool_id*,pool_name*,since*,until*}", rawUrl)
+        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/user/load_balancing_analytics/events{?origin_healthy*,origin_name*,page*,per_page*,pool_healthy*,pool_id*,pool_name*,since*,until*}", rawUrl)
         {
         }
         /// <summary>
@@ -107,6 +107,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.User.Load_balancing_analytics.Even
             public string OriginName { get; set; }
             #pragma warning restore CS1591
 #endif
+            /// <summary>Page number of health events, starting at 1.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Number of health events per page.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
             #pragma warning disable CS1591
             [QueryParameter("pool_healthy")]
             public bool? PoolHealthy { get; set; }

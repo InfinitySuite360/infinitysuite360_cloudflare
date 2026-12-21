@@ -9,16 +9,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Access_response_collection12 : global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCommon, IParsable
+    public partial class Access_response_collection12 : global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_apiResponseCollection, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_accessRequests>? Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_jit_request_log>? Result { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_accessRequests> Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_jit_request_log> Result { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -38,7 +38,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_accessRequests>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_accessRequests.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_jit_request_log>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_jit_request_log.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_accessRequests>("result", Result);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_jit_request_log>("result", Result);
         }
     }
 }

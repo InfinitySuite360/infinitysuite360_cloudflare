@@ -63,7 +63,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the Access key rotation settings for an account.
+        /// Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_single_response13"/></returns>
         /// <param name="body">The request body</param>
@@ -107,7 +107,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
             return requestInfo;
         }
         /// <summary>
-        /// Updates the Access key rotation settings for an account.
+        /// Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.
+    /// Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Cc_ImageRegistryCredentialsConfiguration : IAdditionalDataHolder, IParsable
@@ -24,6 +24,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #nullable restore
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ImageRegistryPermissions?> Permissions { get; set; }
+#endif
+        /// <summary>A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Service { get; set; }
+#nullable restore
+#else
+        public string Service { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ImageRegistryCredentialsConfiguration"/> and sets the default values.
@@ -52,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "expiration_minutes", n => { ExpirationMinutes = n.GetIntValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ImageRegistryPermissions>()?.AsList(); } },
+                { "service", n => { Service = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -63,6 +72,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("expiration_minutes", ExpirationMinutes);
             writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ImageRegistryPermissions>("permissions", Permissions);
+            writer.WriteStringValue("service", Service);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
