@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. If you include `credential`, the service checksthat the token can access the bucket, then stores it as the catalog&apos;smaintenance credential, like the store credentials operation.
+    /// Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. Omitting `jurisdiction` means `default`. A`fedramp` catalog requires an account enabled for FedRAMP and, onfirst enable, a `credential`. If you include `credential`, the servicechecks that the token can access the bucket, then stores it as thecatalog&apos;s maintenance credential, like the store credentials operation.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class R2DataCatalog_catalogActivationRequest : IAdditionalDataHolder, IParsable
@@ -23,6 +23,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogCredentialRequest Credential { get; set; }
 #endif
+        /// <summary>Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction? Jurisdiction { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogActivationRequest"/> and sets the default values.
         /// </summary>
@@ -49,6 +51,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "credential", n => { Credential = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogCredentialRequest>(global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogCredentialRequest.CreateFromDiscriminatorValue); } },
+                { "jurisdiction", n => { Jurisdiction = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction>(); } },
             };
         }
         /// <summary>
@@ -59,6 +62,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogCredentialRequest>("credential", Credential);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction>("jurisdiction", Jurisdiction);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -85,7 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replaces the stored API key of a provider key configuration. Only the key can change.
+        /// Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Provider_configs.Item.Provider_configsPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -150,7 +150,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
             return requestInfo;
         }
         /// <summary>
-        /// Replaces the stored API key of a provider key configuration. Only the key can change.
+        /// Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

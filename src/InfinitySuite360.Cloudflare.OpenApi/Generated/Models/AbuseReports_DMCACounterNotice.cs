@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Counter-notice details supporting an appeal.
+    /// Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AbuseReports_DMCACounterNotice : IAdditionalDataHolder, IParsable

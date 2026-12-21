@@ -14,7 +14,15 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Number of days that the antivirus should be updated within.</summary>
+        /// <summary>System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request_system_extensions>? SystemExtensions { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request_system_extensions> SystemExtensions { get; set; }
+#endif
+        /// <summary>Number of days that the antivirus should be updated within. Windows only.</summary>
         public double? UpdateWindowDays { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request"/> and sets the default values.
@@ -41,6 +49,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "system_extensions", n => { SystemExtensions = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request_system_extensions>(global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request_system_extensions.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "update_window_days", n => { UpdateWindowDays = n.GetDoubleValue(); } },
             };
         }
@@ -51,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_antivirus_input_request_system_extensions>("system_extensions", SystemExtensions);
             writer.WriteDoubleValue("update_window_days", UpdateWindowDays);
             writer.WriteAdditionalData(AdditionalData);
         }

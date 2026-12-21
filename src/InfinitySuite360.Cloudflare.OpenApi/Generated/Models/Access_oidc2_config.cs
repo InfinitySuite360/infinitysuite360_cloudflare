@@ -36,7 +36,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> Claims { get; set; }
 #endif
-        /// <summary>OAuth scopes</summary>
+        /// <summary>Enable Proof Key for Code Exchange (PKCE)</summary>
+        public bool? PkceEnabled { get; set; }
+        /// <summary>Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.</summary>
+        public bool? PublicClient { get; set; }
+        /// <summary>OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Scopes { get; set; }
@@ -44,7 +48,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<string> Scopes { get; set; }
 #endif
-        /// <summary>The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.</summary>
+        /// <summary>The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TokenUrl { get; set; }
@@ -52,6 +56,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string TokenUrl { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_oidc2_config"/> and sets the default values.
+        /// </summary>
+        public Access_oidc2_config() : base()
+        {
+            PublicClient = false;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -73,6 +84,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "auth_url", n => { AuthUrl = n.GetStringValue(); } },
                 { "certs_url", n => { CertsUrl = n.GetStringValue(); } },
                 { "claims", n => { Claims = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "pkce_enabled", n => { PkceEnabled = n.GetBoolValue(); } },
+                { "public_client", n => { PublicClient = n.GetBoolValue(); } },
                 { "scopes", n => { Scopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token_url", n => { TokenUrl = n.GetStringValue(); } },
             };
@@ -88,6 +101,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("auth_url", AuthUrl);
             writer.WriteStringValue("certs_url", CertsUrl);
             writer.WriteCollectionOfPrimitiveValues<string>("claims", Claims);
+            writer.WriteBoolValue("pkce_enabled", PkceEnabled);
+            writer.WriteBoolValue("public_client", PublicClient);
             writer.WriteCollectionOfPrimitiveValues<string>("scopes", Scopes);
             writer.WriteStringValue("token_url", TokenUrl);
         }

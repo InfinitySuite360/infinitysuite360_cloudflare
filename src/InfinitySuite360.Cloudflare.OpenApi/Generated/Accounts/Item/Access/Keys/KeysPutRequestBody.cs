@@ -14,6 +14,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.</summary>
+        public bool? EnablePostQuantumKeys { get; set; }
         /// <summary>The number of days between key rotations.</summary>
         public double? KeyRotationIntervalDays { get; set; }
         /// <summary>
@@ -22,6 +24,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
         public KeysPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            EnablePostQuantumKeys = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -41,6 +44,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "enable_post_quantum_keys", n => { EnablePostQuantumKeys = n.GetBoolValue(); } },
                 { "key_rotation_interval_days", n => { KeyRotationIntervalDays = n.GetDoubleValue(); } },
             };
         }
@@ -51,6 +55,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Keys
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("enable_post_quantum_keys", EnablePostQuantumKeys);
             writer.WriteDoubleValue("key_rotation_interval_days", KeyRotationIntervalDays);
             writer.WriteAdditionalData(AdditionalData);
         }

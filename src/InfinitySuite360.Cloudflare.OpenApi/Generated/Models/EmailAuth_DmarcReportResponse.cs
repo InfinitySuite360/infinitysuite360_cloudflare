@@ -23,16 +23,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ApprovedSourceResponse> ApprovedSources { get; set; }
 #endif
-        /// <summary>Deprecated, use created_at</summary>
-        [Obsolete("")]
-        public DateTimeOffset? Created { get; set; }
         /// <summary>Creation timestamp</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Whether DMARC reports are enabled</summary>
         public bool? Enabled { get; set; }
-        /// <summary>Deprecated, use modified_at</summary>
-        [Obsolete("")]
-        public DateTimeOffset? Modified { get; set; }
         /// <summary>Last modification timestamp</summary>
         public DateTimeOffset? ModifiedAt { get; set; }
         /// <summary>Live DNS records for the zone, grouped by type</summary>
@@ -55,15 +49,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public bool? SkipWizard { get; set; }
         /// <summary>DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_DmarcStatus? Status { get; set; }
-        /// <summary>Use `zone_id` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Tag { get; set; }
-#nullable restore
-#else
-        public string Tag { get; set; }
-#endif
         /// <summary>Zone identifier</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,16 +83,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "approved_sources", n => { ApprovedSources = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ApprovedSourceResponse>(global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ApprovedSourceResponse.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "created", n => { Created = n.GetDateTimeOffsetValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
-                { "modified", n => { Modified = n.GetDateTimeOffsetValue(); } },
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "records", n => { Records = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ZoneDnsRecords>(global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ZoneDnsRecords.CreateFromDiscriminatorValue); } },
                 { "rua_prefix", n => { RuaPrefix = n.GetStringValue(); } },
                 { "skip_wizard", n => { SkipWizard = n.GetBoolValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_DmarcStatus>(); } },
-                { "tag", n => { Tag = n.GetStringValue(); } },
                 { "zone_id", n => { ZoneId = n.GetStringValue(); } },
             };
         }
@@ -119,16 +101,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ApprovedSourceResponse>("approved_sources", ApprovedSources);
-            writer.WriteDateTimeOffsetValue("created", Created);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteBoolValue("enabled", Enabled);
-            writer.WriteDateTimeOffsetValue("modified", Modified);
             writer.WriteDateTimeOffsetValue("modified_at", ModifiedAt);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_ZoneDnsRecords>("records", Records);
             writer.WriteStringValue("rua_prefix", RuaPrefix);
             writer.WriteBoolValue("skip_wizard", SkipWizard);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.EmailAuth_DmarcStatus>("status", Status);
-            writer.WriteStringValue("tag", Tag);
             writer.WriteStringValue("zone_id", ZoneId);
             writer.WriteAdditionalData(AdditionalData);
         }

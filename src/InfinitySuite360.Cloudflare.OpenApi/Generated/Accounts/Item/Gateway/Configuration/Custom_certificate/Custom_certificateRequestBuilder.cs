@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Configuratio
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_customCertificateSettings"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Configuration.Custom_certificate.ZeroTrustGateway_customCertificateSettings4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure">When receiving a 4XX status code</exception>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -53,7 +53,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Configuratio
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Gateway.Configuration.Custom_certificate.ZeroTrustGateway_customCertificateSettings4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_customCertificateSettings>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.ZeroTrustGateway_customCertificateSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

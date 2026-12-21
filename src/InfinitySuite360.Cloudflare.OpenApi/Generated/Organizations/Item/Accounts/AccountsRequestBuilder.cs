@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AccountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization_id}/accounts{?account_pubname,account_pubname%2Econtains,account_pubname%2EendsWith,account_pubname%2EstartsWith,direction,include_tags,include_total,name,name%2Econtains,name%2EendsWith,name%2EstartsWith,order_by,page_size,page_token,status}", pathParameters)
+        public AccountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization_id}/accounts{?account_pubname,account_pubname%2Econtains,account_pubname%2EendsWith,account_pubname%2EstartsWith,direction,include_descendants,include_tags,include_total,name,name%2Econtains,name%2EendsWith,name%2EstartsWith,order_by,page_size,page_token,status}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AccountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization_id}/accounts{?account_pubname,account_pubname%2Econtains,account_pubname%2EendsWith,account_pubname%2EstartsWith,direction,include_tags,include_total,name,name%2Econtains,name%2EendsWith,name%2EstartsWith,order_by,page_size,page_token,status}", rawUrl)
+        public AccountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization_id}/accounts{?account_pubname,account_pubname%2Econtains,account_pubname%2EendsWith,account_pubname%2EstartsWith,direction,include_descendants,include_tags,include_total,name,name%2Econtains,name%2EendsWith,name%2EstartsWith,order_by,page_size,page_token,status}", rawUrl)
         {
         }
         /// <summary>
-        /// Retrieve the accounts immediately attached to a specific organization. Accountsattached to sub-organizations are not included. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
+        /// Retrieve the accounts attached to a specific organization. By default only accountsimmediately attached to the organization are returned and accounts attached tosub-organizations are not included. Set `include_descendants=true` to also return theaccounts attached to every sub-organization below it, at any depth. Each accountcarries `parent_organization_id`. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve the accounts immediately attached to a specific organization. Accountsattached to sub-organizations are not included. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
+        /// Retrieve the accounts attached to a specific organization. By default only accountsimmediately attached to the organization are returned and accounts attached tosub-organizations are not included. Set `include_descendants=true` to also return theaccounts attached to every sub-organization below it, at any depth. Each accountcarries `parent_organization_id`. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             return new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.AccountsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieve the accounts immediately attached to a specific organization. Accountsattached to sub-organizations are not included. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
+        /// Retrieve the accounts attached to a specific organization. By default only accountsimmediately attached to the organization are returned and accounts attached tosub-organizations are not included. Set `include_descendants=true` to also return theaccounts attached to every sub-organization below it, at any depth. Each accountcarries `parent_organization_id`. Use `page_token` and `page_size` for cursorpagination. The default response uses Account fields;`Accept: application/json; legacy=true` requests the LegacyAccount representation.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountsRequestBuilderGetQueryParameters 
@@ -137,6 +137,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts
             /// <summary>Sort direction for the order_by field. Valid values: `asc`, `desc`.Defaults to `asc` when order_by is specified.</summary>
             [QueryParameter("direction")]
             public global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Accounts.GetDirectionQueryParameterType? Direction { get; set; }
+            /// <summary>When true, returns the accounts attached to the organization and to everysub-organization below it, at any depth. Use `parent_organization_id` on eachaccount to see where it is attached. Only active sub-organizations contributeaccounts: the accounts attached directly to a deleted sub-organization are omitted,even with `status=deleted`, but active sub-organizations below it are stillincluded. Page tokens from a subtree listing (`true`) cannot be used in a directlisting (`false` or omitted), or the reverse. Does not apply to`GET /tenants/{tenant_id}/accounts`. Defaults to false.</summary>
+            [QueryParameter("include_descendants")]
+            public bool? IncludeDescendants { get; set; }
             /// <summary>Include Account tags from the resource tag mirror. Omit this parameter to preserve the existing Account response shape.</summary>
             [QueryParameter("include_tags")]
             public bool? IncludeTags { get; set; }

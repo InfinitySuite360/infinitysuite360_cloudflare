@@ -10,28 +10,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class MembersBatchCreatePostResponse : IAdditionalDataHolder, IParsable
+    public partial class MembersBatchCreatePostResponse : global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4SuccessEnvelope, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The errors property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors>? Errors { get; set; }
-#nullable restore
-#else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors> Errors { get; set; }
-#endif
-        /// <summary>The messages property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>? Messages { get; set; }
-#nullable restore
-#else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message> Messages { get; set; }
-#endif
-        /// <summary>The result property</summary>
+        /// <summary>The created organization memberships.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>? Result { get; set; }
@@ -39,21 +21,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member> Result { get; set; }
 #endif
-        /// <summary>The success property</summary>
-        public bool? Success { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse"/> and sets the default values.
-        /// </summary>
-        public MembersBatchCreatePostResponse()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             return new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse();
@@ -62,28 +35,22 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCre
         /// The deserialization information for the current model
         /// </summary>
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-        public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+        public override IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors>(global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "success", n => { Success = n.GetBoolValue(); } },
             };
         }
         /// <summary>
         /// Serializes information the current object
         /// </summary>
         /// <param name="writer">Serialization writer to use to serialize this model</param>
-        public virtual void Serialize(ISerializationWriter writer)
+        public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreatePostResponse_errors>("errors", Errors);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4Message>("messages", Messages);
+            base.Serialize(writer);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member>("result", Result);
-            writer.WriteBoolValue("success", Success);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

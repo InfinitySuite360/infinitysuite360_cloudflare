@@ -98,7 +98,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Intros
             /// <summary>Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated.</summary>
             [QueryParameter("include_attributes")]
             public bool? IncludeAttributes { get; set; }
-            /// <summary>Include column metadata for each returned dataset.</summary>
+            /// <summary>Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.</summary>
             [QueryParameter("include_columns")]
             public bool? IncludeColumns { get; set; }
             /// <summary>Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.</summary>

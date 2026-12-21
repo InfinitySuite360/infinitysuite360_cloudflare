@@ -21,6 +21,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.accounts.item.calls.apps.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps.Item.WithApp_ItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps.Item.WithApp_ItemRequestBuilder this[string position]
         {
             get
@@ -47,12 +48,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
         {
         }
         /// <summary>
-        /// Lists all apps in the Cloudflare account
+        /// Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_collection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_apiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_collection?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,13 +72,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_collection>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_collection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app&apos;s tracks.
+        /// Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_single_with_secret"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_apiResponseCommonFailure">When receiving a 4XX status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_single_with_secret?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_editable_fields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -95,10 +98,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_single_with_secret>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_response_single_with_secret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all apps in the Cloudflare account
+        /// Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -114,11 +118,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
             return requestInfo;
         }
         /// <summary>
-        /// Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app&apos;s tracks.
+        /// Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Calls_app_editable_fields body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -140,6 +145,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps.AppsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps.AppsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Calls.Apps.AppsRequestBuilder(rawUrl, RequestAdapter);

@@ -20,6 +20,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Attribute { get; set; }
 #endif
+        /// <summary>Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.</summary>
+        public bool? CaseSensitive { get; set; }
         /// <summary>The operator property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_BaseCondition_operator? Operator { get; set; }
         /// <summary>The value property</summary>
@@ -49,6 +51,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attribute", n => { Attribute = n.GetStringValue(); } },
+                { "case_sensitive", n => { CaseSensitive = n.GetBoolValue(); } },
                 { "operator", n => { Operator = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_BaseCondition_operator>(); } },
                 { "value", n => { Value = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_JsonValue>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_JsonValue.CreateFromDiscriminatorValue); } },
             };
@@ -61,6 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("attribute", Attribute);
+            writer.WriteBoolValue("case_sensitive", CaseSensitive);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_BaseCondition_operator>("operator", Operator);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_JsonValue>("value", Value);
         }

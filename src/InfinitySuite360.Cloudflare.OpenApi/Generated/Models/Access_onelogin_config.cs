@@ -54,6 +54,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string OneloginAccount { get; set; }
 #endif
+        /// <summary>OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Scopes { get; set; }
+#nullable restore
+#else
+        public List<string> Scopes { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_onelogin_config"/> and sets the default values.
         /// </summary>
@@ -84,6 +92,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "client_secret", n => { ClientSecret = n.GetStringValue(); } },
                 { "email_claim_name", n => { EmailClaimName = n.GetStringValue(); } },
                 { "onelogin_account", n => { OneloginAccount = n.GetStringValue(); } },
+                { "scopes", n => { Scopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -98,6 +107,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("client_secret", ClientSecret);
             writer.WriteStringValue("email_claim_name", EmailClaimName);
             writer.WriteStringValue("onelogin_account", OneloginAccount);
+            writer.WriteCollectionOfPrimitiveValues<string>("scopes", Scopes);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

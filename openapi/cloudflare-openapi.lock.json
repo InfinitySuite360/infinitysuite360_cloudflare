@@ -2,7 +2,7 @@
   "repository": "cloudflare/api-schemas",
   "file": "openapi.json",
   "license": "BSD-3-Clause",
-  "commit": "4a933c5ad9cf32a8c70ed22ba6894206fc1fb374",
-  "committedAt": "2026-12-07T15:42:50Z",
-  "sha256": "4c19de2db95705f2a4c8ed2671b8f5548ea3f55cc7f83ead6d08a7b12438557d"
+  "commit": "2d6eb9c44cd38fa8fdd30a453b7db8581b97708e",
+  "committedAt": "2026-12-21T12:30:30Z",
+  "sha256": "454ad1fcfa9a3deaabbd7c62c573adfd55b0e9502a00bf8f4119217108de86d8"
 }

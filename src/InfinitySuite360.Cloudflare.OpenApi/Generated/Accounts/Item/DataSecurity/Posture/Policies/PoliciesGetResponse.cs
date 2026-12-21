@@ -10,16 +10,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PoliciesGetResponse : global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCollection, IParsable
+    public partial class PoliciesGetResponse : global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCollection, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_PolicyResponse>? Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_PolicyResponse>? Result { get; set; }
 #nullable restore
 #else
-        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_PolicyResponse> Result { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_PolicyResponse> Result { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_PolicyResponse>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_PolicyResponse.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "result", n => { Result = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_PolicyResponse>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_PolicyResponse.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -50,7 +50,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_PolicyResponse>("result", Result);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_PolicyResponse>("result", Result);
         }
     }
 }

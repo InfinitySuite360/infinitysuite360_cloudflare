@@ -15,7 +15,6 @@ using InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logpush;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.Logs;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.Media;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.Monetization;
-using InfinitySuite360.Cloudflare.OpenApi.Item.Item.PayPerUse;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.Rulesets;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.SecurityCenter;
 using InfinitySuite360.Cloudflare.OpenApi.Item.Item.StreamNamespace;
@@ -110,11 +109,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Item.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Monetization.MonetizationRequestBuilder Monetization
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Monetization.MonetizationRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The payPerUse property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.PayPerUse.PayPerUseRequestBuilder PayPerUse
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.PayPerUse.PayPerUseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The rulesets property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Item.Item.Rulesets.RulesetsRequestBuilder Rulesets

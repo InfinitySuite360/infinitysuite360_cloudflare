@@ -53,7 +53,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TargetsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/infrastructure/targets{?created_after*,created_before*,direction*,hostname*,hostname_contains*,ip_like*,ip_v4*,ip_v6*,ips*,ipv4_end*,ipv4_start*,ipv6_end*,ipv6_start*,modified_after*,modified_before*,order*,page*,per_page*,tag*,target_ids*,virtual_network_id*}", pathParameters)
+        public TargetsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/infrastructure/targets{?created_after*,created_before*,direction*,hostname*,hostname_contains*,hostname_suffix*,ip_like*,ip_v4*,ip_v6*,ips*,ipv4_end*,ipv4_start*,ipv6_end*,ipv6_start*,modified_after*,modified_before*,order*,page*,per_page*,tag*,target_ids*,target_type*,virtual_network_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TargetsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/infrastructure/targets{?created_after*,created_before*,direction*,hostname*,hostname_contains*,ip_like*,ip_v4*,ip_v6*,ips*,ipv4_end*,ipv4_start*,ipv6_end*,ipv6_start*,modified_after*,modified_before*,order*,page*,per_page*,tag*,target_ids*,virtual_network_id*}", rawUrl)
+        public TargetsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/infrastructure/targets{?created_after*,created_before*,direction*,hostname*,hostname_contains*,hostname_suffix*,ip_like*,ip_v4*,ip_v6*,ips*,ipv4_end*,ipv4_start*,ipv6_end*,ipv6_start*,modified_after*,modified_before*,order*,page*,per_page*,tag*,target_ids*,target_type*,virtual_network_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -197,6 +197,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
             [QueryParameter("hostname_contains")]
             public string HostnameContains { get; set; }
 #endif
+            /// <summary>Filters for targets whose hostname is this name or one of itssubdomains, on label boundaries (`acme.com` matches `acme.com` and`ssh.acme.com`, not `notacme.com`). Matches the hostnames of hostnametargets and the hostname labels of IP targets; combine it with`target_type=hostname` to list only hostname targets.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("hostname_suffix")]
+            public string? HostnameSuffix { get; set; }
+#nullable restore
+#else
+            [QueryParameter("hostname_suffix")]
+            public string HostnameSuffix { get; set; }
+#endif
             /// <summary>Filters for targets whose IP addresses look like the specified string.Supports `*` as a wildcard character</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -312,6 +322,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targe
             [QueryParameter("target_ids")]
             public Guid?[] TargetIds { get; set; }
 #endif
+            /// <summary>Filters by target type: `ip`, `hostname`, or `all` (the default).</summary>
+            [QueryParameter("target_type")]
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Infrastructure.Targets.GetTarget_typeQueryParameterType? TargetType { get; set; }
             /// <summary>Private virtual network identifier of the target</summary>
             [QueryParameter("virtual_network_id")]
             public Guid? VirtualNetworkId { get; set; }

@@ -23,7 +23,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string WorkersMessage { get; set; }
 #endif
-        /// <summary>Operation that triggered the creation of the deployment.</summary>
+        /// <summary>Operation that triggered the creation of the deployment. This is read-only and set by the server.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WorkersTriggeredBy { get; private set; }

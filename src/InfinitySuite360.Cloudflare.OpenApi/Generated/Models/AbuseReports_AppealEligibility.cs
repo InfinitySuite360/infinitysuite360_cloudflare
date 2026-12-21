@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_AppealType?>? AllowedTypes { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_AppealType?> AllowedTypes { get; set; }
+#endif
         /// <summary>Whether the report can currently be appealed under the policy applied to it.</summary>
         public bool? Appealable { get; set; }
         /// <summary>Number of appeals submitted against the report so far.</summary>
@@ -53,6 +61,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "allowed_types", n => { AllowedTypes = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_AppealType>()?.AsList(); } },
                 { "appeal_count", n => { AppealCount = n.GetIntValue(); } },
                 { "appealable", n => { Appealable = n.GetBoolValue(); } },
                 { "has_appealable_mitigations", n => { HasAppealableMitigations = n.GetBoolValue(); } },
@@ -69,6 +78,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.AbuseReports_AppealType>("allowed_types", AllowedTypes);
             writer.WriteBoolValue("appealable", Appealable);
             writer.WriteIntValue("appeal_count", AppealCount);
             writer.WriteBoolValue("has_appealable_mitigations", HasAppealableMitigations);

@@ -16,7 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Data type of the group-by field.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query.QueryPostRequestBody_parameters_groupBys_type? Type { get; set; }
-        /// <summary>Field name to group results by (e.g. $metadata.service, $metadata.statusCode).</summary>
+        /// <summary>Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }

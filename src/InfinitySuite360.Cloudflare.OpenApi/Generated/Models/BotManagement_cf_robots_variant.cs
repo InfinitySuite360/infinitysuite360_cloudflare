@@ -3,8 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
-    /// <summary>Specifies the Robots Access Control License variant to use.</summary>
+    /// <summary>Deprecated Robots Access Control License variant used for managed robots.txt content.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    [Obsolete("")]
     public enum BotManagement_cf_robots_variant
     {
         [EnumMember(Value = "off")]

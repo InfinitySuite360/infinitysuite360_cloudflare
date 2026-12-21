@@ -30,13 +30,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #endif
         /// <summary>Maximum number of levels deep the crawler will traverse from the starting URL.</summary>
         public double? Depth { get; set; }
-        /// <summary>Formats to return. Default is `html`.</summary>
+        /// <summary>Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Formats { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_formats?>? Formats { get; set; }
 #nullable restore
 #else
-        public List<string> Formats { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_formats?> Formats { get; set; }
 #endif
         /// <summary>Options for JSON extraction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,6 +60,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_options Options { get; set; }
 #endif
+        /// <summary>Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL&apos;s hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.</summary>
+        public bool? OwnedZoneCrawl { get; set; }
         /// <summary>Whether to render the page or fetch static content. True by default.</summary>
         public bool? Render { get; set; }
         /// <summary>Source of links to crawl. &apos;sitemaps&apos; - only crawl URLs from sitemaps, &apos;links&apos; - only crawl URLs scraped from pages, &apos;all&apos; - crawl both sitemap and scraped links (default).</summary>
@@ -108,12 +110,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
                 { "contentUse", n => { ContentUse = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_contentUse>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_contentUse.CreateFromDiscriminatorValue); } },
                 { "crawlPurposes", n => { CrawlPurposes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "depth", n => { Depth = n.GetDoubleValue(); } },
-                { "formats", n => { Formats = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "formats", n => { Formats = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_formats>()?.AsList(); } },
                 { "jsonOptions", n => { JsonOptions = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_jsonOptions>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_jsonOptions.CreateFromDiscriminatorValue); } },
                 { "limit", n => { Limit = n.GetDoubleValue(); } },
                 { "maxAge", n => { MaxAge = n.GetDoubleValue(); } },
                 { "modifiedSince", n => { ModifiedSince = n.GetIntValue(); } },
                 { "options", n => { Options = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_options>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_options.CreateFromDiscriminatorValue); } },
+                { "ownedZoneCrawl", n => { OwnedZoneCrawl = n.GetBoolValue(); } },
                 { "render", n => { Render = n.GetBoolValue(); } },
                 { "source", n => { Source = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_source>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_source.CreateFromDiscriminatorValue); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -129,12 +132,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_contentUse>("contentUse", ContentUse);
             writer.WriteCollectionOfPrimitiveValues<string>("crawlPurposes", CrawlPurposes);
             writer.WriteDoubleValue("depth", Depth);
-            writer.WriteCollectionOfPrimitiveValues<string>("formats", Formats);
+            writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_formats>("formats", Formats);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_jsonOptions>("jsonOptions", JsonOptions);
             writer.WriteDoubleValue("limit", Limit);
             writer.WriteDoubleValue("maxAge", MaxAge);
             writer.WriteIntValue("modifiedSince", ModifiedSince);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2_options>("options", Options);
+            writer.WriteBoolValue("ownedZoneCrawl", OwnedZoneCrawl);
             writer.WriteBoolValue("render", Render);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember2.CrawlPostRequestBodyMember2_source>("source", Source);
             writer.WriteStringValue("url", Url);

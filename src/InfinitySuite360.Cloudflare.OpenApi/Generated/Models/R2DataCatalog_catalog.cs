@@ -35,14 +35,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_credentialStatus? CredentialStatus { get; set; }
         /// <summary>Use this to uniquely identify the catalog.</summary>
         public Guid? Id { get; set; }
-        /// <summary>Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Jurisdiction { get; set; }
-#nullable restore
-#else
-        public string Jurisdiction { get; set; }
-#endif
+        /// <summary>Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction? Jurisdiction { get; set; }
         /// <summary>Configures maintenance for the catalog.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,7 +84,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "catalog_uri", n => { CatalogUri = n.GetStringValue(); } },
                 { "credential_status", n => { CredentialStatus = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_credentialStatus>(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
-                { "jurisdiction", n => { Jurisdiction = n.GetStringValue(); } },
+                { "jurisdiction", n => { Jurisdiction = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction>(); } },
                 { "maintenance_config", n => { MaintenanceConfig = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogMaintenanceConfig>(global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogMaintenanceConfig.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogStatus>(); } },
@@ -107,7 +101,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("catalog_uri", CatalogUri);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_credentialStatus>("credential_status", CredentialStatus);
             writer.WriteGuidValue("id", Id);
-            writer.WriteStringValue("jurisdiction", Jurisdiction);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogJurisdiction>("jurisdiction", Jurisdiction);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogMaintenanceConfig>("maintenance_config", MaintenanceConfig);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_catalogStatus>("status", Status);

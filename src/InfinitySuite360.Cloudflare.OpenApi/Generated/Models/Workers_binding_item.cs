@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai_search"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai_search_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_analytics_engine"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_artifacts"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_assets"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_browser"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_d1"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_data_blob"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_dispatch_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_durable_object_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_flagship"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_hyperdrive"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_images"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_inherit"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_json"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_k2"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_kv_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_media"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_messaging"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_mtls_certificate"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_pipelines"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_plain_text"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_queue"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_r2_bucket"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ratelimit"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secrets_store_secret"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secret_key"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secret_text"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_send_email"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_service"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_text_blob"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vectorize"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_version_metadata"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vpc_network"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vpc_service"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_wasm_module"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_worker_loader"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_workflow"/>
+    /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai_search"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ai_search_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_analytics_engine"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_artifacts"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_assets"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_browser"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_d1"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_data_blob"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_dispatch_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_durable_object_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_anthropic"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_aws"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_azure"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_gcp"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_openai"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_flagship"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_hyperdrive"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_images"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_inherit"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_json"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_k2"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_kv_namespace"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_media"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_messaging"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_mtls_certificate"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_pipelines"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_plain_text"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_queue"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_r2_bucket"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_ratelimit"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secrets_store_secret"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secret_key"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_secret_text"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_send_email"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_service"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_text_blob"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vectorize"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_version_metadata"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vpc_network"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_vpc_service"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_wasm_module"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_worker_loader"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_workflow"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Workers_binding_item : IComposedTypeWrapper, IParsable
@@ -101,6 +101,46 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_durable_object_namespace WorkersBindingKindDurableObjectNamespace { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_anthropic"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_anthropic? WorkersBindingKindFederatedCredentialAnthropic { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_anthropic WorkersBindingKindFederatedCredentialAnthropic { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_aws"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_aws? WorkersBindingKindFederatedCredentialAws { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_aws WorkersBindingKindFederatedCredentialAws { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_azure"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_azure? WorkersBindingKindFederatedCredentialAzure { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_azure WorkersBindingKindFederatedCredentialAzure { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_gcp"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_gcp? WorkersBindingKindFederatedCredentialGcp { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_gcp WorkersBindingKindFederatedCredentialGcp { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_openai"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_openai? WorkersBindingKindFederatedCredentialOpenai { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_openai WorkersBindingKindFederatedCredentialOpenai { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_flagship"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -180,6 +220,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #nullable restore
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_mtls_certificate WorkersBindingKindMtlsCertificate { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token? WorkersBindingKindOidcToken { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token WorkersBindingKindOidcToken { get; set; }
 #endif
         /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_pipelines"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -419,6 +467,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 result.WorkersBindingKindMtlsCertificate = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_mtls_certificate();
             }
+            else if("oidc_token".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.WorkersBindingKindOidcToken = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token();
+            }
             else if("pipelines".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.WorkersBindingKindPipelines = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_pipelines();
@@ -543,6 +595,26 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 return WorkersBindingKindDurableObjectNamespace.GetFieldDeserializers();
             }
+            else if(WorkersBindingKindFederatedCredentialAnthropic != null)
+            {
+                return WorkersBindingKindFederatedCredentialAnthropic.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFederatedCredentialAws != null)
+            {
+                return WorkersBindingKindFederatedCredentialAws.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFederatedCredentialAzure != null)
+            {
+                return WorkersBindingKindFederatedCredentialAzure.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFederatedCredentialGcp != null)
+            {
+                return WorkersBindingKindFederatedCredentialGcp.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindFederatedCredentialOpenai != null)
+            {
+                return WorkersBindingKindFederatedCredentialOpenai.GetFieldDeserializers();
+            }
             else if(WorkersBindingKindFlagship != null)
             {
                 return WorkersBindingKindFlagship.GetFieldDeserializers();
@@ -582,6 +654,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             else if(WorkersBindingKindMtlsCertificate != null)
             {
                 return WorkersBindingKindMtlsCertificate.GetFieldDeserializers();
+            }
+            else if(WorkersBindingKindOidcToken != null)
+            {
+                return WorkersBindingKindOidcToken.GetFieldDeserializers();
             }
             else if(WorkersBindingKindPipelines != null)
             {
@@ -708,6 +784,26 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_durable_object_namespace>(null, WorkersBindingKindDurableObjectNamespace);
             }
+            else if(WorkersBindingKindFederatedCredentialAnthropic != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_anthropic>(null, WorkersBindingKindFederatedCredentialAnthropic);
+            }
+            else if(WorkersBindingKindFederatedCredentialAws != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_aws>(null, WorkersBindingKindFederatedCredentialAws);
+            }
+            else if(WorkersBindingKindFederatedCredentialAzure != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_azure>(null, WorkersBindingKindFederatedCredentialAzure);
+            }
+            else if(WorkersBindingKindFederatedCredentialGcp != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_gcp>(null, WorkersBindingKindFederatedCredentialGcp);
+            }
+            else if(WorkersBindingKindFederatedCredentialOpenai != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_federated_credential_openai>(null, WorkersBindingKindFederatedCredentialOpenai);
+            }
             else if(WorkersBindingKindFlagship != null)
             {
                 writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_flagship>(null, WorkersBindingKindFlagship);
@@ -747,6 +843,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             else if(WorkersBindingKindMtlsCertificate != null)
             {
                 writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_mtls_certificate>(null, WorkersBindingKindMtlsCertificate);
+            }
+            else if(WorkersBindingKindOidcToken != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Workers_binding_kind_oidc_token>(null, WorkersBindingKindOidcToken);
             }
             else if(WorkersBindingKindPipelines != null)
             {

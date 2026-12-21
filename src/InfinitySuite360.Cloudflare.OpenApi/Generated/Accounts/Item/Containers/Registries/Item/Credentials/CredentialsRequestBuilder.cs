@@ -37,7 +37,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registrie
         /// Generates credentials for accessing a configured container image registry.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registries.Item.Credentials.CredentialsPostResponse"/></returns>
-        /// <param name="body">Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.</param>
+        /// <param name="body">Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_V4BaseErrorResponse">When receiving a 400 status code</exception>
@@ -70,7 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Containers.Registrie
         /// Generates credentials for accessing a configured container image registry.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.</param>
+        /// <param name="body">Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials&apos; permissions and lifetime.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -14,6 +14,26 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The code property</summary>
+        public double? Code { get; set; }
+        /// <summary>The expected property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Expected { get; set; }
+#nullable restore
+#else
+        public string Expected { get; set; }
+#endif
+        /// <summary>The saved view filter key that alerts cannot use.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FilterKey { get; set; }
+#nullable restore
+#else
+        public string FilterKey { get; set; }
+#endif
+        /// <summary>The most filter conditions an alert supports.</summary>
+        public int? FilterLimit { get; set; }
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,6 +42,20 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
 #else
         public string Message { get; set; }
 #endif
+        /// <summary>The path property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Path { get; set; }
+#nullable restore
+#else
+        public List<string> Path { get; set; }
+#endif
+        /// <summary>The reason property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors_reason? Reason { get; set; }
+        /// <summary>The account&apos;s current count of saved views with alerts on.</summary>
+        public int? SavedViewAlertCount { get; set; }
+        /// <summary>The most saved views with alerts on that the account can have.</summary>
+        public int? SavedViewAlertLimit { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors"/> and sets the default values.
         /// </summary>
@@ -47,7 +81,15 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "code", n => { Code = n.GetDoubleValue(); } },
+                { "expected", n => { Expected = n.GetStringValue(); } },
+                { "filter_key", n => { FilterKey = n.GetStringValue(); } },
+                { "filter_limit", n => { FilterLimit = n.GetIntValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
+                { "path", n => { Path = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "reason", n => { Reason = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors_reason>(); } },
+                { "saved_view_alert_count", n => { SavedViewAlertCount = n.GetIntValue(); } },
+                { "saved_view_alert_limit", n => { SavedViewAlertLimit = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +99,15 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("code", Code);
+            writer.WriteStringValue("expected", Expected);
+            writer.WriteStringValue("filter_key", FilterKey);
+            writer.WriteIntValue("filter_limit", FilterLimit);
             writer.WriteStringValue("message", Message);
+            writer.WriteCollectionOfPrimitiveValues<string>("path", Path);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors_reason>("reason", Reason);
+            writer.WriteIntValue("saved_view_alert_count", SavedViewAlertCount);
+            writer.WriteIntValue("saved_view_alert_limit", SavedViewAlertLimit);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
