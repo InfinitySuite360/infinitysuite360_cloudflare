@@ -44,6 +44,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot422Error">When receiving a 422 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.Snapshot500Error">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotPostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder.SnapshotPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder.SnapshotRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,6 +72,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder.SnapshotPostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder.SnapshotRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -92,6 +94,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Sna
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Snapshot.SnapshotRequestBuilder(rawUrl, RequestAdapter);

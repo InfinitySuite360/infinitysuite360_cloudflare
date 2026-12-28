@@ -8,11 +8,19 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceImages"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceKv"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceR2"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceSuperSlurper"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceVectorize"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersAiModel"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersBuildsWorker"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersScript"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkflowsWorkflow"/>
+    /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceImages"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceKv"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceR2"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceSuperSlurper"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceVectorize"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersAiModel"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersBuildsWorker"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkersScript"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceWorkflowsWorkflow"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Mq_eventSource : IComposedTypeWrapper, IParsable
     {
+        /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun? MqEventSourceBrowserRun { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun MqEventSourceBrowserRun { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceImages"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,7 +103,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
             var result = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSource();
-            if("mq_event-source-images".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("mq_event-source-browser-run".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.MqEventSourceBrowserRun = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun();
+            }
+            else if("mq_event-source-images".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.MqEventSourceImages = new global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceImages();
             }
@@ -139,7 +151,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if(MqEventSourceImages != null)
+            if(MqEventSourceBrowserRun != null)
+            {
+                return MqEventSourceBrowserRun.GetFieldDeserializers();
+            }
+            else if(MqEventSourceImages != null)
             {
                 return MqEventSourceImages.GetFieldDeserializers();
             }
@@ -184,7 +200,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(MqEventSourceImages != null)
+            if(MqEventSourceBrowserRun != null)
+            {
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceBrowserRun>(null, MqEventSourceBrowserRun);
+            }
+            else if(MqEventSourceImages != null)
             {
                 writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Mq_eventSourceImages>(null, MqEventSourceImages);
             }

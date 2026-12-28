@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Describes the event that created the instance, for an event trigger.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_event? Event { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_event Event { get; set; }
+#endif
         /// <summary>The source property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_source? Source { get; set; }
         /// <summary>
@@ -41,6 +49,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "event", n => { Event = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_event>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_event.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_source>(); } },
             };
         }
@@ -51,6 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Insta
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_event>("event", Event);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workflows.Item.Instances.Item.WithInstance_GetResponse_result_trigger_source>("source", Source);
             writer.WriteAdditionalData(AdditionalData);
         }

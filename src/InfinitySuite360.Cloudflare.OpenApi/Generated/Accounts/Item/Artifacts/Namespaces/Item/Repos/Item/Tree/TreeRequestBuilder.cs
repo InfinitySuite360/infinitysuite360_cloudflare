@@ -2,10 +2,12 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Item;
 using Microsoft.Kiota.Abstractions.Extensions;
+using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using System.Threading;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree
 {
@@ -32,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TreeRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree", pathParameters)
+        public TreeRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree{?cursor*,limit*,max_depth*,path*,recursive*,ref*}", pathParameters)
         {
         }
         /// <summary>
@@ -40,8 +42,115 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TreeRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree", rawUrl)
+        public TreeRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree{?cursor*,limit*,max_depth*,path*,recursive*,ref*}", rawUrl)
         {
+        }
+        /// <summary>
+        /// Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).
+        /// </summary>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeGetResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree500Error">When receiving a 500 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree503Error">When receiving a 503 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeGetResponse?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeGetResponse> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree400Error.CreateFromDiscriminatorValue },
+                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree401Error.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree403Error.CreateFromDiscriminatorValue },
+                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree404Error.CreateFromDiscriminatorValue },
+                { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree500Error.CreateFromDiscriminatorValue },
+                { "503", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.Tree503Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder.TreeRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
+        /// </summary>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder"/></returns>
+        /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder WithUrl(string rawUrl)
+        {
+            return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.TreeRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class TreeRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Opaque cursor from the previous page’s `result_info.cursor`. Repeat the original `ref`, `path`, `recursive`, and `max_depth` or the request returns 400. An omitted ref and `HEAD` are equivalent. Pagination stays on the original tree snapshot even if the branch moves.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("cursor")]
+            public string? Cursor { get; set; }
+#nullable restore
+#else
+            [QueryParameter("cursor")]
+            public string Cursor { get; set; }
+#endif
+            /// <summary>Maximum number of entries returned per page (1–1000, default 1000).</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            /// <summary>Maximum directory depth when recursive=true (1–64, default 64).</summary>
+            [QueryParameter("max_depth")]
+            public int? MaxDepth { get; set; }
+            /// <summary>Optional directory path relative to the repository root.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("path")]
+            public string? Path { get; set; }
+#nullable restore
+#else
+            [QueryParameter("path")]
+            public string Path { get; set; }
+#endif
+            /// <summary>When true, recursively expands subdirectories up to max_depth.</summary>
+            [QueryParameter("recursive")]
+            public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Tree.GetRecursiveQueryParameterType? Recursive { get; set; }
+            /// <summary>Git ref, branch, tag, or commit hash. Defaults to HEAD.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("ref")]
+            public string? Ref { get; set; }
+#nullable restore
+#else
+            [QueryParameter("ref")]
+            public string Ref { get; set; }
+#endif
         }
     }
 }

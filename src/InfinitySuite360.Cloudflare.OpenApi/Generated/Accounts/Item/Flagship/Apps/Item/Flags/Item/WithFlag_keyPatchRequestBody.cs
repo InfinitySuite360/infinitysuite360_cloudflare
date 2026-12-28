@@ -38,6 +38,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPatchRequestBody_metadata Metadata { get; set; }
 #endif
+        /// <summary>When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).</summary>
+        public bool? Public { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -60,6 +62,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPatchRequestBody_metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPatchRequestBody_metadata.CreateFromDiscriminatorValue); } },
+                { "public", n => { Public = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -73,6 +76,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPatchRequestBody_metadata>("metadata", Metadata);
+            writer.WriteBoolValue("public", Public);
         }
     }
 }

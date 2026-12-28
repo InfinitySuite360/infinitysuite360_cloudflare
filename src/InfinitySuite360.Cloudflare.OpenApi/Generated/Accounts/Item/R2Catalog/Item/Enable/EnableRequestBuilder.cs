@@ -37,7 +37,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.R2Catalog.Item.Enabl
         /// Enable an R2 bucket as an Apache Iceberg catalog. This operation createsthe necessary catalog infrastructure and activates the bucket for storingIceberg metadata and data files.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.R2Catalog.Item.Enable.EnablePostResponse"/></returns>
-        /// <param name="body">Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. If you include `credential`, the service checksthat the token can access the bucket, then stores it as the catalog&apos;smaintenance credential, like the store credentials operation.</param>
+        /// <param name="body">Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. Omitting `jurisdiction` means `default`. A`fedramp` catalog requires an account enabled for FedRAMP and, onfirst enable, a `credential`. If you include `credential`, the servicechecks that the token can access the bucket, then stores it as thecatalog&apos;s maintenance credential, like the store credentials operation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.R2DataCatalog_apiResponseCommonFailure">When receiving a 400 status code</exception>
@@ -73,7 +73,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.R2Catalog.Item.Enabl
         /// Enable an R2 bucket as an Apache Iceberg catalog. This operation createsthe necessary catalog infrastructure and activates the bucket for storingIceberg metadata and data files.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. If you include `credential`, the service checksthat the token can access the bucket, then stores it as the catalog&apos;smaintenance credential, like the store credentials operation.</param>
+        /// <param name="body">Contains the optional request to enable a catalog. Send an empty bodyto keep the defaults. Omitting `jurisdiction` means `default`. A`fedramp` catalog requires an account enabled for FedRAMP and, onfirst enable, a `credential`. If you include `credential`, the servicechecks that the token can access the bucket, then stores it as thecatalog&apos;s maintenance credential, like the store credentials operation.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

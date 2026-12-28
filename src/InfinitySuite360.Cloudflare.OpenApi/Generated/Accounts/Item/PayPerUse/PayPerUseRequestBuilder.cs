@@ -2,14 +2,10 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Buyer;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Deals;
-using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledDomains;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledPublishers;
-using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Proposals;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Publisher;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Publishers;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageReports;
-using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageStats;
-using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Zones_can_be_enabled;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -34,20 +30,10 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Deals.DealsRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The enabledDomains property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledDomains.EnabledDomainsRequestBuilder EnabledDomains
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledDomains.EnabledDomainsRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The enabledPublishers property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledPublishers.EnabledPublishersRequestBuilder EnabledPublishers
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.EnabledPublishers.EnabledPublishersRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The proposals property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder Proposals
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Proposals.ProposalsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The publisher property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Publisher.PublisherRequestBuilder Publisher
@@ -63,16 +49,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageReports.UsageReportsRequestBuilder UsageReports
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageReports.UsageReportsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The usageStats property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageStats.UsageStatsRequestBuilder UsageStats
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.UsageStats.UsageStatsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The zones_can_be_enabled property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Zones_can_be_enabled.Zones_can_be_enabledRequestBuilder Zones_can_be_enabled
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Zones_can_be_enabled.Zones_can_be_enabledRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.PayPerUseRequestBuilder"/> and sets the default values.

@@ -7,6 +7,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Invites;
 using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Logs;
 using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members;
 using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate;
+using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Policies;
 using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Profile;
 using InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Shares;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -54,6 +55,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreateRequestBuilder MembersBatchCreate
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.MembersBatchCreate.MembersBatchCreateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The policies property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Policies.PoliciesRequestBuilder Policies
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Policies.PoliciesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The profile property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Profile.ProfileRequestBuilder Profile

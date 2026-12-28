@@ -40,7 +40,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Settings.Nel
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure">When receiving a 401 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,7 +54,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Settings.Nel
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure.CreateFromDiscriminatorValue },
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_api_response_failure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_nel_setting_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.NelConfig_nel_setting_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

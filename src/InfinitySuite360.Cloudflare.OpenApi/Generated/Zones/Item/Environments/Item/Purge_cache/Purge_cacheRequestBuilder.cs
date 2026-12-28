@@ -34,6 +34,32 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge
         {
         }
         /// <summary>
+        /// Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.This is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+        /// </summary>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.CachePurge_apiResponseSingleId4XXError">When receiving a 4XX status code</exception>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId?> DeleteAsync(global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId> DeleteAsync(global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToDeleteRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.CachePurge_apiResponseSingleId4XXError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Deletes cached content for one environment of the zone. Content cached for the zone&apos;s other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields.Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`.Purging by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments.### Availability and limitsRate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits).
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId"/></returns>
@@ -57,6 +83,29 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge
                 { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.CachePurge_apiResponseSingleId4XXError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_apiResponseSingleId.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.This is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
         }
         /// <summary>
         /// Deletes cached content for one environment of the zone. Content cached for the zone&apos;s other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields.Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`.Purging by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments.### Availability and limitsRate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits).
@@ -88,6 +137,99 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge
         public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Purge_cacheDeleteRequestBody : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything? CachePurgeEverything { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything CachePurgeEverything { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames? CachePurgeFlexPurgeByHostnames { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames CachePurgeFlexPurgeByHostnames { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes? CachePurgeFlexPurgeByPrefixes { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes CachePurgeFlexPurgeByPrefixes { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags? CachePurgeFlexPurgeByTags { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags CachePurgeFlexPurgeByTags { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile? CachePurgeSingleFile { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile CachePurgeSingleFile { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders? CachePurgeSingleFileWithUrlAndHeaders { get; set; }
+#nullable restore
+#else
+            public global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders CachePurgeSingleFileWithUrlAndHeaders { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Environments.Item.Purge_cache.Purge_cacheRequestBuilder.Purge_cacheDeleteRequestBody();
+                result.CachePurgeEverything = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything();
+                result.CachePurgeFlexPurgeByHostnames = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames();
+                result.CachePurgeFlexPurgeByPrefixes = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes();
+                result.CachePurgeFlexPurgeByTags = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags();
+                result.CachePurgeSingleFile = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile();
+                result.CachePurgeSingleFileWithUrlAndHeaders = new global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(CachePurgeEverything != null || CachePurgeFlexPurgeByHostnames != null || CachePurgeFlexPurgeByPrefixes != null || CachePurgeFlexPurgeByTags != null || CachePurgeSingleFile != null || CachePurgeSingleFileWithUrlAndHeaders != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CachePurgeEverything, CachePurgeFlexPurgeByHostnames, CachePurgeFlexPurgeByPrefixes, CachePurgeFlexPurgeByTags, CachePurgeSingleFile, CachePurgeSingleFileWithUrlAndHeaders);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything>(null, CachePurgeEverything, CachePurgeFlexPurgeByHostnames, CachePurgeFlexPurgeByPrefixes, CachePurgeFlexPurgeByTags, CachePurgeSingleFile, CachePurgeSingleFileWithUrlAndHeaders);
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_Everything"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByHostnames"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByPrefixes"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_FlexPurgeByTags"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFile"/>, <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CachePurge_SingleFileWithUrlAndHeaders"/>

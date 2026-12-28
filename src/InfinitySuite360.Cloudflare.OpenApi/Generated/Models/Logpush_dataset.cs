@@ -159,5 +159,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         #pragma warning disable CS1591
         Zero_trust_network_sessions,
         #pragma warning restore CS1591
+        [EnumMember(Value = "zero_trust_risk_events")]
+        #pragma warning disable CS1591
+        Zero_trust_risk_events,
+        #pragma warning restore CS1591
     }
 }

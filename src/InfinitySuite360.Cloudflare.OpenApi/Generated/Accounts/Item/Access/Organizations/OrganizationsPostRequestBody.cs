@@ -75,7 +75,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.</summary>
+        /// <summary>Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_service_token_inactivity? ServiceTokenInactivity { get; set; }

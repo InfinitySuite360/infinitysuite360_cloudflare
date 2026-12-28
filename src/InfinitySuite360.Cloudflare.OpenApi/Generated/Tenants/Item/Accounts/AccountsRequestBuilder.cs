@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts
         {
         }
         /// <summary>
-        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list only accountsimmediately attached to a specific Organization using the modern Account response shape.Use `page_token` and `page_size` for cursor pagination.
+        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list accountsimmediately attached to a specific Organization (or, with `include_descendants=true`,attached anywhere in its subtree) using the modern Account response shape.`include_descendants` does not apply to this endpoint.Use `page_token` and `page_size` for cursor pagination.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts.AccountsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts.AccountsGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts.AccountsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list only accountsimmediately attached to a specific Organization using the modern Account response shape.Use `page_token` and `page_size` for cursor pagination.
+        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list accountsimmediately attached to a specific Organization (or, with `include_descendants=true`,attached anywhere in its subtree) using the modern Account response shape.`include_descendants` does not apply to this endpoint.Use `page_token` and `page_size` for cursor pagination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts
             return new global::InfinitySuite360.Cloudflare.OpenApi.Tenants.Item.Accounts.AccountsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list only accountsimmediately attached to a specific Organization using the modern Account response shape.Use `page_token` and `page_size` for cursor pagination.
+        /// Lists all Cloudflare accounts across this tenant&apos;s hierarchy using the legacy Accountresponse shape. Use `GET /organizations/{organization_id}/accounts` to list accountsimmediately attached to a specific Organization (or, with `include_descendants=true`,attached anywhere in its subtree) using the modern Account response shape.`include_descendants` does not apply to this endpoint.Use `page_token` and `page_size` for cursor pagination.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountsRequestBuilderGetQueryParameters 

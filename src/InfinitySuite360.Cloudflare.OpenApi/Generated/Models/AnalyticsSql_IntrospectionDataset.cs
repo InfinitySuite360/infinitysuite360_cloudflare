@@ -28,7 +28,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Present when `include_columns` is true.</summary>
+        /// <summary>Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionColumn>? Columns { get; set; }
@@ -36,7 +36,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionColumn> Columns { get; set; }
 #endif
-        /// <summary>Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`.</summary>
+        /// <summary>Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_CustomAttribute>? CustomAttributes { get; set; }

@@ -19,6 +19,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
     public partial class SqlRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The introspection property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.Introspection.IntrospectionRequestBuilder Introspection
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.Introspection.IntrospectionRequestBuilder(PathParameters, RequestAdapter);
@@ -45,6 +46,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder.SqlGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder.SqlGetResponse?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder.SqlRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -64,6 +66,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder.SqlPostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_SqlQueryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,6 +85,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder.SqlRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -102,6 +106,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_SqlQueryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -123,6 +128,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Analytics.Sql.SqlRequestBuilder(rawUrl, RequestAdapter);

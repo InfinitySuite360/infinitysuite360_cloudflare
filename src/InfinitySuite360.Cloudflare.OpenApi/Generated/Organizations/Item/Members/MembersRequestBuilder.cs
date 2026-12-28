@@ -19,7 +19,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members
     public partial class MembersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.organizations.item.members.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The ID of the organization membership to delete.</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_ItemRequestBuilder"/></returns>
         public global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.Item.WithMember_ItemRequestBuilder this[string position]
         {
@@ -70,13 +70,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a membership that grants access to a specific Organization.
+        /// Create a membership that grants access to a specific Organization.On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:- `EMAIL_REQUIRED`: supply an email.- `EMAIL_INVALID`: correct the email address.- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.- `SELF_INVITE`: remove the inviter&apos;s own address.- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.`EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present,`errors[].source.pointer` identifies the affected request field. For this operation, `/user/email`is relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use thehuman-readable `message` for guidance.Example response for an invalid email:```json{  &quot;success&quot;: false,  &quot;errors&quot;: [{    &quot;code&quot;: 1425,    &quot;message&quot;: &quot;Invalid member creation request: Email is not valid: not an email address&quot;,    &quot;reason&quot;: &quot;EMAIL_INVALID&quot;,    &quot;source&quot;: {&quot;pointer&quot;: &quot;/user/email&quot;}  }],  &quot;messages&quot;: [],  &quot;result&quot;: null}```
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberCreateErrorResponse">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse">When receiving a 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersPostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_CreateMemberRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -90,7 +91,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "XXX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberCreateErrorResponse.CreateFromDiscriminatorValue },
+                { "5XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_V4ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersPostResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members.MembersPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -114,7 +116,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Organizations.Item.Members
             return requestInfo;
         }
         /// <summary>
-        /// Create a membership that grants access to a specific Organization.
+        /// Create a membership that grants access to a specific Organization.On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:- `EMAIL_REQUIRED`: supply an email.- `EMAIL_INVALID`: correct the email address.- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.- `SELF_INVITE`: remove the inviter&apos;s own address.- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.`EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present,`errors[].source.pointer` identifies the affected request field. For this operation, `/user/email`is relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use thehuman-readable `message` for guidance.Example response for an invalid email:```json{  &quot;success&quot;: false,  &quot;errors&quot;: [{    &quot;code&quot;: 1425,    &quot;message&quot;: &quot;Invalid member creation request: Email is not valid: not an email address&quot;,    &quot;reason&quot;: &quot;EMAIL_INVALID&quot;,    &quot;source&quot;: {&quot;pointer&quot;: &quot;/user/email&quot;}  }],  &quot;messages&quot;: [],  &quot;result&quot;: null}```
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

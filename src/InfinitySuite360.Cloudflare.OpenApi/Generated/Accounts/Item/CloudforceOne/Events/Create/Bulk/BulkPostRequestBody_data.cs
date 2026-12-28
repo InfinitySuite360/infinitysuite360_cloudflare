@@ -40,6 +40,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
 #else
         public string Category { get; set; }
 #endif
+        /// <summary>Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Create.Bulk.BulkPostRequestBody_data_datasetAttributes? DatasetAttributes { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Create.Bulk.BulkPostRequestBody_data_datasetAttributes DatasetAttributes { get; set; }
+#endif
         /// <summary>The datasetId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -159,6 +167,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
                 { "attacker", n => { Attacker = n.GetStringValue(); } },
                 { "attackerCountry", n => { AttackerCountry = n.GetStringValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
+                { "datasetAttributes", n => { DatasetAttributes = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Create.Bulk.BulkPostRequestBody_data_datasetAttributes>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Create.Bulk.BulkPostRequestBody_data_datasetAttributes.CreateFromDiscriminatorValue); } },
                 { "datasetId", n => { DatasetId = n.GetStringValue(); } },
                 { "date", n => { Date = n.GetDateTimeOffsetValue(); } },
                 { "event", n => { Event = n.GetStringValue(); } },
@@ -184,6 +193,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             writer.WriteStringValue("attacker", Attacker);
             writer.WriteStringValue("attackerCountry", AttackerCountry);
             writer.WriteStringValue("category", Category);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Create.Bulk.BulkPostRequestBody_data_datasetAttributes>("datasetAttributes", DatasetAttributes);
             writer.WriteStringValue("datasetId", DatasetId);
             writer.WriteDateTimeOffsetValue("date", Date);
             writer.WriteStringValue("event", Event);

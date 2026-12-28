@@ -13,7 +13,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AnalyticsSql_IntrospectionDatasetKind_events : IParsable
     {
-        /// <summary>Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly.</summary>
+        /// <summary>Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionSampling? Sampling { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

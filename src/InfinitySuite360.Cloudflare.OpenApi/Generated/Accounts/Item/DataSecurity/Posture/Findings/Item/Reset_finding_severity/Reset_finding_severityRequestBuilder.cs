@@ -36,27 +36,27 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <summary>
         /// If a Finding&apos;s severity has been changed, reset it back to default value.Does nothing if no override exists.
         /// </summary>
-        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_findingResponse"/></returns>
+        /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_findingResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_findingResponse?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_findingResponse?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_findingResponse> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_findingResponse> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
-                { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "500", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_findingResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_findingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_findingResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_findingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// If a Finding&apos;s severity has been changed, reset it back to default value.Does nothing if no override exists.

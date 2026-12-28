@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Publisher.
         {
         }
         /// <summary>
-        /// Returns the publisher&apos;s own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.
+        /// Returns the publisher&apos;s own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPublisherConfigurationResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.PayPerUse.Publisher.
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPublisherConfigurationResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUPublisherConfigurationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the publisher&apos;s own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.
+        /// Returns the publisher&apos;s own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

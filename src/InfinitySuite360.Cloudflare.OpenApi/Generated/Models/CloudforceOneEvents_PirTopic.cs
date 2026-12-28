@@ -76,6 +76,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string QuestionTemplate { get; set; }
 #endif
+        /// <summary>The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_recommended_event_source? RecommendedEventSource { get; set; }
         /// <summary>The recommended_sectors property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -151,6 +153,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "presentation_revision", n => { PresentationRevision = n.GetIntValue(); } },
                 { "profile_context", n => { ProfileContext = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_profile_context>()?.AsList(); } },
                 { "question_template", n => { QuestionTemplate = n.GetStringValue(); } },
+                { "recommended_event_source", n => { RecommendedEventSource = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_recommended_event_source>(); } },
                 { "recommended_sectors", n => { RecommendedSectors = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_recommended_sectors>()?.AsList(); } },
                 { "relevance_criteria", n => { RelevanceCriteria = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_relevance_criteria>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_relevance_criteria.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "suggested_actors", n => { SuggestedActors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_suggested_actors>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_suggested_actors.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -175,6 +178,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteIntValue("presentation_revision", PresentationRevision);
             writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_profile_context>("profile_context", ProfileContext);
             writer.WriteStringValue("question_template", QuestionTemplate);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_recommended_event_source>("recommended_event_source", RecommendedEventSource);
             writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_recommended_sectors>("recommended_sectors", RecommendedSectors);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_relevance_criteria>("relevance_criteria", RelevanceCriteria);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirTopic_suggested_actors>("suggested_actors", SuggestedActors);

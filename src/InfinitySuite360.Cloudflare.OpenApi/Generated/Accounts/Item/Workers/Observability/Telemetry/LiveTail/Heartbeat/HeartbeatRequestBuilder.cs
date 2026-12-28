@@ -40,6 +40,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat500Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,6 +56,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat401Error.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat403Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.Heartbeat500Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.HeartbeatPostResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Telemetry.LiveTail.Heartbeat.HeartbeatPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.D
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DefinitionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/flagship/apps/{app_id}/definitions", pathParameters)
+        public DefinitionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/flagship/apps/{app_id}/definitions{?flagConfigEtag*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,15 +30,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.D
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DefinitionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/flagship/apps/{app_id}/definitions", rawUrl)
+        public DefinitionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/flagship/apps/{app_id}/definitions{?flagConfigEtag*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns an app&apos;s evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.
+        /// Returns an app&apos;s evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions404Error">When receiving a 404 status code</exception>
@@ -46,16 +47,17 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.D
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions503Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder.DefinitionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder.DefinitionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions400Error.CreateFromDiscriminatorValue },
                 { "401", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions401Error.CreateFromDiscriminatorValue },
                 { "403", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions403Error.CreateFromDiscriminatorValue },
                 { "404", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.Flagship_FlagDefinitions404Error.CreateFromDiscriminatorValue },
@@ -65,17 +67,17 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.D
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_FlagDefinitions.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns an app&apos;s evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.
+        /// Returns an app&apos;s evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder.DefinitionsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder.DefinitionsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -91,6 +93,23 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.D
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Definitions.DefinitionsRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Returns an app&apos;s evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class DefinitionsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("flagConfigEtag")]
+            public string? FlagConfigEtag { get; set; }
+#nullable restore
+#else
+            [QueryParameter("flagConfigEtag")]
+            public string FlagConfigEtag { get; set; }
+#endif
         }
     }
 }

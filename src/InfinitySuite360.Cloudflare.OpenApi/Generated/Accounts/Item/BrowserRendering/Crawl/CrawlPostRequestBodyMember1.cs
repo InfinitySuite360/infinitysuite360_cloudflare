@@ -84,6 +84,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #endif
         /// <summary>Maximum number of levels deep the crawler will traverse from the starting URL.</summary>
         public double? Depth { get; set; }
+        /// <summary>CSS selectors to extract when `formats` includes `scrape`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_elements>? Elements { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_elements> Elements { get; set; }
+#endif
         /// <summary>The emulateMediaType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -92,13 +100,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public string EmulateMediaType { get; set; }
 #endif
-        /// <summary>Formats to return. Default is `html`.</summary>
+        /// <summary>Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Formats { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_formats?>? Formats { get; set; }
 #nullable restore
 #else
-        public List<string> Formats { get; set; }
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_formats?> Formats { get; set; }
 #endif
         /// <summary>Check [options](https://pptr.dev/api/puppeteer.gotooptions).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -108,6 +116,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_gotoOptions GotoOptions { get; set; }
 #endif
+        /// <summary>The interestingOnly property</summary>
+        public bool? InterestingOnly { get; set; }
         /// <summary>Options for JSON extraction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,6 +140,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_options Options { get; set; }
 #endif
+        /// <summary>Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL&apos;s hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.</summary>
+        public bool? OwnedZoneCrawl { get; set; }
+        /// <summary>The pdfOptions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_pdfOptions? PdfOptions { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_pdfOptions PdfOptions { get; set; }
+#endif
         /// <summary>Block undesired requests that match the provided regex patterns, eg. &apos;/^.*\.(css)&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -148,6 +168,32 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #endif
         /// <summary>Whether to render the page or fetch static content. True by default.</summary>
         public bool? Render { get; set; }
+        /// <summary>The root property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Root { get; set; }
+#nullable restore
+#else
+        public string Root { get; set; }
+#endif
+        /// <summary>The screenshotOptions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_screenshotOptions? ScreenshotOptions { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_screenshotOptions ScreenshotOptions { get; set; }
+#endif
+        /// <summary>The scrollPage property</summary>
+        public bool? ScrollPage { get; set; }
+        /// <summary>The selector property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Selector { get; set; }
+#nullable restore
+#else
+        public string Selector { get; set; }
+#endif
         /// <summary>The setExtraHTTPHeaders property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -190,7 +236,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_waitForSelector WaitForSelector { get; set; }
 #endif
-        /// <summary>Waits for a specified timeout before continuing.</summary>
+        /// <summary>Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.</summary>
         public double? WaitForTimeout { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1"/> and sets the default values.
@@ -232,17 +278,25 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
                 { "cookies", n => { Cookies = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_cookies>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_cookies.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "crawlPurposes", n => { CrawlPurposes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "depth", n => { Depth = n.GetDoubleValue(); } },
+                { "elements", n => { Elements = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_elements>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_elements.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "emulateMediaType", n => { EmulateMediaType = n.GetStringValue(); } },
-                { "formats", n => { Formats = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "formats", n => { Formats = n.GetCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_formats>()?.AsList(); } },
                 { "gotoOptions", n => { GotoOptions = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_gotoOptions>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_gotoOptions.CreateFromDiscriminatorValue); } },
+                { "interestingOnly", n => { InterestingOnly = n.GetBoolValue(); } },
                 { "jsonOptions", n => { JsonOptions = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_jsonOptions>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_jsonOptions.CreateFromDiscriminatorValue); } },
                 { "limit", n => { Limit = n.GetDoubleValue(); } },
                 { "maxAge", n => { MaxAge = n.GetDoubleValue(); } },
                 { "modifiedSince", n => { ModifiedSince = n.GetIntValue(); } },
                 { "options", n => { Options = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_options>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_options.CreateFromDiscriminatorValue); } },
+                { "ownedZoneCrawl", n => { OwnedZoneCrawl = n.GetBoolValue(); } },
+                { "pdfOptions", n => { PdfOptions = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_pdfOptions>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_pdfOptions.CreateFromDiscriminatorValue); } },
                 { "rejectRequestPattern", n => { RejectRequestPattern = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rejectResourceTypes", n => { RejectResourceTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "render", n => { Render = n.GetBoolValue(); } },
+                { "root", n => { Root = n.GetStringValue(); } },
+                { "screenshotOptions", n => { ScreenshotOptions = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_screenshotOptions>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_screenshotOptions.CreateFromDiscriminatorValue); } },
+                { "scrollPage", n => { ScrollPage = n.GetBoolValue(); } },
+                { "selector", n => { Selector = n.GetStringValue(); } },
                 { "setExtraHTTPHeaders", n => { SetExtraHTTPHeaders = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_setExtraHTTPHeaders>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_setExtraHTTPHeaders.CreateFromDiscriminatorValue); } },
                 { "setJavaScriptEnabled", n => { SetJavaScriptEnabled = n.GetBoolValue(); } },
                 { "source", n => { Source = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1.CrawlPostRequestBodyMember1_source>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1.CrawlPostRequestBodyMember1_source.CreateFromDiscriminatorValue); } },
@@ -271,17 +325,25 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Cra
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_cookies>("cookies", Cookies);
             writer.WriteCollectionOfPrimitiveValues<string>("crawlPurposes", CrawlPurposes);
             writer.WriteDoubleValue("depth", Depth);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_elements>("elements", Elements);
             writer.WriteStringValue("emulateMediaType", EmulateMediaType);
-            writer.WriteCollectionOfPrimitiveValues<string>("formats", Formats);
+            writer.WriteCollectionOfEnumValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_formats>("formats", Formats);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_gotoOptions>("gotoOptions", GotoOptions);
+            writer.WriteBoolValue("interestingOnly", InterestingOnly);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_jsonOptions>("jsonOptions", JsonOptions);
             writer.WriteDoubleValue("limit", Limit);
             writer.WriteDoubleValue("maxAge", MaxAge);
             writer.WriteIntValue("modifiedSince", ModifiedSince);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_options>("options", Options);
+            writer.WriteBoolValue("ownedZoneCrawl", OwnedZoneCrawl);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_pdfOptions>("pdfOptions", PdfOptions);
             writer.WriteCollectionOfPrimitiveValues<string>("rejectRequestPattern", RejectRequestPattern);
             writer.WriteCollectionOfPrimitiveValues<string>("rejectResourceTypes", RejectResourceTypes);
             writer.WriteBoolValue("render", Render);
+            writer.WriteStringValue("root", Root);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_screenshotOptions>("screenshotOptions", ScreenshotOptions);
+            writer.WriteBoolValue("scrollPage", ScrollPage);
+            writer.WriteStringValue("selector", Selector);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1_setExtraHTTPHeaders>("setExtraHTTPHeaders", SetExtraHTTPHeaders);
             writer.WriteBoolValue("setJavaScriptEnabled", SetJavaScriptEnabled);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Crawl.CrawlPostRequestBodyMember1.CrawlPostRequestBodyMember1_source>("source", Source);

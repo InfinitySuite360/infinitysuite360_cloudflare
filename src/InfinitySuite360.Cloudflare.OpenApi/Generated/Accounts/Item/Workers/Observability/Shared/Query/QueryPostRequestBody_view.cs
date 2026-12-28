@@ -3,13 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Shared.Query
 {
-    /// <summary>Controls the shape of the response. &apos;events&apos;: individual log lines matching the query. &apos;calculations&apos;: aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. &apos;invocations&apos;: events grouped by request ID. &apos;traces&apos;: distributed trace summaries. &apos;agents&apos;: agent-specific trace summaries.</summary>
+    /// <summary>Controls the shape of the response. &apos;events&apos;: individual log lines matching the query. &apos;calculations&apos;: aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. &apos;invocations&apos;: events grouped by request ID. &apos;traces&apos;: distributed trace list (and optionally summaries when chart is true). &apos;trace-summaries&apos;: slowest distributed trace summaries for the scatter chart. &apos;agents&apos;: agent-specific trace summaries.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum QueryPostRequestBody_view
     {
         [EnumMember(Value = "traces")]
         #pragma warning disable CS1591
         Traces,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "trace-summaries")]
+        #pragma warning disable CS1591
+        TraceSummaries,
         #pragma warning restore CS1591
         [EnumMember(Value = "events")]
         #pragma warning disable CS1591

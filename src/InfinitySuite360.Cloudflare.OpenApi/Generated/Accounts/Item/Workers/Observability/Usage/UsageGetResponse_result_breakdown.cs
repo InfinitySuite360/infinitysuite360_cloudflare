@@ -34,7 +34,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
 #endif
         /// <summary>ABR-adjusted total event size in bytes for this bucket.</summary>
         public double? EventSize { get; set; }
-        /// <summary>Worker or service name that produced the events.</summary>
+        /// <summary>The resourceType property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Usage.UsageGetResponse_result_breakdown_resourceType? ResourceType { get; set; }
+        /// <summary>Worker, service or zone name. Empty when the name is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Service { get; set; }
@@ -71,6 +73,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
                 { "count", n => { Count = n.GetDoubleValue(); } },
                 { "dataset", n => { Dataset = n.GetStringValue(); } },
                 { "eventSize", n => { EventSize = n.GetDoubleValue(); } },
+                { "resourceType", n => { ResourceType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Usage.UsageGetResponse_result_breakdown_resourceType>(); } },
                 { "service", n => { Service = n.GetStringValue(); } },
             };
         }
@@ -85,6 +88,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observabilit
             writer.WriteDoubleValue("count", Count);
             writer.WriteStringValue("dataset", Dataset);
             writer.WriteDoubleValue("eventSize", EventSize);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Workers.Observability.Usage.UsageGetResponse_result_breakdown_resourceType>("resourceType", ResourceType);
             writer.WriteStringValue("service", Service);
             writer.WriteAdditionalData(AdditionalData);
         }

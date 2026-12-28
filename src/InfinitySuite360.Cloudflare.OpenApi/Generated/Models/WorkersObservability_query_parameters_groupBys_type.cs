@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
+    /// <summary>Data type of the group-by field.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum WorkersObservability_query_parameters_groupBys_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "string")]
         #pragma warning disable CS1591

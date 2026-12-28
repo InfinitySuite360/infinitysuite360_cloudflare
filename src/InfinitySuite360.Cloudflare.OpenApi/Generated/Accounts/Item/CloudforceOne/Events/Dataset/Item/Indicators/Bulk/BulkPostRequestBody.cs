@@ -16,7 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Global flag to automatically create indicator types if they don&apos;t exist. Individual indicators can override this with their own autoCreateType flag. When false, a non-analytics dataset still accepts pre-approved types (the same list event create accepts, such as BITCOIN or ERC-20) and registers them on first use. Analytics datasets do not check registered types.</summary>
         public bool? AutoCreateType { get; set; }
-        /// <summary>The indicators property</summary>
+        /// <summary>Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Dataset.Item.Indicators.Bulk.BulkPostRequestBody_indicators>? Indicators { get; set; }

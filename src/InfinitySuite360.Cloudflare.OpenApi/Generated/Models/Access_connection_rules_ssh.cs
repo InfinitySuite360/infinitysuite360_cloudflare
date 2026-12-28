@@ -17,6 +17,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Enables using Identity Provider email alias as SSH username.</summary>
         public bool? AllowEmailAlias { get; set; }
+        /// <summary>Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_ssh_capabilities? Capabilities { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_ssh_capabilities Capabilities { get; set; }
+#endif
         /// <summary>Contains the Unix usernames that may be used when connecting over SSH.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,6 +59,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "allow_email_alias", n => { AllowEmailAlias = n.GetBoolValue(); } },
+                { "capabilities", n => { Capabilities = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_ssh_capabilities>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_ssh_capabilities.CreateFromDiscriminatorValue); } },
                 { "usernames", n => { Usernames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -62,6 +71,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_email_alias", AllowEmailAlias);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_ssh_capabilities>("capabilities", Capabilities);
             writer.WriteCollectionOfPrimitiveValues<string>("usernames", Usernames);
             writer.WriteAdditionalData(AdditionalData);
         }

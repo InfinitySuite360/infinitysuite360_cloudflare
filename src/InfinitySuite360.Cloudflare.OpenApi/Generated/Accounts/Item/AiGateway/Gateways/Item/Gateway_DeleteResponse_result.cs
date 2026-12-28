@@ -98,6 +98,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
         public int? RetryDelay { get; set; }
         /// <summary>Maximum number of retry attempts for failed requests (1-5)</summary>
         public int? RetryMaxAttempts { get; set; }
+        /// <summary>The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway&apos;s `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway&apos;s internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider&apos;s keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_secret_name_format? SecretNameFormat { get; private set; }
+        /// <summary>What every Secrets Store secret name this gateway reads starts with: `&lt;id&gt;_` on `secret_name_format` `id`, `cf-aig-&lt;internal_id&gt;-` on `internal_id`. The rest of a name also depends on `secret_name_format`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecretNamePrefix { get; private set; }
+#nullable restore
+#else
+        public string SecretNamePrefix { get; private set; }
+#endif
         /// <summary>The spend_limits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -179,6 +189,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
                 { "retry_backoff", n => { RetryBackoff = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_retry_backoff>(); } },
                 { "retry_delay", n => { RetryDelay = n.GetIntValue(); } },
                 { "retry_max_attempts", n => { RetryMaxAttempts = n.GetIntValue(); } },
+                { "secret_name_format", n => { SecretNameFormat = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_secret_name_format>(); } },
+                { "secret_name_prefix", n => { SecretNamePrefix = n.GetStringValue(); } },
                 { "spend_limits", n => { SpendLimits = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_spend_limits>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_spend_limits.CreateFromDiscriminatorValue); } },
                 { "store_id", n => { StoreId = n.GetStringValue(); } },
                 { "stripe", n => { Stripe = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_stripe>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.Item.Gateway_DeleteResponse_result_stripe.CreateFromDiscriminatorValue); } },

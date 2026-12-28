@@ -69,9 +69,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         /// <summary>Whether to enable Signed Exchanges (SXG).</summary>
         [Obsolete("")]
         public bool? Sxg { get; set; }
+        /// <summary>Whether to use the WebMCP bridge&apos;s built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.</summary>
+        public bool? WebmcpDefaultPacks { get; set; }
         /// <summary>Whether to serve the WebMCP bridge script, which exposes the page&apos;s tools to browser AI agents.</summary>
         public bool? WebmcpEnabled { get; set; }
-        /// <summary>Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.</summary>
+        /// <summary>Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WebmcpPacks { get; set; }
@@ -127,6 +129,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "server_side_excludes", n => { ServerSideExcludes = n.GetBoolValue(); } },
                 { "ssl", n => { Ssl = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_SetConfigRule_action_parameters_ssl>(); } },
                 { "sxg", n => { Sxg = n.GetBoolValue(); } },
+                { "webmcp_default_packs", n => { WebmcpDefaultPacks = n.GetBoolValue(); } },
                 { "webmcp_enabled", n => { WebmcpEnabled = n.GetBoolValue(); } },
                 { "webmcp_packs", n => { WebmcpPacks = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -161,6 +164,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteBoolValue("server_side_excludes", ServerSideExcludes);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Rulesets_SetConfigRule_action_parameters_ssl>("ssl", Ssl);
             writer.WriteBoolValue("sxg", Sxg);
+            writer.WriteBoolValue("webmcp_default_packs", WebmcpDefaultPacks);
             writer.WriteBoolValue("webmcp_enabled", WebmcpEnabled);
             writer.WriteCollectionOfPrimitiveValues<string>("webmcp_packs", WebmcpPacks);
             writer.WriteAdditionalData(AdditionalData);

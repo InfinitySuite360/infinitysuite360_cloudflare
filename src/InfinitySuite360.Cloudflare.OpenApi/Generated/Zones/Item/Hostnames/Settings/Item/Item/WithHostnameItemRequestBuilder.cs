@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response_delete"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response_delete4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response_delete?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,7 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response_delete4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response_delete>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response_delete.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -62,7 +62,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -75,7 +75,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -86,7 +86,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response?> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.WithHostnamePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,7 +100,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Hostnames.Settings.Item.Item.TlsCertificatesAndHostnames_per_hostname_settings_response4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_per_hostname_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

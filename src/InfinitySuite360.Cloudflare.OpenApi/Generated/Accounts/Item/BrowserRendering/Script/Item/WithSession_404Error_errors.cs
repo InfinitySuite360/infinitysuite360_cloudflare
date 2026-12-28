@@ -16,6 +16,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Error code.</summary>
         public double? Code { get; set; }
+        /// <summary>Where the script failed, such as `Script location: line 2, column 4`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Detail { get; set; }
+#nullable restore
+#else
+        public string Detail { get; set; }
+#endif
         /// <summary>Error message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,6 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "code", n => { Code = n.GetDoubleValue(); } },
+                { "detail", n => { Detail = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
             };
         }
@@ -61,6 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("code", Code);
+            writer.WriteStringValue("detail", Detail);
             writer.WriteStringValue("message", Message);
             writer.WriteAdditionalData(AdditionalData);
         }

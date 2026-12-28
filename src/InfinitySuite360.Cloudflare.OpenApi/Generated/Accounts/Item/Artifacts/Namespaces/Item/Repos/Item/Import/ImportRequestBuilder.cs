@@ -46,6 +46,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import409Error">When receiving a 409 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import413Error">When receiving a 413 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import422Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import429Error">When receiving a 429 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import500Error">When receiving a 500 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import502Error">When receiving a 502 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import503Error">When receiving a 503 status code</exception>
@@ -70,6 +71,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces
                 { "409", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import409Error.CreateFromDiscriminatorValue },
                 { "413", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import413Error.CreateFromDiscriminatorValue },
                 { "422", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import422Error.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import429Error.CreateFromDiscriminatorValue },
                 { "500", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import500Error.CreateFromDiscriminatorValue },
                 { "502", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import502Error.CreateFromDiscriminatorValue },
                 { "503", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Artifacts.Namespaces.Item.Repos.Item.Import.Import503Error.CreateFromDiscriminatorValue },

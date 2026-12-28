@@ -14,7 +14,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.</summary>
+        /// <summary>OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_config_summary? AuthConfigSummary { get; private set; }
@@ -26,6 +26,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_authentication_status? AuthenticationStatus { get; private set; }
         /// <summary>Authentication method used to connect to the upstream MCP server.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_type? AuthType { get; set; }
+        /// <summary>Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.</summary>
+        public bool? AutomaticXaaEnabled { get; set; }
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
         /// <summary>The created_by property</summary>
@@ -150,13 +152,18 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_tools> UpdatedTools { get; set; }
 #endif
+        /// <summary>Time of the last successful XAA discovery for this registration.</summary>
+        public DateTimeOffset? XaaLastCheckedAt { get; private set; }
+        /// <summary>Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_xaa_mode? XaaMode { get; set; }
+        /// <summary>Whether the authorization server advertises Cross App Access (XAA) support.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_xaa_support? XaaSupport { get; private set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers"/> and sets the default values.
         /// </summary>
         public PutResponse_result_servers()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>
@@ -180,6 +187,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
                 { "auth_config_summary", n => { AuthConfigSummary = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_config_summary>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_config_summary.CreateFromDiscriminatorValue); } },
                 { "auth_type", n => { AuthType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_type>(); } },
                 { "authentication_status", n => { AuthenticationStatus = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_authentication_status>(); } },
+                { "automatic_xaa_enabled", n => { AutomaticXaaEnabled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "default_disabled", n => { DefaultDisabled = n.GetBoolValue(); } },
@@ -203,6 +211,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_tools>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_tools.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_prompts", n => { UpdatedPrompts = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_prompts>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_prompts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_tools", n => { UpdatedTools = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_tools>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_tools.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "xaa_last_checked_at", n => { XaaLastCheckedAt = n.GetDateTimeOffsetValue(); } },
+                { "xaa_mode", n => { XaaMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_xaa_mode>(); } },
+                { "xaa_support", n => { XaaSupport = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_xaa_support>(); } },
             };
         }
         /// <summary>
@@ -213,6 +224,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_auth_type>("auth_type", AuthType);
+            writer.WriteBoolValue("automatic_xaa_enabled", AutomaticXaaEnabled);
             writer.WriteBoolValue("default_disabled", DefaultDisabled);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("hostname", Hostname);
@@ -224,6 +236,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
             writer.WriteStringValue("server_id", ServerId);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_prompts>("updated_prompts", UpdatedPrompts);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_updated_tools>("updated_tools", UpdatedTools);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Portals.Item.PutResponse_result_servers_xaa_mode>("xaa_mode", XaaMode);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

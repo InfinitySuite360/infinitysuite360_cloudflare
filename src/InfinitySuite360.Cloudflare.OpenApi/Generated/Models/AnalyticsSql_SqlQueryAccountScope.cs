@@ -12,7 +12,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     public partial class AnalyticsSql_SqlQueryAccountScope : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.</summary>
+        /// <summary>Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountTag { get; set; }

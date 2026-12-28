@@ -14,6 +14,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Input tokens read from the provider&apos;s prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call&apos;s count is ignored when it exceeds that call&apos;s input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.</summary>
+        public double? CachedInputTokens { get; set; }
         /// <summary>Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.</summary>
         public int? ErrorCount { get; set; }
         /// <summary>Error messages encountered during the trace, if any.</summary>
@@ -119,6 +121,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "cachedInputTokens", n => { CachedInputTokens = n.GetDoubleValue(); } },
                 { "errorCount", n => { ErrorCount = n.GetIntValue(); } },
                 { "errors", n => { Errors = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "inputTokens", n => { InputTokens = n.GetDoubleValue(); } },
@@ -147,6 +150,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("cachedInputTokens", CachedInputTokens);
             writer.WriteIntValue("errorCount", ErrorCount);
             writer.WriteCollectionOfPrimitiveValues<string>("errors", Errors);
             writer.WriteDoubleValue("inputTokens", InputTokens);

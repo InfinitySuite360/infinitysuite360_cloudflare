@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// The operator configuration as write responses return it. Requests cannot set cf_verified.
+    /// The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PayPerCrawl_PPUOperatorConfigurationStatus : IAdditionalDataHolder, IParsable
@@ -17,10 +17,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether Cloudflare has verified the operator. Set by Cloudflare only.</summary>
         public bool? CfVerified { get; private set; }
-        /// <summary>Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.</summary>
-        public int? DefaultPriceUsdMicrocents { get; set; }
-        /// <summary>The enabled property</summary>
-        public bool? Enabled { get; set; }
+        /// <summary>Whether Cloudflare has enabled the operator. Set by Cloudflare only.</summary>
+        public bool? Enabled { get; private set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,7 +53,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cf_verified", n => { CfVerified = n.GetBoolValue(); } },
-                { "default_price_usd_microcents", n => { DefaultPriceUsdMicrocents = n.GetIntValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
@@ -67,8 +64,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("default_price_usd_microcents", DefaultPriceUsdMicrocents);
-            writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -32,7 +32,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_encodingMode? EncodingMode { get; set; }
-        /// <summary>The date and time after upload when videos will not be accepted.</summary>
+        /// <summary>The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.</summary>
         public DateTimeOffset? Expiry { get; set; }
         /// <summary>The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.</summary>
         public int? MaxDurationSeconds { get; set; }
@@ -65,7 +65,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             AdditionalData = new Dictionary<string, object>();
             EncodingMode = global::InfinitySuite360.Cloudflare.OpenApi.Models.Stream_encodingMode.Default;
-            Expiry = DateTimeOffset.Parse("Now + 30 minutes");
             RequireSignedURLs = false;
             ThumbnailTimestampPct = 0;
         }

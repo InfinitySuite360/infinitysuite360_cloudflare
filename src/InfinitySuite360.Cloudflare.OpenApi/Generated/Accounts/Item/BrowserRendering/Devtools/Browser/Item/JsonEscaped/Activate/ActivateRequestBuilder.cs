@@ -18,6 +18,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <summary>Gets an item from the InfinitySuite360.Cloudflare.OpenApi.accounts.item.browserRendering.devtools.browser.item.jsonEscaped.activate.item collection</summary>
         /// <param name="position">Target ID to activate.</param>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Activate.Item.WithTarget_ItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Activate.Item.WithTarget_ItemRequestBuilder this[string position]
         {
             get

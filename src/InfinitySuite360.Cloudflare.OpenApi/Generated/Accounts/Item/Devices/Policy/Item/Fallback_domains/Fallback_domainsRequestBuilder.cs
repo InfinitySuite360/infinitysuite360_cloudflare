@@ -22,7 +22,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Fallback_domainsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/devices/policy/{policy_id}/fallback_domains{?reset_defaults*}", pathParameters)
+        public Fallback_domainsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/devices/policy/{policy_id}/fallback_domains{?page*,per_page*,reset_defaults*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Fallback_domainsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/devices/policy/{policy_id}/fallback_domains{?reset_defaults*}", rawUrl)
+        public Fallback_domainsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/devices/policy/{policy_id}/fallback_domains{?page*,per_page*,reset_defaults*}", rawUrl)
         {
         }
         /// <summary>
@@ -65,11 +65,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_fallback_domain_response_collection?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_fallback_domain_response_collection?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.Fallback_domains.Fallback_domainsRequestBuilder.Fallback_domainsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_fallback_domain_response_collection> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TeamsDevices_fallback_domain_response_collection> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.Fallback_domains.Fallback_domainsRequestBuilder.Fallback_domainsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -130,11 +130,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.Fallback_domains.Fallback_domainsRequestBuilder.Fallback_domainsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.Fallback_domains.Fallback_domainsRequestBuilder.Fallback_domainsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -183,6 +183,19 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Policy.Item.
             [Obsolete("")]
             [QueryParameter("reset_defaults")]
             public bool? ResetDefaults { get; set; }
+        }
+        /// <summary>
+        /// Fetches the list of domains to bypass Gateway DNS resolution from a specified device settings profile. These domains will use the specified local DNS resolver instead.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Fallback_domainsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
         }
     }
 }

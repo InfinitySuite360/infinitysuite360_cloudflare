@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.
         {
         }
         /// <summary>
-        /// Gets the high-availability configuration for a Mesh node.
+        /// Gets the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds or updates the high-availability configuration for a Mesh node.
+        /// Adds or updates the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single"/></returns>
         /// <param name="body">The request body</param>
@@ -82,7 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response_single.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the high-availability configuration for a Mesh node.
+        /// Gets the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -101,7 +101,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Warp_connector.Item.
             return requestInfo;
         }
         /// <summary>
-        /// Adds or updates the high-availability configuration for a Mesh node.
+        /// Adds or updates the configuration for a Mesh node.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

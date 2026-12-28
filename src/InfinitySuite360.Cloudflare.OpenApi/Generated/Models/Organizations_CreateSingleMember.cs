@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.Policies supplied for an already-active membership do not replace its existing policies.Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member&apos;s policies.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy>? Policies { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy> Policies { get; set; }
+#endif
         /// <summary>The user property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,6 +55,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "policies", n => { Policies = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "user", n => { User = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_CreateSingleMember_user>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_CreateSingleMember_user.CreateFromDiscriminatorValue); } },
             };
         }
@@ -57,6 +66,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy>("policies", Policies);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_CreateSingleMember_user>("user", User);
             writer.WriteAdditionalData(AdditionalData);
         }

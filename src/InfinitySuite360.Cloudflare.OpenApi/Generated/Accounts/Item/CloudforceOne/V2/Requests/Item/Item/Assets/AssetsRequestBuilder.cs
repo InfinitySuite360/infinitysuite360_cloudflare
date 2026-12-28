@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Item;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Upload;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
@@ -21,6 +22,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Req
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List.ListRequestBuilder List
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.List.ListRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The multipart property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart.MultipartRequestBuilder Multipart
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Multipart.MultipartRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The upload property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Requests.Item.Item.Assets.Upload.UploadRequestBuilder Upload

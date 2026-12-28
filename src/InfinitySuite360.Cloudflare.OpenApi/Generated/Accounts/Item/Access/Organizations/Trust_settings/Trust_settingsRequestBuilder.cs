@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
         {
         }
         /// <summary>
-        /// Resets the trust settings for your Zero Trust organization.
+        /// Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the trust settings for your Zero Trust organization.
+        /// Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the trust settings for your Zero Trust organization.
+        /// Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replaces the trust settings for your Zero Trust organization.
+        /// Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response"/></returns>
         /// <param name="body">The request body</param>
@@ -130,7 +130,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Access_trust_settings_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resets the trust settings for your Zero Trust organization.
+        /// Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,7 +149,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return requestInfo;
         }
         /// <summary>
-        /// Returns the trust settings for your Zero Trust organization.
+        /// Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -168,7 +168,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return requestInfo;
         }
         /// <summary>
-        /// Updates the trust settings for your Zero Trust organization.
+        /// Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -190,7 +190,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.Organizations
             return requestInfo;
         }
         /// <summary>
-        /// Replaces the trust settings for your Zero Trust organization.
+        /// Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

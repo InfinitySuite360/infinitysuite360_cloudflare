@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
         {
         }
         /// <summary>
-        /// Delete a Service Binding
+        /// Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted throughthis endpoint. Contact Cloudflare Support to request manual deletion.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_apiResponseCommon"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bindings.Item.WithBinding_GetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bindings.Item.WithBinding_GetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a Service Binding
+        /// Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted throughthis endpoint. Contact Cloudflare Support to request manual deletion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

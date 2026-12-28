@@ -52,7 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.EventsPostRequestBody.EventsPostRequestBody_search> Search { get; set; }
 #endif
-        /// <summary>OR branches of structured search filters. Filters within a branch are AND&apos;d, branches are OR&apos;d, and the result is AND&apos;d with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.</summary>
+        /// <summary>OR branches of structured search filters. Filters within a branch are AND&apos;d, branches are OR&apos;d, and the result is AND&apos;d with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can&apos;t filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? SearchBranches { get; set; }

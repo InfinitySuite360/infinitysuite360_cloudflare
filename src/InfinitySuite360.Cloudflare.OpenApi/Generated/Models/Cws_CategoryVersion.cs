@@ -12,13 +12,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     public partial class Cws_CategoryVersion : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The bundle property</summary>
+        /// <summary>Immutable category bundle.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryBundle? Bundle { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle? Bundle { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryBundle Bundle { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle Bundle { get; set; }
 #endif
         /// <summary>The bundle_format property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle_format? BundleFormat { get; private set; }
@@ -74,7 +74,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "bundle", n => { Bundle = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryBundle>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryBundle.CreateFromDiscriminatorValue); } },
+                { "bundle", n => { Bundle = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle.CreateFromDiscriminatorValue); } },
                 { "bundle_format", n => { BundleFormat = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle_format>(); } },
                 { "bundle_hash", n => { BundleHash = n.GetStringValue(); } },
                 { "category_count", n => { CategoryCount = n.GetLongValue(); } },
@@ -93,7 +93,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryBundle>("bundle", Bundle);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cws_CategoryVersion_bundle>("bundle", Bundle);
         }
     }
 }

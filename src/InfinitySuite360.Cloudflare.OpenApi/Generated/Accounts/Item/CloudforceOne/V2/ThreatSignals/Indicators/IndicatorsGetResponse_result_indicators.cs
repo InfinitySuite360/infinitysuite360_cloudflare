@@ -32,6 +32,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
 #else
         public string DatasetId { get; set; }
 #endif
+        /// <summary>Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Indicators.IndicatorsGetResponse_result_indicators_event? Event { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Indicators.IndicatorsGetResponse_result_indicators_event Event { get; set; }
+#endif
         /// <summary>The feed_display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -44,6 +52,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
         public Guid? FeedId { get; set; }
         /// <summary>The id property</summary>
         public Guid? Id { get; set; }
+        /// <summary>Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ObservedAt { get; set; }
+#nullable restore
+#else
+        public string ObservedAt { get; set; }
+#endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,9 +104,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
                 { "article_id", n => { ArticleId = n.GetGuidValue(); } },
                 { "article_title", n => { ArticleTitle = n.GetStringValue(); } },
                 { "dataset_id", n => { DatasetId = n.GetStringValue(); } },
+                { "event", n => { Event = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Indicators.IndicatorsGetResponse_result_indicators_event>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Indicators.IndicatorsGetResponse_result_indicators_event.CreateFromDiscriminatorValue); } },
                 { "feed_display_name", n => { FeedDisplayName = n.GetStringValue(); } },
                 { "feed_id", n => { FeedId = n.GetGuidValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "observed_at", n => { ObservedAt = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
             };
@@ -105,9 +123,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.Thr
             writer.WriteGuidValue("article_id", ArticleId);
             writer.WriteStringValue("article_title", ArticleTitle);
             writer.WriteStringValue("dataset_id", DatasetId);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.V2.ThreatSignals.Indicators.IndicatorsGetResponse_result_indicators_event>("event", Event);
             writer.WriteStringValue("feed_display_name", FeedDisplayName);
             writer.WriteGuidValue("feed_id", FeedId);
             writer.WriteGuidValue("id", Id);
+            writer.WriteStringValue("observed_at", ObservedAt);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);

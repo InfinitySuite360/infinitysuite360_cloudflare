@@ -32,7 +32,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_Member_meta Meta { get; set; }
 #endif
-        /// <summary>Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.</summary>
+        /// <summary>Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Organizations_MemberPolicy>? Policies { get; set; }
