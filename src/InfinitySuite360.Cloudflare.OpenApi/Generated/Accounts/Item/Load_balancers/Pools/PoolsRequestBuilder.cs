@@ -35,7 +35,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PoolsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/load_balancers/pools{?monitor*}", pathParameters)
+        public PoolsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/load_balancers/pools{?limit*,monitor*,offset*,page*,per_page*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PoolsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/load_balancers/pools{?monitor*}", rawUrl)
+        public PoolsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/load_balancers/pools{?limit*,monitor*,offset*,page*,per_page*}", rawUrl)
         {
         }
         /// <summary>
@@ -79,11 +79,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.LoadBalancing_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.LoadBalancing_schemasResponse_collection?> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.LoadBalancing_schemasResponse_collection?> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsRequestBuilder.PoolsRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.LoadBalancing_schemasResponse_collection> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.LoadBalancing_schemasResponse_collection> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsRequestBuilder.PoolsRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -146,11 +146,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsRequestBuilder.PoolsRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsPatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools.PoolsRequestBuilder.PoolsRequestBuilderPatchQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -197,6 +197,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PoolsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
@@ -210,6 +213,34 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Load_balancers.Pools
             public string Monitor { get; set; }
             #pragma warning restore CS1591
 #endif
+            /// <summary>Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.</summary>
+            [QueryParameter("offset")]
+            public int? Offset { get; set; }
+            /// <summary>Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
+        }
+        /// <summary>
+        /// Apply changes to a number of existing pools, overwriting the supplied properties. Pools are ordered by ascending `name`. Returns the list of affected pools. Supports the standard pagination query parameters, either `limit`/`offset` or `per_page`/`page`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PoolsRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided.</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            /// <summary>Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page.</summary>
+            [QueryParameter("offset")]
+            public int? Offset { get; set; }
+            /// <summary>Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
         }
     }
 }

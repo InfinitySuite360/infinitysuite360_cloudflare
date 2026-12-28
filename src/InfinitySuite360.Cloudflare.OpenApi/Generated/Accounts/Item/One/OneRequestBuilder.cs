@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.Applications;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.Integrations;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.OauthApps;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -25,6 +26,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.Integrations.IntegrationsRequestBuilder Integrations
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.Integrations.IntegrationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The oauthApps property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.OauthApps.OauthAppsRequestBuilder OauthApps
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.OauthApps.OauthAppsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.One.OneRequestBuilder"/> and sets the default values.

@@ -16,7 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether value is base64 encoded.</summary>
         public bool? Base64 { get; set; }
-        /// <summary>File content hash used as the object key in the Pages asset store.</summary>
+        /// <summary>The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.Use the file extension without its leading dot, or the empty string for a file without an extension.Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.This example is for `hello.txt` containing `Hello, World!` with no trailing newline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get; set; }

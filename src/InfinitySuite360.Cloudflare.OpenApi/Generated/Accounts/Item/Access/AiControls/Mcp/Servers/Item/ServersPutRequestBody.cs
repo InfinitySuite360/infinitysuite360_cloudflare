@@ -22,6 +22,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
 #else
         public string AuthCredentials { get; set; }
 #endif
+        /// <summary>Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.</summary>
+        public bool? AutomaticXaaEnabled { get; set; }
         /// <summary>Provides &apos;client_secret&apos; for a pre-registered OAuth client. This field is accepted on create or update only when &apos;auth_credentials.auth_mode&apos; is &apos;manual&apos;. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit &apos;client_secret&apos; on update to preserve the existing secret. Provide a new &apos;client_secret&apos; to rotate the secret. The secret is never returned by read, create, or update requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,13 +68,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_tools> UpdatedTools { get; set; }
 #endif
+        /// <summary>Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_xaa_mode? XaaMode { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody"/> and sets the default values.
         /// </summary>
         public ServersPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSharedOauthCallbackEnabled = false;
             SecureWebGateway = false;
         }
         /// <summary>
@@ -94,6 +97,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "auth_credentials", n => { AuthCredentials = n.GetStringValue(); } },
+                { "automatic_xaa_enabled", n => { AutomaticXaaEnabled = n.GetBoolValue(); } },
                 { "client_secret", n => { ClientSecret = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "is_shared_oauth_callback_enabled", n => { IsSharedOauthCallbackEnabled = n.GetBoolValue(); } },
@@ -101,6 +105,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
                 { "secure_web_gateway", n => { SecureWebGateway = n.GetBoolValue(); } },
                 { "updated_prompts", n => { UpdatedPrompts = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_prompts>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_prompts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_tools", n => { UpdatedTools = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_tools>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_tools.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "xaa_mode", n => { XaaMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_xaa_mode>(); } },
             };
         }
         /// <summary>
@@ -111,6 +116,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("auth_credentials", AuthCredentials);
+            writer.WriteBoolValue("automatic_xaa_enabled", AutomaticXaaEnabled);
             writer.WriteStringValue("client_secret", ClientSecret);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("is_shared_oauth_callback_enabled", IsSharedOauthCallbackEnabled);
@@ -118,6 +124,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mc
             writer.WriteBoolValue("secure_web_gateway", SecureWebGateway);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_prompts>("updated_prompts", UpdatedPrompts);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_updated_tools>("updated_tools", UpdatedTools);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Access.AiControls.Mcp.Servers.Item.ServersPutRequestBody_xaa_mode>("xaa_mode", XaaMode);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

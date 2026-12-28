@@ -13,6 +13,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AnalyticsSql_SqlQueryStatistics : IParsable
     {
+        /// <summary>Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope.</summary>
+        public double? AbrMultiplier { get; set; }
         /// <summary>Number of source bytes read while executing the query.</summary>
         public long? BytesRead { get; set; }
         /// <summary>Backend execution time in milliseconds.</summary>
@@ -37,6 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "abr_multiplier", n => { AbrMultiplier = n.GetDoubleValue(); } },
                 { "bytes_read", n => { BytesRead = n.GetLongValue(); } },
                 { "elapsed_ms", n => { ElapsedMs = n.GetLongValue(); } },
                 { "rows_read", n => { RowsRead = n.GetLongValue(); } },
@@ -49,6 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("abr_multiplier", AbrMultiplier);
             writer.WriteLongValue("bytes_read", BytesRead);
             writer.WriteLongValue("elapsed_ms", ElapsedMs);
             writer.WriteLongValue("rows_read", RowsRead);

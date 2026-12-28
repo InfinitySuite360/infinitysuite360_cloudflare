@@ -28,6 +28,22 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
 #else
         public List<string> AllowedDomainSets { get; set; }
 #endif
+        /// <summary>Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DeniedDomains { get; set; }
+#nullable restore
+#else
+        public List<string> DeniedDomains { get; set; }
+#endif
+        /// <summary>Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DeniedDomainSets { get; set; }
+#nullable restore
+#else
+        public List<string> DeniedDomainSets { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -48,6 +64,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
             {
                 { "allowedDomainSets", n => { AllowedDomainSets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "allowedDomains", n => { AllowedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "deniedDomainSets", n => { DeniedDomainSets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "deniedDomains", n => { DeniedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -59,6 +77,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowedDomains", AllowedDomains);
             writer.WriteCollectionOfPrimitiveValues<string>("allowedDomainSets", AllowedDomainSets);
+            writer.WriteCollectionOfPrimitiveValues<string>("deniedDomains", DeniedDomains);
+            writer.WriteCollectionOfPrimitiveValues<string>("deniedDomainSets", DeniedDomainSets);
         }
     }
 }

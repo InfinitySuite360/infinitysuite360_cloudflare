@@ -47,6 +47,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Image { get; set; }
 #endif
+        /// <summary>The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceTermination? LastTermination { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceTermination LastTermination { get; set; }
+#endif
         /// <summary>The location of the instance&apos;s current container placement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,6 +116,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "configuration", n => { Configuration = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceConfiguration>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceConfiguration.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
+                { "last_termination", n => { LastTermination = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceTermination>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceTermination.CreateFromDiscriminatorValue); } },
                 { "location", n => { Location = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceLocation>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceLocation.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
@@ -125,6 +134,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceConfiguration>("configuration", Configuration);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("image", Image);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceTermination>("last_termination", LastTermination);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Cc_ContainerInstanceLocation>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("started_at", StartedAt);

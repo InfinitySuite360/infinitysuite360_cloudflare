@@ -80,7 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.FlagsGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.FlagsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.
+        /// Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.FlagsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -134,7 +134,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
             return requestInfo;
         }
         /// <summary>
-        /// Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.
+        /// Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

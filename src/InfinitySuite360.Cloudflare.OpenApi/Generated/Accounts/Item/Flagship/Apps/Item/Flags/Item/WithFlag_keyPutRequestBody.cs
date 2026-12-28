@@ -47,6 +47,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_metadata Metadata { get; set; }
 #endif
+        /// <summary>When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).</summary>
+        public bool? Public { get; set; }
         /// <summary>Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +91,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_metadata>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_metadata.CreateFromDiscriminatorValue); } },
+                { "public", n => { Public = n.GetBoolValue(); } },
                 { "rules", n => { Rules = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "type", n => { Type = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_type>(); } },
                 { "variations", n => { Variations = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_variations>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_variations.CreateFromDiscriminatorValue); } },
@@ -106,6 +109,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.F
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("key", Key);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_metadata>("metadata", Metadata);
+            writer.WriteBoolValue("public", Public);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Flagship_Rule>("rules", Rules);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_type>("type", Type);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Flagship.Apps.Item.Flags.Item.WithFlag_keyPutRequestBody_variations>("variations", Variations);

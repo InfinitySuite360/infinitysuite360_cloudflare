@@ -19,11 +19,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
     public partial class WithSession_ItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The json property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder Json
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The live_view property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.Live_view.Live_viewRequestBuilder Live_view
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.Live_view.Live_viewRequestBuilder(PathParameters, RequestAdapter);
@@ -50,6 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_DeleteResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_DeleteResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,6 +70,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -86,6 +90,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_ItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.WithSession_ItemRequestBuilder(rawUrl, RequestAdapter);

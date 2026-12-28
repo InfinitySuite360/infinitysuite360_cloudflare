@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,points must be in the range of risk_level. When you supply only one, the server derives theother.
+    /// Settings for one risk behavior. Supply risk_level, points, or both. When you supply both andpoints fall outside the range of risk_level, the server replaces points with the default forrisk_level. When you supply only one, the server derives the other.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RiskScoring_UpdateBehavior : IAdditionalDataHolder, IParsable

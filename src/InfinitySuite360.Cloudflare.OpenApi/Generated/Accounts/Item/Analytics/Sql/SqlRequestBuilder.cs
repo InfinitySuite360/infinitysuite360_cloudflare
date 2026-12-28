@@ -58,7 +58,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.SqlRequestBuilder.SqlGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.SqlRequestBuilder.SqlGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+        /// Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.SqlRequestBuilder.SqlPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -97,7 +97,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql
             return requestInfo;
         }
         /// <summary>
-        /// Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+        /// Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

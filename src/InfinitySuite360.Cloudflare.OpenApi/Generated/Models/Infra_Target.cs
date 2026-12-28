@@ -16,7 +16,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Date and time at which the target was created</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>A non-unique field that refers to a target</summary>
+        /// <summary>For an IP target, a non-unique label for the target. For a hostnametarget, the canonical fully qualified domain name that identifies thetarget.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Hostname { get; set; }
@@ -44,6 +44,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_tags Tags { get; set; }
 #endif
+        /// <summary>The type of target: `ip` or `hostname`. Only IP targets have `ip`.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_target_type? TargetType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target"/> and sets the default values.
         /// </summary>
@@ -75,6 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "ip", n => { Ip = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo.CreateFromDiscriminatorValue); } },
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_tags>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_tags.CreateFromDiscriminatorValue); } },
+                { "target_type", n => { TargetType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_target_type>(); } },
             };
         }
         /// <summary>
@@ -90,6 +93,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_IPInfo>("ip", Ip);
             writer.WriteDateTimeOffsetValue("modified_at", ModifiedAt);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_tags>("tags", Tags);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Infra_Target_target_type>("target_type", TargetType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -52,7 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_response_collection_bgp"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bgp.Prefixes.Addressing_response_collection_bgp4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_response_collection_bgp?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,7 +65,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bgp.Prefixes.Addressing_response_collection_bgp4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_response_collection_bgp>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_response_collection_bgp.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -76,7 +76,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bgp.Prefixes.Addressing_single_response_bgp4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_single_response_bgp?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_bgp_prefix_create body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -90,7 +90,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Addressing.Prefixes.Item.Bgp.Prefixes.Addressing_single_response_bgp4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_single_response_bgp>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.Addressing_single_response_bgp.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

@@ -23,31 +23,37 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
     public partial class JsonRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The activate property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Activate.ActivateRequestBuilder Activate
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Activate.ActivateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The close property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Close.CloseRequestBuilder Close
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Close.CloseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The list property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.List.ListRequestBuilder List
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.List.ListRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The new property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.New.NewRequestBuilder New
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.New.NewRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The protocol property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Protocol.ProtocolRequestBuilder Protocol
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Protocol.ProtocolRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The version property</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.VersionNamespace.VersionRequestBuilder Version
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.VersionNamespace.VersionRequestBuilder(PathParameters, RequestAdapter);
@@ -76,6 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Json400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Json500Error">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.Json>?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder.JsonRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -99,6 +106,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder.JsonRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -118,6 +126,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Dev
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Devtools.Browser.Item.JsonEscaped.JsonRequestBuilder(rawUrl, RequestAdapter);

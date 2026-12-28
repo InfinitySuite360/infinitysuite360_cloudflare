@@ -25,6 +25,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
+        /// <summary>The messages property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_messages>? Messages { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_messages> Messages { get; set; }
+#endif
         /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,6 +69,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_messages>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_messages.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_result>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_result.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
@@ -73,6 +82,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_errors>("errors", Errors);
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_messages>("messages", Messages);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_400Error_result>("result", Result);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);

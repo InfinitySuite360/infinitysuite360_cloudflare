@@ -49,7 +49,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Ordered list of setup steps. Each step/field is flagged `is_used_in_create`/`is_used_in_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both.</summary>
+        /// <summary>Ordered list of setup steps. Each step is flagged `is_used_in_create`/`is_used_in_update`/`is_used_in_use_case_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep>? Steps { get; set; }

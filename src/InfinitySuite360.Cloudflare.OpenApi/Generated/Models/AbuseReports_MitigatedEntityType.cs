@@ -31,5 +31,13 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         #pragma warning disable CS1591
         Custom_expression,
         #pragma warning restore CS1591
+        [EnumMember(Value = "r2_bucket")]
+        #pragma warning disable CS1591
+        R2_bucket,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "r2_object")]
+        #pragma warning disable CS1591
+        R2_object,
+        #pragma warning restore CS1591
     }
 }

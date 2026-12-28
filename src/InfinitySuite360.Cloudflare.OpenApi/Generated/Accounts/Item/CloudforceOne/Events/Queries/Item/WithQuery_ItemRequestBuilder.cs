@@ -21,7 +21,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithQuery_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/cloudforce-one/events/queries/{query_id}", pathParameters)
+        public WithQuery_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/cloudforce-one/events/queries/{query_id}{?dry_run*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithQuery_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/cloudforce-one/events/queries/{query_id}", rawUrl)
+        public WithQuery_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/cloudforce-one/events/queries/{query_id}{?dry_run*}", rawUrl)
         {
         }
         /// <summary>
@@ -89,11 +89,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchResponse?> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchResponse?> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchResponse> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchResponse> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -116,11 +116,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostResponse?> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostResponse> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostResponse> PostAsync(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -178,11 +178,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PatchRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -200,11 +200,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_PostRequestBody body, Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder.WithQuery_ItemRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -222,6 +222,26 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.CloudforceOne.Events.Queries.Item.WithQuery_ItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Updates the given fields of a saved event query.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithQuery_ItemRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.</summary>
+            [QueryParameter("dry_run")]
+            public bool? DryRun { get; set; }
+        }
+        /// <summary>
+        /// Updates the given fields of a saved event query.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithQuery_ItemRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.</summary>
+            [QueryParameter("dry_run")]
+            public bool? DryRun { get; set; }
         }
     }
 }

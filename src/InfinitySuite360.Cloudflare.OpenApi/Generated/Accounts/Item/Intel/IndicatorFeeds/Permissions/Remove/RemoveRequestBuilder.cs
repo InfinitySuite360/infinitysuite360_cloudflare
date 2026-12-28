@@ -40,7 +40,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Intel.IndicatorFeeds
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Intel.IndicatorFeeds.Permissions.Remove.CustomIndicatorFeeds_permissions_response4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_api_response_common_failure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_permissions_response?> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_permissions_request body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,7 +54,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Intel.IndicatorFeeds
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Intel.IndicatorFeeds.Permissions.Remove.CustomIndicatorFeeds_permissions_response4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_api_response_common_failure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_permissions_response>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.CustomIndicatorFeeds_permissions_response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

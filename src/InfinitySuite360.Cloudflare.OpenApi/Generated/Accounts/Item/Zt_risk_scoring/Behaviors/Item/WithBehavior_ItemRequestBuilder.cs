@@ -60,7 +60,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Beha
         /// Updates one risk behavior that has no additional configuration. Returns 404 when the accountdoes not have the gates or entitlements for the behavior.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_BehaviorResponse"/></returns>
-        /// <param name="body">Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,points must be in the range of risk_level. When you supply only one, the server derives theother.</param>
+        /// <param name="body">Settings for one risk behavior. Supply risk_level, points, or both. When you supply both andpoints fall outside the range of risk_level, the server replaces points with the default forrisk_level. When you supply only one, the server derives the other.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.RiskScoring_apiResponseCommonFailure">When receiving a 4XX status code</exception>
@@ -104,7 +104,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Zt_risk_scoring.Beha
         /// Updates one risk behavior that has no additional configuration. Returns 404 when the accountdoes not have the gates or entitlements for the behavior.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,points must be in the range of risk_level. When you supply only one, the server derives theother.</param>
+        /// <param name="body">Settings for one risk behavior. Supply risk_level, points, or both. When you supply both andpoints fall outside the range of risk_level, the server replaces points with the default forrisk_level. When you supply only one, the server derives the other.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

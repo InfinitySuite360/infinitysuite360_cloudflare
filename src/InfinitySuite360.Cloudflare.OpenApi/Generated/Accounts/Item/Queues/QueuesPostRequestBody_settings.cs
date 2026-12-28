@@ -17,6 +17,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Number of seconds to delay delivery of all messages to consumers.</summary>
         public int? DeliveryDelay { get; set; }
+        /// <summary>Indicates if this queue will attempt delivery of messages to any attached consumers.</summary>
+        public bool? DeliveryPaused { get; set; }
         /// <summary>Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.</summary>
         public int? MessageRetentionPeriod { get; set; }
         /// <summary>
@@ -45,6 +47,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "delivery_delay", n => { DeliveryDelay = n.GetIntValue(); } },
+                { "delivery_paused", n => { DeliveryPaused = n.GetBoolValue(); } },
                 { "message_retention_period", n => { MessageRetentionPeriod = n.GetIntValue(); } },
             };
         }
@@ -56,6 +59,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Queues
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("delivery_delay", DeliveryDelay);
+            writer.WriteBoolValue("delivery_paused", DeliveryPaused);
             writer.WriteIntValue("message_retention_period", MessageRetentionPeriod);
             writer.WriteAdditionalData(AdditionalData);
         }

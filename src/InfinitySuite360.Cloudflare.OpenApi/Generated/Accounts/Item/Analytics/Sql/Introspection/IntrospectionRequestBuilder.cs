@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Intros
         {
         }
         /// <summary>
-        /// Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+        /// Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Intros
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.AnalyticsSql_IntrospectionResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+        /// Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Intros
             return new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Introspection.IntrospectionRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+        /// Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IntrospectionRequestBuilderGetQueryParameters 
@@ -98,10 +98,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Analytics.Sql.Intros
             /// <summary>Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated.</summary>
             [QueryParameter("include_attributes")]
             public bool? IncludeAttributes { get; set; }
-            /// <summary>Include column metadata for each returned dataset.</summary>
+            /// <summary>Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.</summary>
             [QueryParameter("include_columns")]
             public bool? IncludeColumns { get; set; }
-            /// <summary>Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.</summary>
+            /// <summary>Deprecated. Use `include_attributes` instead.Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.</summary>
+            [Obsolete("")]
             [QueryParameter("include_custom_attributes")]
             public bool? IncludeCustomAttributes { get; set; }
             /// <summary>Include Log Explorer datasets, which are listed only where the account has them. Set to `false` to return only datasets described from the static catalogue, which avoids that lookup.</summary>

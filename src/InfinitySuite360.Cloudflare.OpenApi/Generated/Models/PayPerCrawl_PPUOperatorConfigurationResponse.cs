@@ -30,7 +30,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_Msg> Messages { get; set; }
 #endif
-        /// <summary>The operator configuration as write responses return it. Requests cannot set cf_verified.</summary>
+        /// <summary>The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.PayPerCrawl_PPUOperatorConfigurationStatus? Result { get; set; }

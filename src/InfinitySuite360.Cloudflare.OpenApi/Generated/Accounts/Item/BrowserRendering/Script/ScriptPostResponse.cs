@@ -14,6 +14,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse_meta Meta { get; set; }
+#endif
         /// <summary>The script&apos;s return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "meta", n => { Meta = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse_meta>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse_meta.CreateFromDiscriminatorValue); } },
                 { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse.ScriptPostResponse_result>(global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse.ScriptPostResponse_result.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
             };
@@ -60,6 +69,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Scr
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse_meta>("meta", Meta);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.BrowserRendering.Script.ScriptPostResponse.ScriptPostResponse_result>("result", Result);
             writer.WriteBoolValue("success", Success);
             writer.WriteAdditionalData(AdditionalData);

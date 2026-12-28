@@ -52,6 +52,18 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         #pragma warning disable CS1591
         Workflow,
         #pragma warning restore CS1591
+        [EnumMember(Value = "connect")]
+        #pragma warning disable CS1591
+        Connect,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "custom")]
+        #pragma warning disable CS1591
+        Custom,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "hibernate")]
+        #pragma warning disable CS1591
+        Hibernate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "unknown")]
         #pragma warning disable CS1591
         Unknown,

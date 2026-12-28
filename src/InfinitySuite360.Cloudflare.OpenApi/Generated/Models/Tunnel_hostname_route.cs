@@ -26,7 +26,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? CreatedAt { get; private set; }
         /// <summary>Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.</summary>
         public DateTimeOffset? DeletedAt { get; private set; }
-        /// <summary>The hostname of the route.</summary>
+        /// <summary>The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Hostname { get; set; }
@@ -36,6 +36,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>The hostname route ID.</summary>
         public Guid? Id { get; set; }
+        /// <summary>Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_route_match_type? MatchType { get; set; }
         /// <summary>UUID of the tunnel.</summary>
         public Guid? TunnelId { get; set; }
         /// <summary>A user-friendly name for a tunnel.</summary>
@@ -78,6 +80,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "deleted_at", n => { DeletedAt = n.GetDateTimeOffsetValue(); } },
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "match_type", n => { MatchType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_route_match_type>(); } },
                 { "tun_type", n => { TunType = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_route_tun_type>(); } },
                 { "tunnel_id", n => { TunnelId = n.GetGuidValue(); } },
                 { "tunnel_name", n => { TunnelName = n.GetStringValue(); } },
@@ -93,6 +96,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteStringValue("comment", Comment);
             writer.WriteStringValue("hostname", Hostname);
             writer.WriteGuidValue("id", Id);
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_route_match_type>("match_type", MatchType);
             writer.WriteGuidValue("tunnel_id", TunnelId);
             writer.WriteStringValue("tunnel_name", TunnelName);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_hostname_route_tun_type>("tun_type", TunType);

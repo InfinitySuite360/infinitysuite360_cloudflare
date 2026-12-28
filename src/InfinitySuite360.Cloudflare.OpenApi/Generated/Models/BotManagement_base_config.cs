@@ -22,9 +22,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_agents AiAgents { get; set; }
 #endif
-        /// <summary>Temporary migration flag tracking zones opted out of AI bots managed-rule updates.</summary>
+        /// <summary>Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.</summary>
+        [Obsolete("")]
         public bool? AiBotsMigrationOptOut { get; set; }
-        /// <summary>Enable rule to block AI Scrapers and Crawlers.</summary>
+        /// <summary>Deprecated. Use ai_training, ai_search, and ai_user instead.</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_bots_protection? AiBotsProtection { get; set; }
         /// <summary>Configure robots.txt policy for AI search bots.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_search? AiSearch { get; set; }
@@ -34,7 +36,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_ai_user? AiUser { get; set; }
         /// <summary>Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone&apos;s AI Search, AI User, and AI Training preferences.</summary>
         public bool? BotPreferenceSyncEnabled { get; set; }
-        /// <summary>Specifies the Robots Access Control License variant to use.</summary>
+        /// <summary>Deprecated Robots Access Control License variant used for managed robots.txt content.</summary>
+        [Obsolete("")]
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_cf_robots_variant? CfRobotsVariant { get; set; }
         /// <summary>Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_content_bots_protection? ContentBotsProtection { get; set; }
@@ -42,7 +45,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.BotManagement_crawler_protection? CrawlerProtection { get; set; }
         /// <summary>Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).</summary>
         public bool? EnableJs { get; set; }
-        /// <summary>Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.</summary>
+        /// <summary>Deprecated. Use bot_preference_sync_enabled instead.</summary>
+        [Obsolete("")]
         public bool? IsRobotsTxtManaged { get; set; }
         /// <summary>Whether to use JavaScript Detection results submitted through the API for this zone.</summary>
         public bool? JsdApiResultsEnabled { get; set; }

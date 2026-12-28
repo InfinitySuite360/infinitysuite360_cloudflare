@@ -40,7 +40,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Verification.Item
         /// <param name="body">SSL validation settings. Omit validation_method to use the current or default method.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Verification.Item.TlsCertificatesAndHostnames_ssl_validation_method_response_collection4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_ssl_validation_method_response_collection?> PatchAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_validation_method3 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,7 +54,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Verification.Item
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Verification.Item.TlsCertificatesAndHostnames_ssl_validation_method_response_collection4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_ssl_validation_method_response_collection>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_ssl_validation_method_response_collection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

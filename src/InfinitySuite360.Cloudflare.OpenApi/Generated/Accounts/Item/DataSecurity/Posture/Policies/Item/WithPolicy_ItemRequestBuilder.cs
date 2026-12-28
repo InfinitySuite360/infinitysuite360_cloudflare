@@ -39,11 +39,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_DeleteResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_DeleteResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -56,11 +56,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_DeleteResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_DeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -70,11 +70,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_GetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_GetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -87,11 +87,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_GetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_GetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -102,29 +102,29 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <param name="body">Request body for updating an existing policy configuration.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon">When receiving a 429 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse?> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse?> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse> PutAsync(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_errorResponse.CreateFromDiscriminatorValue },
-                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon.CreateFromDiscriminatorValue },
+                { "400", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "401", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "403", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "404", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_errorResponse.CreateFromDiscriminatorValue },
+                { "429", global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture.Policies.Item.WithPolicy_PutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -174,11 +174,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_UpdatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

@@ -4,6 +4,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.ClientVersions;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.DeploymentGroups;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.IpProfiles;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Item;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Logs;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Networks;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Override_codes;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.PhysicalDevices;
@@ -49,6 +50,12 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.IpProfiles.IpProfilesRequestBuilder IpProfiles
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.IpProfiles.IpProfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The logs property</summary>
+        [Obsolete("")]
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Logs.LogsRequestBuilder Logs
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Devices.Logs.LogsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The networks property</summary>
         [Obsolete("")]

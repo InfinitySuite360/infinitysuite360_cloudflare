@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth, points must be in the range of risk_level. An omitted or null config keeps the storedconfiguration.
+    /// Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supplyboth and points fall outside the range of risk_level, the server replaces points with thedefault for risk_level. An omitted or null config keeps the stored configuration.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RiskScoring_UpdateHighDlpBehavior : IAdditionalDataHolder, IParsable

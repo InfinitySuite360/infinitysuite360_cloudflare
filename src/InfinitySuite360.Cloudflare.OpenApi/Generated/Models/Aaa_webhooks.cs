@@ -16,6 +16,14 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Timestamp of when the webhook destination was created.</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
+        /// <summary>Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_webhook_header_response>? Headers { get; set; }
+#nullable restore
+#else
+        public List<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_webhook_header_response> Headers { get; set; }
+#endif
         /// <summary>The unique identifier of a webhook</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,6 +88,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "headers", n => { Headers = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_webhook_header_response>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_webhook_header_response.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_failure", n => { LastFailure = n.GetDateTimeOffsetValue(); } },
                 { "last_success", n => { LastSuccess = n.GetDateTimeOffsetValue(); } },
@@ -96,6 +105,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.Aaa_webhook_header_response>("headers", Headers);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("secret", Secret);

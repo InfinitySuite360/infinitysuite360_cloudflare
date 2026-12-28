@@ -34,7 +34,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Pages.Projects.Item.
         {
         }
         /// <summary>
-        /// Get a short-lived JWT for Pages Direct Upload asset operations.
+        /// Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.Use the same asset IDs in these requests and in the deployment `manifest`.
         /// </summary>
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Pages.Projects.Item.UploadToken.UploadTokenGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Pages.Projects.Item.
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Pages.Projects.Item.UploadToken.UploadTokenGetResponse>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Pages.Projects.Item.UploadToken.UploadTokenGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a short-lived JWT for Pages Direct Upload asset operations.
+        /// Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.Use the same asset IDs in these requests and in the deployment `manifest`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

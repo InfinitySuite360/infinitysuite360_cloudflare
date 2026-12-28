@@ -12,6 +12,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
     public partial class CloudforceOneEvents_PirDefinitionMember2 : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_event_source? EventSource { get; set; }
         /// <summary>The mode property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_mode? Mode { get; set; }
         /// <summary>The question property</summary>
@@ -66,6 +68,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "event_source", n => { EventSource = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_event_source>(); } },
                 { "mode", n => { Mode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_mode>(); } },
                 { "question", n => { Question = n.GetStringValue(); } },
                 { "relevance_criteria", n => { RelevanceCriteria = n.GetCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion>(global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -81,6 +84,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_event_source>("event_source", EventSource);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirDefinitionMember2_mode>("mode", Mode);
             writer.WriteStringValue("question", Question);
             writer.WriteCollectionOfObjectValues<global::InfinitySuite360.Cloudflare.OpenApi.Models.CloudforceOneEvents_PirRelevanceCriterion>("relevance_criteria", RelevanceCriteria);

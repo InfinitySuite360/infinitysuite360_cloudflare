@@ -3,8 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
-    /// <summary>Enable rule to block AI Scrapers and Crawlers.</summary>
+    /// <summary>Deprecated. Use ai_training, ai_search, and ai_user instead.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    [Obsolete("")]
     public enum BotManagement_ai_bots_protection
     {
         [EnumMember(Value = "block")]

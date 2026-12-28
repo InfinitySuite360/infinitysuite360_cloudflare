@@ -8,7 +8,7 @@ using System;
 namespace InfinitySuite360.Cloudflare.OpenApi.Models
 {
     /// <summary>
-    /// Physical mailing address for the registrant contact.
+    /// Physical mailing address for the contact.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RegistrarSandbox_registration_contact_address : IAdditionalDataHolder, IParsable

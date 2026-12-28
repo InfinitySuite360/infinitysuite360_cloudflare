@@ -64,5 +64,9 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Radar.Search.Global
         #pragma warning disable CS1591
         VERTICALS,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ZERO_WIRE_BRIEFINGS")]
+        #pragma warning disable CS1591
+        ZERO_WIRE_BRIEFINGS,
+        #pragma warning restore CS1591
     }
 }

@@ -53,6 +53,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public bool? IsUsedInCreate { get; set; }
         /// <summary>Whether this step is shown when fixing an existing integration&apos;s credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field).</summary>
         public bool? IsUsedInUpdate { get; set; }
+        /// <summary>Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product).</summary>
+        public bool? IsUsedInUseCaseUpdate { get; set; }
         /// <summary>Component parameters (for component type).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,6 +105,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "is_required", n => { IsRequired = n.GetBoolValue(); } },
                 { "is_used_in_create", n => { IsUsedInCreate = n.GetBoolValue(); } },
                 { "is_used_in_update", n => { IsUsedInUpdate = n.GetBoolValue(); } },
+                { "is_used_in_use_case_update", n => { IsUsedInUseCaseUpdate = n.GetBoolValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep_parameters>(global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep_parameters.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep_type>(); } },
@@ -122,6 +125,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteBoolValue("is_required", IsRequired);
             writer.WriteBoolValue("is_used_in_create", IsUsedInCreate);
             writer.WriteBoolValue("is_used_in_update", IsUsedInUpdate);
+            writer.WriteBoolValue("is_used_in_use_case_update", IsUsedInUseCaseUpdate);
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep_parameters>("parameters", Parameters);
             writer.WriteStringValue("title", Title);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_SetupFlowStep_type>("type", Type);

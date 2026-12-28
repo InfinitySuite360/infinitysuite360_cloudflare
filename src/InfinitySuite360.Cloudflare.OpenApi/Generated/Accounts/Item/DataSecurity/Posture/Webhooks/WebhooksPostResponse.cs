@@ -10,16 +10,16 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WebhooksPostResponse : global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_apiResponseCommon, IParsable
+    public partial class WebhooksPostResponse : global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_apiResponseCommon, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Webhook configuration for sending finding notifications.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_Webhook? Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_Webhook? Result { get; set; }
 #nullable restore
 #else
-        public global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_Webhook Result { get; set; }
+        public global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_Webhook Result { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -39,7 +39,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_Webhook>(global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_Webhook.CreateFromDiscriminatorValue); } },
+                { "result", n => { Result = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_Webhook>(global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_Webhook.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -50,7 +50,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.DataSecurity.Posture
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.PostureApi_Webhook>("result", Result);
+            writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Posture_Webhook>("result", Result);
         }
     }
 }

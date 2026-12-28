@@ -56,7 +56,6 @@ using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Origin_tls_client_auth;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Page_shield;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Pagerules;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerCrawl;
-using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerUse;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Precursor;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Purge_cache;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Rate_limit_analytics;
@@ -65,6 +64,7 @@ using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Rulesets;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Schema_validation;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Secondary_dns;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.SecurityCenter;
+using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Session_identifier;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Settings;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Smart_shield;
 using InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Snippets;
@@ -371,11 +371,6 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerCrawl.PayPerCrawlRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The payPerUse property</summary>
-        public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerUse.PayPerUseRequestBuilder PayPerUse
-        {
-            get => new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.PayPerUse.PayPerUseRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The precursor property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Precursor.PrecursorRequestBuilder Precursor
         {
@@ -415,6 +410,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item
         public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.SecurityCenter.SecurityCenterRequestBuilder SecurityCenter
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.SecurityCenter.SecurityCenterRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The session_identifier property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Session_identifier.Session_identifierRequestBuilder Session_identifier
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Session_identifier.Session_identifierRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The settings property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Settings.SettingsRequestBuilder Settings

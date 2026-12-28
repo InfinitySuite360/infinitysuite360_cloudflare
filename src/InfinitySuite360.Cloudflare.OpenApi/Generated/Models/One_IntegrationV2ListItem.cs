@@ -31,6 +31,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #else
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationV2ListItem_auth_method AuthMethod { get; private set; }
 #endif
+        /// <summary>Whether the integration has auto remediation enabled, so a user can remediate findings.</summary>
+        public bool? CanRemediate { get; private set; }
         /// <summary>Vendor-specific integration configuration returned by the API.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +100,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             {
                 { "application", n => { Application = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationV2ListItem_application>(global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationV2ListItem_application.CreateFromDiscriminatorValue); } },
                 { "auth_method", n => { AuthMethod = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationV2ListItem_auth_method>(global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationV2ListItem_auth_method.CreateFromDiscriminatorValue); } },
+                { "can_remediate", n => { CanRemediate = n.GetBoolValue(); } },
                 { "config", n => { Config = n.GetObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationConfig>(global::InfinitySuite360.Cloudflare.OpenApi.Models.One_IntegrationConfig.CreateFromDiscriminatorValue); } },
                 { "created", n => { Created = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },

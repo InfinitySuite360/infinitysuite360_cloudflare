@@ -33,7 +33,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
 #endif
         /// <summary>Whether this was a dry run (results not persisted).</summary>
         public bool? Dry { get; set; }
-        /// <summary>Number of time-series buckets used for the query. Higher values produce more detailed series data.</summary>
+        /// <summary>Time-series bucket size in milliseconds used for the query.</summary>
         public double? Granularity { get; set; }
         /// <summary>Unique identifier for this query run.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

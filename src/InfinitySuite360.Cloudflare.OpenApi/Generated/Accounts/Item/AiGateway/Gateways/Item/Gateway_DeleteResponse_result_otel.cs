@@ -14,7 +14,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.AiGateway.Gateways.I
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The authorization property</summary>
+        /// <summary>Names the Secrets Store secret that holds the collector&apos;s Authorization header value: `&lt;id&gt;_otel_&lt;authorization&gt;` on a gateway whose `secret_name_format` is `id`, `cf-aig-&lt;internal_id&gt;-otel-&lt;authorization&gt;` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Authorization { get; set; }

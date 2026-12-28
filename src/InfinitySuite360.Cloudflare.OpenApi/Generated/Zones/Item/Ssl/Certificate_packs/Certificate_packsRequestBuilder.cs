@@ -64,7 +64,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Certificate_packs
         /// <returns>A <see cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_certificate_pack_response_collection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Certificate_packs.TlsCertificatesAndHostnames_certificate_pack_response_collection4XXError">When receiving a 4XX status code</exception>
+        /// <exception cref="global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure">When receiving a 4XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_certificate_pack_response_collection?> GetAsync(Action<RequestConfiguration<global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Certificate_packs.Certificate_packsRequestBuilder.Certificate_packsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -77,7 +77,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Certificate_packs
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Zones.Item.Ssl.Certificate_packs.TlsCertificatesAndHostnames_certificate_pack_response_collection4XXError.CreateFromDiscriminatorValue },
+                { "4XX", global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_apiResponseCommonFailure.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_certificate_pack_response_collection>(requestInfo, global::InfinitySuite360.Cloudflare.OpenApi.Models.TlsCertificatesAndHostnames_certificate_pack_response_collection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

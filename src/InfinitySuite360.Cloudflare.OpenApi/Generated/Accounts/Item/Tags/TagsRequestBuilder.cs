@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Keys;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Resources;
+using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Suggestions;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Summary;
 using InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Values;
 using InfinitySuite360.Cloudflare.OpenApi.Models;
@@ -30,6 +31,11 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Resources.ResourcesRequestBuilder Resources
         {
             get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Resources.ResourcesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The suggestions property</summary>
+        public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Suggestions.SuggestionsRequestBuilder Suggestions
+        {
+            get => new global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Suggestions.SuggestionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The summary property</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Accounts.Item.Tags.Summary.SummaryRequestBuilder Summary

@@ -28,6 +28,8 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
         public DateTimeOffset? CreatedAt { get; private set; }
         /// <summary>High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.</summary>
         public global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode? HaMode { get; set; }
+        /// <summary>Whether source NAT is enabled.</summary>
+        public bool? NatMode { get; set; }
         /// <summary>UUID of the tunnel.</summary>
         public Guid? TunnelId { get; private set; }
         /// <summary>Timestamp of the last update. Null if never updated.</summary>
@@ -61,6 +63,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
                 { "configuration_version", n => { ConfigurationVersion = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "ha_mode", n => { HaMode = n.GetEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode>(); } },
+                { "nat_mode", n => { NatMode = n.GetBoolValue(); } },
                 { "tunnel_id", n => { TunnelId = n.GetGuidValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -75,6 +78,7 @@ namespace InfinitySuite360.Cloudflare.OpenApi.Models
             writer.WriteObjectValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_configuration_response.Tunnel_mesh_configuration_response_config>("config", Config);
             writer.WriteIntValue("configuration_version", ConfigurationVersion);
             writer.WriteEnumValue<global::InfinitySuite360.Cloudflare.OpenApi.Models.Tunnel_mesh_ha_mode>("ha_mode", HaMode);
+            writer.WriteBoolValue("nat_mode", NatMode);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
